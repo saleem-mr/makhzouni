@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root {
+  --bg: #eef2f8;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-strong: #ffffff;
+  --border: #d9e2ef;
+  --border-strong: #c3d0e4;
+  --ink: #0b1526;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --primary-soft: #e8efff;
+  --accent: #06b6d4;
+  --primary-ink: #ffffff;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warn: #d97706;
+  --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-pop: 0 22px 55px rgba(15, 23, 42, 0.16);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface-strong);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-cairo);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(37, 99, 235, 0.14), transparent 60%),
+    radial-gradient(760px 420px at -10% 0%, rgba(6, 182, 212, 0.10), transparent 55%),
+    linear-gradient(180deg, #f7faff 0%, var(--bg) 46%, #e9eff8 100%);
+  font-family: var(--font-cairo), system-ui, sans-serif;
+}
+
+[dir="ltr"] body,
+body {
+  text-rendering: optimizeLegibility;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.9));
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.panel-elevated {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(248, 250, 252, 0.96));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.page-enter {
+  animation: page-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-canvas {
+  background:
+    radial-gradient(700px 340px at 50% -10%, rgba(37, 99, 235, 0.09), transparent 65%),
+    radial-gradient(rgba(100, 116, 139, 0.09) 1px, transparent 1px),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background-size: auto, 22px 22px, auto;
+}
+
+.sidebar-shell {
+  background:
+    radial-gradient(520px 300px at 20% -5%, rgba(59, 130, 246, 0.28), transparent 60%),
+    radial-gradient(420px 280px at 110% 100%, rgba(6, 182, 212, 0.18), transparent 55%),
+    linear-gradient(180deg, #0b1220 0%, #0f2140 52%, #082f57 100%);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--primary) 70%, transparent);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b6c3d8 transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #b6c3d8;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #8ea3c0;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Markdown body tweaks */
+.md-body > *:first-child { margin-top: 0; }
+.md-body > *:last-child { margin-bottom: 0; }
+.md-body .katex { font-size: 1.02em; }
+.md-body .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.md-body pre code.hljs { background: transparent; padding: 0; }
+.hljs-comment, .hljs-quote { color: #94a3b8; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-name { color: #93c5fd; }
+.hljs-string, .hljs-attr, .hljs-symbol { color: #86efac; }
+.hljs-number, .hljs-literal { color: #fca5a5; }
+.hljs-title, .hljs-section, .hljs-function { color: #c4b5fd; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Chat markdown tables: the wrapper scrolls horizontally (not the bubble). Cells keep a real
+   min-width and wrap on word boundaries, so words like "إلكترونيات" never break letter-by-letter. */
+.md-table-wrap {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.md-body table {
+  width: auto;          /* size to content; wrapper scrolls if wider than the bubble */
+  min-width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+}
+.md-body th,
+.md-body td {
+  word-break: normal;
+  overflow-wrap: break-word;
+  white-space: normal;
+  vertical-align: top;
+}
+/* Keep short label/index columns tidy; text columns get generous minimum width. */
+.md-body table th:first-child,
+.md-body table td:first-child { white-space: nowrap; }
+.md-body table th,
+.md-body table td { min-width: 72px; }
+.md-body table th:nth-child(2),
+.md-body table td:nth-child(2) { min-width: 110px; }
+
+/* Link pills: never stretch a column, ellipsis instead of wrapping. */
+.md-body .md-link {
+  display: inline-flex;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.md-body .md-link-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Print: only page content (e.g. barcode labels), never the app shell ---- */
+@media print {
+  @page { margin: 10mm; }
+  html, body { height: auto !important; background: #fff !important; }
+  /* Hide the app chrome */
+  aside,
+  nav,
+  header,
+  .no-print { display: none !important; }
+  /* Unlock the fixed-height, scrollable layout so the whole page prints */
+  body > div,
+  .h-dvh,
+  main {
+    height: auto !important;
+    overflow: visible !important;
+    position: static !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .page-enter { animation: none !important; }
+  * { box-shadow: none !important; }
+}
