@@ -3,19 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <title>Makhzouni — Technical Documentation</title>
-<script src="mermaid.min.js"></script>
 <style>
   :root{
     --ink:#0b1526; --muted:#5b6472; --line:#dbe3ef; --brand:#2563eb; --brand2:#0891b2;
-    --bg:#ffffff; --soft:#f6f8fc; --code:#0f172a; --codebg:#f1f5f9;
+    --bg:#ffffff; --soft:#f6f8fc; --code:#0f172a; --codebg:#eef2f8;
   }
   *{ box-sizing:border-box; }
   html,body{ margin:0; padding:0; color:var(--ink); background:var(--bg);
     font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    font-size:11.2pt; line-height:1.62; }
+    font-size:11.3pt; line-height:1.62; }
 
-  @page{ size:A4; margin:12mm 11mm; }
-  @page land{ size:A4 landscape; margin:11mm 12mm; }
+  @page{ size:A4; margin:16mm 15mm; }
   @page:first{ margin:0; }
 
   h1,h2,h3,h4{ line-height:1.25; color:var(--ink); }
@@ -24,18 +22,15 @@
   h4{ font-size:11.8pt; margin:16px 0 4px; color:#234; }
   p{ margin:7px 0; }
   a{ color:var(--brand); text-decoration:none; }
-  code{ font-family:"JetBrains Mono",Consolas,Menlo,monospace; background:var(--codebg);
-    padding:1px 5px; border-radius:5px; font-size:9.6pt; }
-  pre{ background:var(--code); color:#e6edf7; padding:12px 14px; border-radius:10px; overflow:auto;
-    font-size:9.2pt; line-height:1.5; }
+  code{ font-family:Consolas,Menlo,monospace; background:var(--codebg); padding:1px 5px; border-radius:5px; font-size:9.6pt; }
+  pre{ background:var(--code); color:#e6edf7; padding:12px 14px; border-radius:10px; overflow:auto; font-size:9.2pt; line-height:1.5; }
   pre code{ background:none; color:inherit; padding:0; }
   table{ width:100%; border-collapse:collapse; margin:10px 0; font-size:10pt; }
   th,td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
   th{ background:var(--soft); font-weight:700; }
   tr:nth-child(even) td{ background:#fafbfe; }
   .muted{ color:var(--muted); }
-  .tag{ display:inline-block; background:#e8efff; color:#1d4ed8; border-radius:999px;
-    padding:1px 9px; font-size:8.6pt; font-weight:700; }
+  .small{ font-size:9pt; color:var(--muted); }
 
   /* Cover */
   .cover{ height:297mm; padding:34mm 24mm; color:#fff;
@@ -55,21 +50,56 @@
   .box.warn{ border-left-color:#d97706; background:#fffbeb; }
   .box.ok{ border-left-color:#16a34a; background:#f0fdf4; }
 
-  .diagram{ text-align:center; margin:14px 0 6px; }
-  .diagram .mermaid{ display:inline-block; max-width:100%; }
-  .caption{ text-align:center; color:var(--muted); font-size:9pt; margin-bottom:14px; }
-  /* Wide diagrams get their own landscape page so text stays large. */
-  .wide{ page: land; }
-  .wide .diagram{ margin-top:0; }
-  .wide .mermaid svg{ max-width:100% !important; height:auto !important; }
+  /* ---------- Hand-built diagrams (pure HTML/CSS) ---------- */
+  .dg{ border:1px solid var(--line); border-radius:14px; padding:18px 16px; margin:14px 0 4px;
+    background:linear-gradient(180deg,#fbfcfe,#f3f7fd); break-inside:avoid; }
+  .dgm-title{ text-align:center; font-size:9.4pt; color:var(--muted); margin:6px 0 16px; font-weight:600; }
 
-  /* TOC */
-  .toc ol{ columns:2; column-gap:30px; padding-left:18px; }
-  .toc li{ break-inside:avoid; margin:3px 0; }
+  .node{ display:inline-block; border:1.5px solid #c7d4ea; background:#fff; border-radius:11px;
+    padding:9px 15px; font-weight:700; font-size:11pt; color:var(--ink); text-align:center;
+    box-shadow:0 1px 3px rgba(15,23,42,.06); }
+  .node small{ display:block; font-weight:500; font-size:8.6pt; color:var(--muted); margin-top:1px; }
+  .node.accent{ border-color:var(--brand); background:#eaf2ff; }
+  .node.ok{ border-color:#16a34a; background:#f0fdf4; }
+  .node.warn{ border-color:#d97706; background:#fffbeb; }
+  .node.gray{ background:#f8fafc; }
+
+  .arw{ color:#7c8aa0; font-size:16pt; font-weight:800; line-height:1; }
+  .arw.sm{ font-size:12pt; }
+  .stack{ display:flex; flex-direction:column; gap:9px; }
+  .row{ display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; }
+
+  /* layered architecture */
+  .layer{ border:1.5px solid #c7d4ea; border-radius:12px; background:#fff; padding:10px 14px;
+    box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .layer .lt{ font-weight:800; font-size:10.5pt; color:#0f172a; }
+  .layer .li{ font-size:9.2pt; color:#475569; }
+
+  /* sequence / steps */
+  .seq{ display:flex; flex-direction:column; }
+  .seq .m{ display:grid; grid-template-columns:26px auto 26px auto 1fr; align-items:center; gap:10px;
+    padding:8px 4px; border-bottom:1px dashed #e2e8f0; }
+  .seq .m:last-child{ border-bottom:none; }
+  .seq .n{ width:24px; height:24px; border-radius:50%; background:var(--brand); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:9pt; font-weight:800; }
+  .seq .a{ font-weight:800; font-size:10pt; color:#0f172a; white-space:nowrap; }
+  .seq .v{ color:var(--brand); font-weight:800; text-align:center; font-size:12pt; }
+  .seq .msg{ font-size:9.6pt; color:#334155; }
+
+  /* ERD cards */
+  .er{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .er-card{ border:1.5px solid #c7d4ea; border-radius:11px; overflow:hidden; background:#fff; break-inside:avoid; }
+  .er-h{ background:#0b1220; color:#fff; font-weight:800; font-size:10pt; padding:6px 11px; letter-spacing:.3px; }
+  .er-card ul{ margin:0; padding:6px 11px 8px; list-style:none; }
+  .er-card li{ display:flex; justify-content:space-between; gap:8px; font-size:9pt; padding:2px 0; border-bottom:1px dashed #eef2f8; }
+  .er-card li:last-child{ border-bottom:none; }
+  .er-card li em{ font-style:normal; color:var(--brand); font-weight:700; font-size:8.4pt; }
+  .rel{ margin-top:10px; font-size:9.2pt; color:#334155; }
+  .rel b{ color:#0f172a; }
 
   .kv{ font-size:10pt; }
-  .badge-req{ color:#b91c1c; font-weight:700; }
-  .small{ font-size:9pt; color:var(--muted); }
+  .toc ol{ columns:2; column-gap:30px; padding-left:18px; }
+  .toc li{ break-inside:avoid; margin:3px 0; }
 </style>
 </head>
 <body>
@@ -82,7 +112,7 @@
   <div class="meta">
     <b>Team:</b> Ultimate Team &nbsp;·&nbsp; <b>Track:</b> 04 — Small &amp; Medium Businesses<br/>
     <b>Event:</b> RoboCraft 2.0.0 — Phase 2 (working prototype)<br/>
-    <b>Audience:</b> internal engineering manual (team) &nbsp;·&nbsp; <b>Version:</b> 1.0 &nbsp;·&nbsp; <b>Date:</b> December 2026
+    <b>Audience:</b> internal engineering manual (team) &nbsp;·&nbsp; <b>Version:</b> 1.1 &nbsp;·&nbsp; <b>Date:</b> December 2026
   </div>
 </div>
 
@@ -113,9 +143,9 @@
     </ol>
   </div>
   <div class="box small">
-    This document is a complete engineering description of the prototype: architecture, data model, the agent
-    engine (tools, prompting, streaming), the human-approval guarantee, every page, every API route, security,
-    configuration, and operations. UML-style diagrams are embedded inline.
+    A complete engineering description of the prototype: architecture, data model, the agent engine (tools,
+    prompting, streaming), the human-approval guarantee, every page, every API route, security, configuration,
+    and operations. All diagrams are drawn in HTML/CSS.
   </div>
 </section>
 
@@ -140,10 +170,7 @@
     products are added <b>only</b> through the approve endpoint. A <b>cost-floor guard</b> is enforced twice, so a
     price can never fall to or below cost.
   </div>
-
-  <h3>Scope &amp; status</h3>
-  <p>A working prototype (Phase 2). Single store, single owner, SQLite, deployed to a Node host. Not yet a full
-  POS (no cart/checkout, customers, or suppliers) — see <a href="#roadmap">Roadmap</a>.</p>
+  <p>A working prototype (Phase 2). Single store, single owner, SQLite, deployed to a Node host.</p>
 </section>
 
 <!-- ============ 2. PROBLEM ============ -->
@@ -160,15 +187,15 @@
   <p>The bottleneck is <b>execution</b> (price + content + publish + stock accuracy), not visibility. An agent
   removes the time/skill barrier while keeping the owner in control through an approval gate.</p>
   <h3>Primary persona</h3>
-  <p><b>"The overworked shop owner"</b> — runs a small brick-and-mortar or online store, manages stock by hand or
-  in a spreadsheet, and needs outcomes (cash freed, stock accurate) more than tools.</p>
+  <p><b>"The overworked shop owner"</b> — runs a small store, manages stock by hand or in a spreadsheet, and needs
+  outcomes (cash freed, stock accurate) more than tools.</p>
 </section>
 
 <!-- ============ 3. PRODUCT OVERVIEW ============ -->
 <section class="chapter">
   <h2>3. Product Overview</h2>
-  <p>The application is a single web app (bilingual <b>Arabic RTL / English LTR</b>) with an owner-facing console
-  and a phone-friendly scanner. The agent lives in the chat and runs real tools.</p>
+  <p>A single web app (bilingual <b>Arabic RTL / English LTR</b>) with an owner-facing console and a
+  phone-friendly scanner. The agent lives in the chat and runs real tools.</p>
   <table>
     <tr><th>Page</th><th>Route</th><th>Purpose</th></tr>
     <tr><td>Dashboard</td><td><code>/</code></td><td>KPIs (frozen cash, stagnant, low stock, sales today), embedded agent chat, chart, activity</td></tr>
@@ -189,60 +216,51 @@
   <h3>4.1 System context</h3>
   <p>Who talks to what. The owner (or their phone camera) uses the web app; the app calls an OpenAI-compatible
   LLM, live public web sources, and Bluesky.</p>
-  <div class="wide">
-  <div class="diagram"><pre class="mermaid">
-flowchart LR
-  Owner(["Shop owner / staff"])
-  Phone(["Phone camera"])
-  Web["Makhzouni<br/>Next.js web app"]
-  LLM["LLM provider<br/>TokenHarbor / AMD"]
-  Net["Live public web<br/>search · pages · images"]
-  BS["Bluesky<br/>AT Protocol"]
-  Owner --> Web
-  Phone --> Web
-  Web --> LLM
-  Web --> Net
-  Web --> BS
-  </pre></div>
-  <div class="caption">Figure 1 — System context</div>
+  <div class="dg">
+    <div class="row" style="gap:20px">
+      <div class="stack">
+        <span class="node">Shop owner / staff</span>
+        <span class="node">Phone camera</span>
+      </div>
+      <span class="arw">➜</span>
+      <span class="node accent" style="padding:16px 24px; font-size:12.5pt">Makhzouni<small>Next.js web app</small></span>
+      <span class="arw">➜</span>
+      <div class="stack">
+        <span class="node">LLM provider<small>TokenHarbor / AMD</small></span>
+        <span class="node">Live public web<small>search · pages · images</small></span>
+        <span class="node">Bluesky<small>AT Protocol</small></span>
+      </div>
+    </div>
   </div>
+  <div class="dgm-title">Figure 1 — System context</div>
 
   <h3>4.2 Layered architecture</h3>
   <p>Presentation (pages + chat) → API routes → server domain (agent engine, pricing, publishing, web toolkit,
   barcode) → data (SQLite + media files).</p>
-  <div class="wide">
-  <div class="diagram"><pre class="mermaid">
-flowchart TB
-  subgraph P["Presentation (app/ + components/)"]
-    Pages["Pages: Dashboard · Scan · Inventory · Agent · Approvals · Posts · Labels · Settings"]
-    Chat["Chat UI: streaming trace, Markdown/LaTeX"]
-  end
-  subgraph A["API routes (app/api/)"]
-    R1["/api/agent"]
-    R2["/api/actions/*/approve|reject"]
-    R3["/api/products · /api/scan · /api/sales · /api/movements"]
-    R4["/api/settings · /api/uploads · /api/labels · /api/conversations"]
-  end
-  subgraph D["Server domain (server/)"]
-    Eng["agent: prompt · tools · stream runner"]
-    Pri["domain/pricing — cost floor"]
-    Cat["domain/catalog — subtype→image"]
-    Pla["domain/platforms — post limits"]
-    Pub["publish/bluesky — text + image"]
-    WT["search — web toolkit"]
-    Bar["barcode — Code128"]
-  end
-  subgraph DS["Data"]
-    DB[("SQLite + Drizzle")]
-    Med["public/products · public/uploads"]
-  end
-  Pages --> A
-  Chat --> R1
-  A --> D
-  D --> DS
-  </pre></div>
-  <div class="caption">Figure 2 — Layered architecture</div>
+  <div class="dg">
+    <div class="stack" style="gap:4px">
+      <div class="layer">
+        <span class="lt">① Presentation</span>
+        <div class="li">Pages: Dashboard · Scanner · Inventory · Agent · Approvals · Posts · Labels · Settings &nbsp;|&nbsp; Chat UI with streaming trace + Markdown/LaTeX</div>
+      </div>
+      <div style="text-align:center" class="arw">▼</div>
+      <div class="layer">
+        <span class="lt">② API routes <span class="small">(app/api)</span></span>
+        <div class="li">/agent &nbsp;·&nbsp; /actions/*/approve|reject &nbsp;·&nbsp; /products &nbsp;·&nbsp; /scan &nbsp;·&nbsp; /sales &nbsp;·&nbsp; /movements &nbsp;·&nbsp; /settings &nbsp;·&nbsp; /uploads &nbsp;·&nbsp; /labels &nbsp;·&nbsp; /conversations</div>
+      </div>
+      <div style="text-align:center" class="arw">▼</div>
+      <div class="layer">
+        <span class="lt">③ Server domain <span class="small">(server)</span></span>
+        <div class="li">Agent engine (prompt · tools · stream runner) &nbsp;·&nbsp; pricing (cost floor) &nbsp;·&nbsp; catalog &nbsp;·&nbsp; platform limits &nbsp;·&nbsp; web-search toolkit &nbsp;·&nbsp; Bluesky poster &nbsp;·&nbsp; Code128 barcode</div>
+      </div>
+      <div style="text-align:center" class="arw">▼</div>
+      <div class="layer" style="border-color:#16a34a; background:#f0fdf4">
+        <span class="lt">④ Data</span>
+        <div class="li">SQLite + Drizzle &nbsp;·&nbsp; <code>public/products</code> &nbsp;·&nbsp; <code>public/uploads</code></div>
+      </div>
+    </div>
   </div>
+  <div class="dgm-title">Figure 2 — Layered architecture</div>
 
   <h3>4.3 Component / module map</h3>
   <table>
@@ -251,7 +269,7 @@ flowchart TB
     <tr><td><code>server/agent/tools.ts</code></td><td>All 18 agent tools (real DB/web/vision/publish actions).</td></tr>
     <tr><td><code>server/agent/run.ts</code></td><td>Streaming engine — consumes the model's stream, emits typed events.</td></tr>
     <tr><td><code>server/actions/execute.ts</code></td><td><b>The only writer.</b> approve/reject; cost floor re-check; publish.</td></tr>
-    <tr><td><code>server/db/*</code></td><td>Drizzle schema, client, seed, and all queries (products, movements, actions, conversations, settings).</td></tr>
+    <tr><td><code>server/db/*</code></td><td>Drizzle schema, client, seed, and all queries.</td></tr>
     <tr><td><code>server/domain/pricing.ts</code></td><td>Discount bands + cost-floor clamp.</td></tr>
     <tr><td><code>server/domain/platforms.ts</code></td><td>Per-platform character limits + grapheme-safe clamp.</td></tr>
     <tr><td><code>server/domain/catalog.ts</code></td><td>Product subtype → image mapping.</td></tr>
@@ -262,27 +280,24 @@ flowchart TB
   </table>
 
   <h3>4.4 Runtime topology (deployment)</h3>
-  <div class="wide">
-  <div class="diagram"><pre class="mermaid">
-flowchart LR
-  subgraph C["Clients"]
-    L["Laptop browser"]
-    P["Phone browser (camera)"]
-  end
-  Net(("HTTPS"))
-  L --- Net
-  P --- Net
-  Net --- S
-  subgraph S["Node server (persistent disk)"]
-    N["Next.js 16"]
-    DBf[("data/app.db")]
-    Up["public/uploads/"]
-  end
-  N --> DBf
-  N --> Up
-  N --- X["External: LLM · web sources · Bluesky"]
-  </pre></div>
-  <div class="caption">Figure 3 — Runtime topology. The server needs <b>persistent storage</b>; the phone camera needs <b>HTTPS</b>.</div>
+  <div class="dg">
+    <div class="row" style="gap:16px">
+      <div class="stack">
+        <span class="node">Laptop browser</span>
+        <span class="node">Phone browser<small>camera</small></span>
+      </div>
+      <span class="arw">➜</span>
+      <span class="node gray">HTTPS</span>
+      <span class="arw">➜</span>
+      <div class="layer" style="min-width:230px; border-color:var(--brand); background:#eaf2ff">
+        <span class="lt">Node server <span class="small">(persistent disk)</span></span>
+        <div class="li">Next.js 16 &nbsp;·&nbsp; <code>data/app.db</code> &nbsp;·&nbsp; <code>public/uploads/</code></div>
+      </div>
+      <span class="arw">➜</span>
+      <span class="node">LLM · web sources · Bluesky</span>
+    </div>
+  </div>
+  <div class="dgm-title">Figure 3 — Runtime topology. The server needs <b>persistent storage</b>; the phone camera needs <b>HTTPS</b>.</div>
 </section>
 
 <!-- ============ 5. STACK ============ -->
@@ -307,77 +322,101 @@ flowchart LR
   <h2>6. Data Model</h2>
   <p>SQLite via Drizzle. Seven tables: the catalog, the stock ledger, agent actions (the approval queue),
   an audit log, settings, and a persisted chat (conversations + messages).</p>
-  <div class="wide">
-  <div class="diagram"><pre class="mermaid">
-erDiagram
-  PRODUCTS ||--o{ STOCK_MOVEMENTS : "logs"
-  PRODUCTS ||--o{ ACTIONS : "target of"
-  CONVERSATIONS ||--o{ MESSAGES : "contains"
-  PRODUCTS {
-    text id PK
-    text barcode
-    text name
-    text category
-    real cost_price
-    real selling_price
-    int stock_qty
-    int low_stock_threshold
-    text last_sold_date
-    text media_asset_path
-    text created_at
-  }
-  STOCK_MOVEMENTS {
-    text id PK
-    text product_id FK
-    text type "sale|receive|adjust|loss"
-    int qty
-    text source "scan|manual|agent"
-    text created_at
-  }
-  ACTIONS {
-    text id PK
-    text kind "discount|sourcing"
-    text product_id
-    real old_price
-    real new_price
-    real discount_pct
-    text platform
-    text post_text
-    text payload_json
-    text status "pending|published|rejected"
-    text published_url
-    text artifact_path
-  }
-  AUDIT_LOG {
-    int id PK
-    text action_id
-    text event
-    text payload_json
-    text created_at
-  }
-  SETTINGS {
-    text key PK
-    text value
-  }
-  CONVERSATIONS {
-    text id PK
-    text title
-    int message_count
-    text updated_at
-  }
-  MESSAGES {
-    text id PK
-    text conversation_id FK
-    int seq
-    text type "user|step|tool|assistant"
-    text role
-    text text
-    text tool_name
-    text detail_json
-  }
-  </pre></div>
-  <div class="caption">Figure 4 — Entity relationship diagram</div>
+
+  <div class="dg">
+    <div class="er">
+      <div class="er-card">
+        <div class="er-h">PRODUCTS</div>
+        <ul>
+          <li><span>id</span><em>PK</em></li>
+          <li><span>barcode</span><em>unique</em></li>
+          <li><span>name</span></li>
+          <li><span>category</span></li>
+          <li><span>cost_price</span><em>floor</em></li>
+          <li><span>selling_price</span></li>
+          <li><span>stock_qty</span></li>
+          <li><span>low_stock_threshold</span></li>
+          <li><span>last_sold_date</span><em>stagnation</em></li>
+          <li><span>media_asset_path</span></li>
+          <li><span>created_at</span></li>
+        </ul>
+      </div>
+      <div class="er-card">
+        <div class="er-h">STOCK_MOVEMENTS</div>
+        <ul>
+          <li><span>id</span><em>PK</em></li>
+          <li><span>product_id</span><em>FK</em></li>
+          <li><span>type</span><em>sale/receive/adjust</em></li>
+          <li><span>qty</span><em>signed</em></li>
+          <li><span>note</span></li>
+          <li><span>source</span><em>scan/manual/agent</em></li>
+          <li><span>created_at</span></li>
+        </ul>
+      </div>
+      <div class="er-card">
+        <div class="er-h">ACTIONS</div>
+        <ul>
+          <li><span>id</span><em>PK</em></li>
+          <li><span>kind</span><em>discount/sourcing</em></li>
+          <li><span>product_id</span></li>
+          <li><span>old_price / new_price</span></li>
+          <li><span>discount_pct</span></li>
+          <li><span>platform</span></li>
+          <li><span>post_text</span></li>
+          <li><span>payload_json</span></li>
+          <li><span>status</span><em>pending→published/rejected</em></li>
+          <li><span>published_url / artifact_path</span></li>
+        </ul>
+      </div>
+      <div class="er-card">
+        <div class="er-h">AUDIT_LOG</div>
+        <ul>
+          <li><span>id</span><em>PK</em></li>
+          <li><span>action_id</span></li>
+          <li><span>event</span></li>
+          <li><span>payload_json</span></li>
+          <li><span>created_at</span></li>
+        </ul>
+      </div>
+      <div class="er-card">
+        <div class="er-h">CONVERSATIONS</div>
+        <ul>
+          <li><span>id</span><em>PK</em></li>
+          <li><span>title</span></li>
+          <li><span>preview</span></li>
+          <li><span>message_count</span></li>
+          <li><span>status</span></li>
+          <li><span>created_at / updated_at</span></li>
+        </ul>
+      </div>
+      <div class="er-card">
+        <div class="er-h">MESSAGES</div>
+        <ul>
+          <li><span>id</span><em>PK</em></li>
+          <li><span>conversation_id</span><em>FK</em></li>
+          <li><span>seq</span></li>
+          <li><span>type</span><em>user/step/tool/assistant</em></li>
+          <li><span>role</span></li>
+          <li><span>text</span></li>
+          <li><span>tool_name / detail_json</span></li>
+        </ul>
+      </div>
+      <div class="er-card" style="grid-column:1 / -1">
+        <div class="er-h">SETTINGS</div>
+        <ul>
+          <li><span>key</span><em>PK</em></li>
+          <li><span>value</span><em>provider · keys · store · bluesky</em></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rel">
+      <b>Relationships:</b> PRODUCTS 1—∞ STOCK_MOVEMENTS (each movement logs one product) &nbsp;·&nbsp;
+      PRODUCTS 1—∞ ACTIONS (an action targets one product; sourcing uses “-”) &nbsp;·&nbsp;
+      CONVERSATIONS 1—∞ MESSAGES (a thread contains its ordered messages) &nbsp;·&nbsp;
+      AUDIT_LOG references an action by id.
+    </div>
   </div>
+  <div class="dgm-title">Figure 4 — Entity relationship diagram</div>
 
   <h3>Key tables</h3>
   <h4>products — the catalog</h4>
@@ -386,14 +425,13 @@ erDiagram
   every discount.</p>
   <h4>stock_movements — the ledger</h4>
   <p>Every sale/receive/adjust is appended here (signed <code>qty</code>). This is the auditable proof that the
-  system "touches reality" — the numbers move because real events happened.</p>
+  system "touches reality".</p>
   <h4>actions — the approval queue</h4>
-  <p>A single table with a <code>kind</code> discriminator: <code>discount</code> (a social post + price change) or
-  <code>sourcing</code> (a new product). <code>status</code> moves <b>pending → published / rejected</b> only via
-  the approve endpoint. <code>payload_json</code> holds the sourcing product details.</p>
+  <p>One table with a <code>kind</code> discriminator: <code>discount</code> (post + price change) or
+  <code>sourcing</code> (new product). <code>status</code> moves <b>pending → published / rejected</b> only via the
+  approve endpoint.</p>
   <h4>conversations + messages — persisted chat</h4>
-  <p>The agent's trace is stored as ordered messages (user, step, tool, assistant) so a thread survives navigation
-  and reloads.</p>
+  <p>The agent's trace is stored as ordered messages so a thread survives navigation and reloads.</p>
 </section>
 
 <!-- ============ 7. THE AGENT ============ -->
@@ -410,31 +448,20 @@ erDiagram
   </ul>
 
   <h3>7.2 The execution loop</h3>
-  <div class="wide">
-  <div class="diagram"><pre class="mermaid">
-sequenceDiagram
-  autonumber
-  participant U as User (chat)
-  participant API as /api/agent
-  participant M as LLM (tools)
-  participant T as Tool
-  participant DB as SQLite
-  U->>API: POST goal + conversationId
-  API->>DB: save user message
-  API->>M: streamText(system, history, tools)
-  loop until the model stops
-    M-->>API: tool-call(name, args)
-    API->>T: execute
-    T->>DB: read / write (real)
-    T-->>API: result
-    API-->>U: NDJSON event (tool_start / tool_result / reasoning)
-  end
-  M-->>API: final assistant text
-  API->>DB: persist steps, tools, answer
-  API-->>U: assistant + done
-  </pre></div>
-  <div class="caption">Figure 5 — Agent loop with live streaming</div>
+  <div class="dg">
+    <div class="seq">
+      <div class="m"><span class="n">1</span><span class="a">User</span><span class="v">→</span><span class="a">/api/agent</span><span class="msg">POST goal + conversationId</span></div>
+      <div class="m"><span class="n">2</span><span class="a">/api/agent</span><span class="v">→</span><span class="a">SQLite</span><span class="msg">save the user message</span></div>
+      <div class="m"><span class="n">3</span><span class="a">/api/agent</span><span class="v">→</span><span class="a">LLM</span><span class="msg">streamText(system, history, tools)</span></div>
+      <div class="m"><span class="n">4</span><span class="a">LLM</span><span class="v">→</span><span class="a">Tool</span><span class="msg">tool-call(name, args)</span></div>
+      <div class="m"><span class="n">5</span><span class="a">Tool</span><span class="v">→</span><span class="a">SQLite / Web</span><span class="msg">real read or write</span></div>
+      <div class="m"><span class="n">6</span><span class="a">/api/agent</span><span class="v">→</span><span class="a">User</span><span class="msg">stream NDJSON event (tool_start / result / reasoning)</span></div>
+      <div class="m"><span class="n">7</span><span class="a">LLM</span><span class="v">→</span><span class="a">/api/agent</span><span class="msg">final assistant text (loop ends)</span></div>
+      <div class="m"><span class="n">8</span><span class="a">/api/agent</span><span class="v">→</span><span class="a">SQLite</span><span class="msg">persist steps, tools, answer</span></div>
+      <div class="m"><span class="n">9</span><span class="a">/api/agent</span><span class="v">→</span><span class="a">User</span><span class="msg">assistant + done</span></div>
+    </div>
   </div>
+  <div class="dgm-title">Figure 5 — Agent loop with live streaming</div>
 
   <h3>7.3 Streaming protocol</h3>
   <p><code>/api/agent</code> returns <b>NDJSON</b> (one JSON object per line). The client renders each event
@@ -487,19 +514,20 @@ sequenceDiagram
 <section class="chapter">
   <h2>8. Human-in-the-Loop</h2>
   <p>This is the competition's "approval point", implemented — not described.</p>
-  <div class="diagram"><pre class="mermaid">
-stateDiagram-v2
-  [*] --> pending : agent proposes (discount or sourcing)
-  pending --> published : owner approves → real write + publish
-  pending --> rejected : owner rejects → no effect
-  published --> [*]
-  rejected --> [*]
-  </pre></div>
-  <div class="caption">Figure 6 — Action lifecycle</div>
+  <div class="dg">
+    <div class="row" style="gap:14px">
+      <span class="node accent">pending<small>agent proposes</small></span>
+      <span class="arw sm">➜<br/><span class="small" style="font-weight:700;color:#16a34a">approve</span></span>
+      <span class="node ok">published<small>real write + publish</small></span>
+      <span style="width:26px"></span>
+      <span class="node warn">rejected<small>no effect</small></span>
+    </div>
+  </div>
+  <div class="dgm-title">Figure 6 — Action lifecycle (pending is the only state the agent can create)</div>
   <ul>
-    <li>The agent can <b>only</b> insert a <code>pending</code> action. It has no write path to prices or publishing.</li>
-    <li><code>POST /api/actions/[id]/approve</code> is the sole executor: it re-checks the <b>cost floor</b>, then
-    writes the price / inserts the product and publishes.</li>
+    <li>On <b>approve</b>: the pending action → <b>published</b> (price written / product inserted, then publish).
+    On <b>reject</b>: → <b>rejected</b>, nothing happens.</li>
+    <li>The agent has no write path to prices or publishing; <code>POST /api/actions/[id]/approve</code> is the sole executor.</li>
     <li>Every transition is written to <code>audit_log</code>.</li>
   </ul>
   <div class="box warn"><b>Cost-floor guard, enforced twice:</b> in the pricing tool <i>and</i> again inside the
@@ -514,56 +542,60 @@ stateDiagram-v2
   <p>Find stale items → read one → vision copy → propose a safe discount → (Posts) preview → approve → price + publish.</p>
 
   <h3>9.2 Sourcing</h3>
-  <div class="wide">
-  <div class="diagram"><pre class="mermaid">
-flowchart TD
-  Ask["Owner asks for product ideas"] --> S["web_search / fetch_url (real)"]
-  S --> Img["search_images → download_image"]
-  Img --> Draft["draft_product → PENDING sourcing"]
-  Draft --> Appr{"Approvals inbox"}
-  Appr -->|approve| Add["insert product with image"]
-  Appr -->|reject| Discard["discard"]
-  </pre></div>
-  <div class="caption">Figure 7 — Sourcing flow</div>
+  <div class="dg">
+    <div class="row" style="gap:12px">
+      <span class="node">Owner asks for ideas</span>
+      <span class="arw">➜</span>
+      <span class="node">web_search / fetch_url<small>real web</small></span>
+      <span class="arw">➜</span>
+      <span class="node">search_images<small>→ download_image</small></span>
+      <span class="arw">➜</span>
+      <span class="node accent">draft_product<small>pending sourcing</small></span>
+      <span class="arw">➜</span>
+      <span class="node warn">Approvals inbox</span>
+    </div>
+    <div class="row" style="gap:12px; margin-top:10px">
+      <span class="node ok">approve → insert product with image</span>
+      <span class="arw sm" style="color:#94a3b8">|</span>
+      <span class="node gray">reject → discard</span>
+    </div>
   </div>
+  <div class="dgm-title">Figure 7 — Sourcing flow</div>
 
   <h3>9.3 Sell / Receive (the barcode loop)</h3>
-  <div class="wide">
-  <div class="diagram"><pre class="mermaid">
-flowchart LR
-  Scan["Scan / enter barcode"] --> Find["find product"]
-  Find --> Act{"Sell / Receive / Adjust"}
-  Act -->|Sell| Dec["stock − n · lastSold = today"]
-  Act -->|Receive| Inc["stock + n"]
-  Act -->|Adjust| Set["set exact qty"]
-  Dec --> Mov[("append movement")]
-  Inc --> Mov
-  Set --> Mov
-  </pre></div>
-  <div class="caption">Figure 8 — Stock-movement loop. A sale removes the item from the stagnant list immediately.</div>
+  <div class="dg">
+    <div class="row" style="gap:12px">
+      <span class="node">Scan / enter barcode</span>
+      <span class="arw">➜</span>
+      <span class="node">find product</span>
+      <span class="arw">➜</span>
+      <span class="node accent">Sell / Receive / Adjust</span>
+    </div>
+    <div class="row" style="gap:12px; margin-top:10px">
+      <span class="node">Sell → <b>stock − n</b><small>lastSold = today</small></span>
+      <span class="node">Receive → <b>stock + n</b></span>
+      <span class="node">Adjust → set exact qty</span>
+    </div>
+    <div style="text-align:center; margin-top:8px" class="arw">▼</div>
+    <div class="row"><span class="node ok">append movement (ledger)</span></div>
   </div>
+  <div class="dgm-title">Figure 8 — Stock-movement loop. A sale removes the item from the stagnant list immediately.</div>
 
   <h3>9.4 Publishing (Bluesky, with image)</h3>
-  <div class="wide">
-  <div class="diagram"><pre class="mermaid">
-sequenceDiagram
-  autonumber
-  participant O as Owner
-  participant API as approve endpoint
-  participant DB as SQLite
-  participant BS as Bluesky (AT Protocol)
-  O->>API: approve action
-  API->>DB: re-check cost floor
-  API->>DB: updatePrice / insert product
-  API->>BS: createSession (handle + app password)
-  API->>BS: uploadBlob(image)
-  API->>BS: createRecord(post + image embed)
-  BS-->>API: post URL
-  API->>DB: mark published + artifact path
-  API-->>O: result + published URL (+ /published/&lt;id&gt;)
-  </pre></div>
-  <div class="caption">Figure 9 — Publishing sequence</div>
+  <div class="dg">
+    <div class="seq">
+      <div class="m"><span class="n">1</span><span class="a">Owner</span><span class="v">→</span><span class="a">approve endpoint</span><span class="msg">approve action</span></div>
+      <div class="m"><span class="n">2</span><span class="a">endpoint</span><span class="v">→</span><span class="a">SQLite</span><span class="msg">re-check cost floor</span></div>
+      <div class="m"><span class="n">3</span><span class="a">endpoint</span><span class="v">→</span><span class="a">SQLite</span><span class="msg">updatePrice / insert product</span></div>
+      <div class="m"><span class="n">4</span><span class="a">endpoint</span><span class="v">→</span><span class="a">Bluesky</span><span class="msg">createSession (handle + app password)</span></div>
+      <div class="m"><span class="n">5</span><span class="a">endpoint</span><span class="v">→</span><span class="a">Bluesky</span><span class="msg">uploadBlob(image)</span></div>
+      <div class="m"><span class="n">6</span><span class="a">endpoint</span><span class="v">→</span><span class="a">Bluesky</span><span class="msg">createRecord(post + image embed)</span></div>
+      <div class="m"><span class="n">7</span><span class="a">Bluesky</span><span class="v">→</span><span class="a">endpoint</span><span class="msg">post URL</span></div>
+      <div class="m"><span class="n">8</span><span class="a">endpoint</span><span class="v">→</span><span class="a">SQLite</span><span class="msg">mark published + artifact path</span></div>
+      <div class="m"><span class="n">9</span><span class="a">endpoint</span><span class="v">→</span><span class="a">Owner</span><span class="msg">result + published URL (+ /published/&lt;id&gt;)</span></div>
+    </div>
   </div>
+  <div class="dgm-title">Figure 9 — Publishing sequence</div>
   <div class="box small">Posts are clamped to the platform's limit (Bluesky 300 graphemes; X 280; IG 2200; …) at a
   word boundary, so text is never cut mid-sentence.</div>
 </section>
@@ -580,8 +612,8 @@ sequenceDiagram
     <tr><td><code>search_images</code></td><td>Openverse → Wikimedia Commons</td><td>Real product photos.</td></tr>
     <tr><td><code>download_image</code></td><td>Fetch bytes → <code>public/uploads/</code></td><td>Type/size checked; used for products &amp; posts.</td></tr>
   </table>
-  <p class="small">The engineering-critical detail: the reader endpoint rejects requests carrying a browser
-  User-Agent, so the toolkit sends a minimal one. Results are cached ~10 minutes.</p>
+  <p class="small">Engineering detail: the reader endpoint rejects requests carrying a browser User-Agent, so the
+  toolkit sends a minimal one. Results are cached ~10 minutes.</p>
 </section>
 
 <!-- ============ 11. BARCODE ============ -->
@@ -698,7 +730,6 @@ npm run dev            # http://localhost:3000</code></pre>
 <!-- ============ 17. TESTING ============ -->
 <section class="chapter">
   <h2>17. Verification &amp; Testing</h2>
-  <p>What has been verified in the working prototype:</p>
   <table>
     <tr><th>Check</th><th>Result</th></tr>
     <tr><td>Agent end-to-end (CLI + HTTP)</td><td>Multi-step tool calls; persisted trace; Arabic/English answers.</td></tr>
@@ -748,13 +779,5 @@ npm run dev            # http://localhost:3000</code></pre>
   <p class="small" style="margin-top:26px">© 2026 Ultimate Team · Makhzouni · RoboCraft 2.0.0 — Track 04. Internal technical documentation.</p>
 </section>
 
-<script>
-  mermaid.initialize({ startOnLoad:false, theme:"base",
-    themeVariables:{ fontFamily:"Segoe UI, system-ui, sans-serif", fontSize:"16px",
-      primaryColor:"#e8efff", primaryBorderColor:"#2563eb", lineColor:"#64748b", primaryTextColor:"#0b1526" },
-    flowchart:{ htmlLabels:true, curve:"basis" },
-    securityLevel:"loose" });
-  window.addEventListener("load", async () => { try { await mermaid.run(); } catch(e){} });
-</script>
 </body>
 </html>
