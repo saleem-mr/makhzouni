@@ -14,7 +14,8 @@
     font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
     font-size:11.2pt; line-height:1.62; }
 
-  @page{ size:A4; margin:16mm 15mm; }
+  @page{ size:A4; margin:12mm 11mm; }
+  @page land{ size:A4 landscape; margin:11mm 12mm; }
   @page:first{ margin:0; }
 
   h1,h2,h3,h4{ line-height:1.25; color:var(--ink); }
@@ -57,6 +58,10 @@
   .diagram{ text-align:center; margin:14px 0 6px; }
   .diagram .mermaid{ display:inline-block; max-width:100%; }
   .caption{ text-align:center; color:var(--muted); font-size:9pt; margin-bottom:14px; }
+  /* Wide diagrams get their own landscape page so text stays large. */
+  .wide{ page: land; }
+  .wide .diagram{ margin-top:0; }
+  .wide .mermaid svg{ max-width:100% !important; height:auto !important; }
 
   /* TOC */
   .toc ol{ columns:2; column-gap:30px; padding-left:18px; }
@@ -184,6 +189,7 @@
   <h3>4.1 System context</h3>
   <p>Who talks to what. The owner (or their phone camera) uses the web app; the app calls an OpenAI-compatible
   LLM, live public web sources, and Bluesky.</p>
+  <div class="wide">
   <div class="diagram"><pre class="mermaid">
 flowchart LR
   Owner(["Shop owner / staff"])
@@ -199,10 +205,12 @@ flowchart LR
   Web --> BS
   </pre></div>
   <div class="caption">Figure 1 — System context</div>
+  </div>
 
   <h3>4.2 Layered architecture</h3>
   <p>Presentation (pages + chat) → API routes → server domain (agent engine, pricing, publishing, web toolkit,
   barcode) → data (SQLite + media files).</p>
+  <div class="wide">
   <div class="diagram"><pre class="mermaid">
 flowchart TB
   subgraph P["Presentation (app/ + components/)"]
@@ -234,6 +242,7 @@ flowchart TB
   D --> DS
   </pre></div>
   <div class="caption">Figure 2 — Layered architecture</div>
+  </div>
 
   <h3>4.3 Component / module map</h3>
   <table>
@@ -253,6 +262,7 @@ flowchart TB
   </table>
 
   <h3>4.4 Runtime topology (deployment)</h3>
+  <div class="wide">
   <div class="diagram"><pre class="mermaid">
 flowchart LR
   subgraph C["Clients"]
@@ -297,6 +307,7 @@ flowchart LR
   <h2>6. Data Model</h2>
   <p>SQLite via Drizzle. Seven tables: the catalog, the stock ledger, agent actions (the approval queue),
   an audit log, settings, and a persisted chat (conversations + messages).</p>
+  <div class="wide">
   <div class="diagram"><pre class="mermaid">
 erDiagram
   PRODUCTS ||--o{ STOCK_MOVEMENTS : "logs"
@@ -366,6 +377,7 @@ erDiagram
   }
   </pre></div>
   <div class="caption">Figure 4 — Entity relationship diagram</div>
+  </div>
 
   <h3>Key tables</h3>
   <h4>products — the catalog</h4>
@@ -398,6 +410,7 @@ erDiagram
   </ul>
 
   <h3>7.2 The execution loop</h3>
+  <div class="wide">
   <div class="diagram"><pre class="mermaid">
 sequenceDiagram
   autonumber
@@ -421,6 +434,7 @@ sequenceDiagram
   API-->>U: assistant + done
   </pre></div>
   <div class="caption">Figure 5 — Agent loop with live streaming</div>
+  </div>
 
   <h3>7.3 Streaming protocol</h3>
   <p><code>/api/agent</code> returns <b>NDJSON</b> (one JSON object per line). The client renders each event
@@ -500,6 +514,7 @@ stateDiagram-v2
   <p>Find stale items → read one → vision copy → propose a safe discount → (Posts) preview → approve → price + publish.</p>
 
   <h3>9.2 Sourcing</h3>
+  <div class="wide">
   <div class="diagram"><pre class="mermaid">
 flowchart TD
   Ask["Owner asks for product ideas"] --> S["web_search / fetch_url (real)"]
@@ -510,8 +525,10 @@ flowchart TD
   Appr -->|reject| Discard["discard"]
   </pre></div>
   <div class="caption">Figure 7 — Sourcing flow</div>
+  </div>
 
   <h3>9.3 Sell / Receive (the barcode loop)</h3>
+  <div class="wide">
   <div class="diagram"><pre class="mermaid">
 flowchart LR
   Scan["Scan / enter barcode"] --> Find["find product"]
@@ -524,8 +541,10 @@ flowchart LR
   Set --> Mov
   </pre></div>
   <div class="caption">Figure 8 — Stock-movement loop. A sale removes the item from the stagnant list immediately.</div>
+  </div>
 
   <h3>9.4 Publishing (Bluesky, with image)</h3>
+  <div class="wide">
   <div class="diagram"><pre class="mermaid">
 sequenceDiagram
   autonumber
@@ -544,6 +563,7 @@ sequenceDiagram
   API-->>O: result + published URL (+ /published/&lt;id&gt;)
   </pre></div>
   <div class="caption">Figure 9 — Publishing sequence</div>
+  </div>
   <div class="box small">Posts are clamped to the platform's limit (Bluesky 300 graphemes; X 280; IG 2200; …) at a
   word boundary, so text is never cut mid-sentence.</div>
 </section>
@@ -730,7 +750,7 @@ npm run dev            # http://localhost:3000</code></pre>
 
 <script>
   mermaid.initialize({ startOnLoad:false, theme:"base",
-    themeVariables:{ fontFamily:"Segoe UI, system-ui, sans-serif", fontSize:"14px",
+    themeVariables:{ fontFamily:"Segoe UI, system-ui, sans-serif", fontSize:"16px",
       primaryColor:"#e8efff", primaryBorderColor:"#2563eb", lineColor:"#64748b", primaryTextColor:"#0b1526" },
     flowchart:{ htmlLabels:true, curve:"basis" },
     securityLevel:"loose" });
