@@ -56,3 +56,6 @@ next-env.d.ts
 # internal working docs (kept locally, not published)
 context.md
 plan.md
+
+# documentation build artifacts (vendored)
+docs/manual/mermaid.min.js

@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Makhzouni — Technical Documentation</title>
+<script src="mermaid.min.js"></script>
+<style>
+  :root{
+    --ink:#0b1526; --muted:#5b6472; --line:#dbe3ef; --brand:#2563eb; --brand2:#0891b2;
+    --bg:#ffffff; --soft:#f6f8fc; --code:#0f172a; --codebg:#f1f5f9;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; color:var(--ink); background:var(--bg);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    font-size:11.2pt; line-height:1.62; }
+
+  @page{ size:A4; margin:16mm 15mm; }
+  @page:first{ margin:0; }
+
+  h1,h2,h3,h4{ line-height:1.25; color:var(--ink); }
+  h2{ font-size:19pt; margin:0 0 10px; padding-bottom:6px; border-bottom:3px solid var(--brand); }
+  h3{ font-size:14pt; margin:22px 0 6px; color:#123; }
+  h4{ font-size:11.8pt; margin:16px 0 4px; color:#234; }
+  p{ margin:7px 0; }
+  a{ color:var(--brand); text-decoration:none; }
+  code{ font-family:"JetBrains Mono",Consolas,Menlo,monospace; background:var(--codebg);
+    padding:1px 5px; border-radius:5px; font-size:9.6pt; }
+  pre{ background:var(--code); color:#e6edf7; padding:12px 14px; border-radius:10px; overflow:auto;
+    font-size:9.2pt; line-height:1.5; }
+  pre code{ background:none; color:inherit; padding:0; }
+  table{ width:100%; border-collapse:collapse; margin:10px 0; font-size:10pt; }
+  th,td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+  th{ background:var(--soft); font-weight:700; }
+  tr:nth-child(even) td{ background:#fafbfe; }
+  .muted{ color:var(--muted); }
+  .tag{ display:inline-block; background:#e8efff; color:#1d4ed8; border-radius:999px;
+    padding:1px 9px; font-size:8.6pt; font-weight:700; }
+
+  /* Cover */
+  .cover{ height:297mm; padding:34mm 24mm; color:#fff;
+    background:linear-gradient(150deg,#0b1220 0%,#10224a 55%,#0b6b7a 100%); page-break-after:always; position:relative; }
+  .cover .brandrow{ display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.5px; }
+  .cover .logo{ width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#3b82f6,#22d3ee); }
+  .cover h1{ font-size:40pt; margin:70px 0 6px; color:#fff; }
+  .cover h2{ border:none; color:#cbd5e1; font-size:16pt; font-weight:400; }
+  .cover .meta{ position:absolute; bottom:34mm; left:24mm; right:24mm; color:#cbd5e1; font-size:10.5pt; }
+  .cover .meta b{ color:#fff; }
+
+  section.chapter{ page-break-before:always; }
+  .lead{ font-size:12.4pt; color:#334155; }
+
+  .box{ border:1px solid var(--line); border-left:4px solid var(--brand); background:var(--soft);
+    padding:10px 14px; border-radius:8px; margin:12px 0; }
+  .box.warn{ border-left-color:#d97706; background:#fffbeb; }
+  .box.ok{ border-left-color:#16a34a; background:#f0fdf4; }
+
+  .diagram{ text-align:center; margin:14px 0 6px; }
+  .diagram .mermaid{ display:inline-block; max-width:100%; }
+  .caption{ text-align:center; color:var(--muted); font-size:9pt; margin-bottom:14px; }
+
+  /* TOC */
+  .toc ol{ columns:2; column-gap:30px; padding-left:18px; }
+  .toc li{ break-inside:avoid; margin:3px 0; }
+
+  .kv{ font-size:10pt; }
+  .badge-req{ color:#b91c1c; font-weight:700; }
+  .small{ font-size:9pt; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="brandrow"><span class="logo"></span> MAKHZOUNI · مخزوني</div>
+  <h1>Technical Documentation</h1>
+  <h2>An autonomous AI agent that keeps a small shop's inventory healthy — liquidation, sourcing, sales, and marketing, with a human-approval gate.</h2>
+  <div class="meta">
+    <b>Team:</b> Ultimate Team &nbsp;·&nbsp; <b>Track:</b> 04 — Small &amp; Medium Businesses<br/>
+    <b>Event:</b> RoboCraft 2.0.0 — Phase 2 (working prototype)<br/>
+    <b>Audience:</b> internal engineering manual (team) &nbsp;·&nbsp; <b>Version:</b> 1.0 &nbsp;·&nbsp; <b>Date:</b> December 2026
+  </div>
+</div>
+
+<!-- ============ TOC ============ -->
+<section>
+  <h2>Contents</h2>
+  <div class="toc">
+    <ol>
+      <li>Executive Summary</li>
+      <li>Problem &amp; Target Users</li>
+      <li>Product Overview</li>
+      <li>System Architecture</li>
+      <li>Technology Stack</li>
+      <li>Data Model</li>
+      <li>The Agent</li>
+      <li>Human-in-the-Loop</li>
+      <li>Core Flows</li>
+      <li>Web Toolkit</li>
+      <li>Barcode &amp; Labels</li>
+      <li>Frontend</li>
+      <li>API Reference</li>
+      <li>Security &amp; Data Safety</li>
+      <li>Configuration &amp; Environment</li>
+      <li>Setup, Build &amp; Operations</li>
+      <li>Verification &amp; Testing</li>
+      <li>Limitations &amp; Roadmap</li>
+      <li>Glossary</li>
+    </ol>
+  </div>
+  <div class="box small">
+    This document is a complete engineering description of the prototype: architecture, data model, the agent
+    engine (tools, prompting, streaming), the human-approval guarantee, every page, every API route, security,
+    configuration, and operations. UML-style diagrams are embedded inline.
+  </div>
+</section>
+
+<!-- ============ 1. EXEC SUMMARY ============ -->
+<section class="chapter">
+  <h2>1. Executive Summary</h2>
+  <p class="lead"><b>Makhzouni</b> is an autonomous agent for small/medium retailers. It performs the work a busy
+  shop owner has no time for: clearing dead stock, deciding what to re-stock, keeping inventory counts accurate,
+  and running the marketing — while <b>never taking an irreversible action without approval</b>.</p>
+
+  <h3>What it does</h3>
+  <table>
+    <tr><th>Capability</th><th>Behavior</th></tr>
+    <tr><td><b>Liquidate dead stock</b></td><td>Find stagnant SKUs → compute a discount that <b>never goes below cost</b> → write promo copy from the product image → <b>approve</b> → really update the price and publish.</td></tr>
+    <tr><td><b>Source new products</b></td><td>Search the live web &amp; read pages → propose products with <b>real source links + photos</b> → approve → really add to inventory.</td></tr>
+    <tr><td><b>Operate the store</b></td><td>Look up items by <b>barcode</b>, record <b>real sales</b> (stock drops, item leaves stale list), receive deliveries, report <b>low stock</b>.</td></tr>
+    <tr><td><b>Market like a pro</b></td><td>Write enticing promo copy (no SKU/clutter), attach a real image, post to <b>Bluesky</b> within each platform's limit.</td></tr>
+  </table>
+
+  <div class="box ok">
+    <b>The one guarantee:</b> the agent can only create a <b>pending</b> action. Prices change, posts publish, and
+    products are added <b>only</b> through the approve endpoint. A <b>cost-floor guard</b> is enforced twice, so a
+    price can never fall to or below cost.
+  </div>
+
+  <h3>Scope &amp; status</h3>
+  <p>A working prototype (Phase 2). Single store, single owner, SQLite, deployed to a Node host. Not yet a full
+  POS (no cart/checkout, customers, or suppliers) — see <a href="#roadmap">Roadmap</a>.</p>
+</section>
+
+<!-- ============ 2. PROBLEM ============ -->
+<section class="chapter">
+  <h2>2. Problem &amp; Target Users</h2>
+  <p>Small retailers tie up cash in <b>dead / slow-moving stock</b> and lack the time, skill, or budget to run the
+  promotions that clear it — and to decide what to buy next.</p>
+  <ul>
+    <li>≈38% of an SMB's inventory is excess; ~1 in 4 is in the dead-stock "danger zone".</li>
+    <li>Owners have very little time for marketing, and most lack confidence in it.</li>
+    <li>Existing dashboards <i>show</i> the problem but do not <i>do the work</i>.</li>
+  </ul>
+  <h3>Why an agent</h3>
+  <p>The bottleneck is <b>execution</b> (price + content + publish + stock accuracy), not visibility. An agent
+  removes the time/skill barrier while keeping the owner in control through an approval gate.</p>
+  <h3>Primary persona</h3>
+  <p><b>"The overworked shop owner"</b> — runs a small brick-and-mortar or online store, manages stock by hand or
+  in a spreadsheet, and needs outcomes (cash freed, stock accurate) more than tools.</p>
+</section>
+
+<!-- ============ 3. PRODUCT OVERVIEW ============ -->
+<section class="chapter">
+  <h2>3. Product Overview</h2>
+  <p>The application is a single web app (bilingual <b>Arabic RTL / English LTR</b>) with an owner-facing console
+  and a phone-friendly scanner. The agent lives in the chat and runs real tools.</p>
+  <table>
+    <tr><th>Page</th><th>Route</th><th>Purpose</th></tr>
+    <tr><td>Dashboard</td><td><code>/</code></td><td>KPIs (frozen cash, stagnant, low stock, sales today), embedded agent chat, chart, activity</td></tr>
+    <tr><td>Scanner</td><td><code>/scan</code></td><td>Phone-camera barcode → real Sell / Receive / Adjust + movement history</td></tr>
+    <tr><td>Inventory</td><td><code>/inventory</code></td><td>CRUD, image upload, grid⇄list, search/filter/sort, per-type photos, barcode</td></tr>
+    <tr><td>Agent</td><td><code>/run</code></td><td>Chat workspace with saved conversations and a live tool trace</td></tr>
+    <tr><td>Approvals</td><td><code>/approvals</code></td><td>Sourcing proposals: review image/price, upload your own image, add to inventory</td></tr>
+    <tr><td>Posts</td><td><code>/posts</code></td><td>Pending post previews + published archive</td></tr>
+    <tr><td>Labels</td><td><code>/labels</code></td><td>Printable Code128 barcode sheet (prints cleanly)</td></tr>
+    <tr><td>Settings</td><td><code>/settings</code></td><td>Model provider, Bluesky, store profile, agent toolbox</td></tr>
+  </table>
+</section>
+
+<!-- ============ 4. ARCHITECTURE ============ -->
+<section class="chapter">
+  <h2>4. System Architecture</h2>
+
+  <h3>4.1 System context</h3>
+  <p>Who talks to what. The owner (or their phone camera) uses the web app; the app calls an OpenAI-compatible
+  LLM, live public web sources, and Bluesky.</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  Owner(["Shop owner / staff"])
+  Phone(["Phone camera"])
+  Web["Makhzouni<br/>Next.js web app"]
+  LLM["LLM provider<br/>TokenHarbor / AMD"]
+  Net["Live public web<br/>search · pages · images"]
+  BS["Bluesky<br/>AT Protocol"]
+  Owner --> Web
+  Phone --> Web
+  Web --> LLM
+  Web --> Net
+  Web --> BS
+  </pre></div>
+  <div class="caption">Figure 1 — System context</div>
+
+  <h3>4.2 Layered architecture</h3>
+  <p>Presentation (pages + chat) → API routes → server domain (agent engine, pricing, publishing, web toolkit,
+  barcode) → data (SQLite + media files).</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TB
+  subgraph P["Presentation (app/ + components/)"]
+    Pages["Pages: Dashboard · Scan · Inventory · Agent · Approvals · Posts · Labels · Settings"]
+    Chat["Chat UI: streaming trace, Markdown/LaTeX"]
+  end
+  subgraph A["API routes (app/api/)"]
+    R1["/api/agent"]
+    R2["/api/actions/*/approve|reject"]
+    R3["/api/products · /api/scan · /api/sales · /api/movements"]
+    R4["/api/settings · /api/uploads · /api/labels · /api/conversations"]
+  end
+  subgraph D["Server domain (server/)"]
+    Eng["agent: prompt · tools · stream runner"]
+    Pri["domain/pricing — cost floor"]
+    Cat["domain/catalog — subtype→image"]
+    Pla["domain/platforms — post limits"]
+    Pub["publish/bluesky — text + image"]
+    WT["search — web toolkit"]
+    Bar["barcode — Code128"]
+  end
+  subgraph DS["Data"]
+    DB[("SQLite + Drizzle")]
+    Med["public/products · public/uploads"]
+  end
+  Pages --> A
+  Chat --> R1
+  A --> D
+  D --> DS
+  </pre></div>
+  <div class="caption">Figure 2 — Layered architecture</div>
+
+  <h3>4.3 Component / module map</h3>
+  <table>
+    <tr><th>Module</th><th>Responsibility</th></tr>
+    <tr><td><code>server/agent/prompt.ts</code></td><td>System prompt (AR/EN): the "toolbox" and rules.</td></tr>
+    <tr><td><code>server/agent/tools.ts</code></td><td>All 18 agent tools (real DB/web/vision/publish actions).</td></tr>
+    <tr><td><code>server/agent/run.ts</code></td><td>Streaming engine — consumes the model's stream, emits typed events.</td></tr>
+    <tr><td><code>server/actions/execute.ts</code></td><td><b>The only writer.</b> approve/reject; cost floor re-check; publish.</td></tr>
+    <tr><td><code>server/db/*</code></td><td>Drizzle schema, client, seed, and all queries (products, movements, actions, conversations, settings).</td></tr>
+    <tr><td><code>server/domain/pricing.ts</code></td><td>Discount bands + cost-floor clamp.</td></tr>
+    <tr><td><code>server/domain/platforms.ts</code></td><td>Per-platform character limits + grapheme-safe clamp.</td></tr>
+    <tr><td><code>server/domain/catalog.ts</code></td><td>Product subtype → image mapping.</td></tr>
+    <tr><td><code>server/search/*</code></td><td>Keyless web toolkit (search, page reader, images) + news/wikipedia.</td></tr>
+    <tr><td><code>server/publish/bluesky.ts</code></td><td>AT Protocol poster with image upload/embed.</td></tr>
+    <tr><td><code>server/barcode/code128.ts</code></td><td>Code128 encoder → SVG (labels).</td></tr>
+    <tr><td><code>server/config.ts</code></td><td>Settings resolver: DB → env → default.</td></tr>
+  </table>
+
+  <h3>4.4 Runtime topology (deployment)</h3>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph C["Clients"]
+    L["Laptop browser"]
+    P["Phone browser (camera)"]
+  end
+  Net(("HTTPS"))
+  L --- Net
+  P --- Net
+  Net --- S
+  subgraph S["Node server (persistent disk)"]
+    N["Next.js 16"]
+    DBf[("data/app.db")]
+    Up["public/uploads/"]
+  end
+  N --> DBf
+  N --> Up
+  N --- X["External: LLM · web sources · Bluesky"]
+  </pre></div>
+  <div class="caption">Figure 3 — Runtime topology. The server needs <b>persistent storage</b>; the phone camera needs <b>HTTPS</b>.</div>
+</section>
+
+<!-- ============ 5. STACK ============ -->
+<section class="chapter">
+  <h2>5. Technology Stack</h2>
+  <table>
+    <tr><th>Layer</th><th>Choice</th><th>Why</th></tr>
+    <tr><td>Framework</td><td>Next.js 16 (App Router, TypeScript, React 19)</td><td>Full-stack in one repo; server routes for the agent + DB.</td></tr>
+    <tr><td>Agent loop</td><td>Vercel AI SDK v7 (<code>streamText</code>, tool calling)</td><td>Native multi-step tool calling + streaming; provider-agnostic.</td></tr>
+    <tr><td>LLM</td><td>OpenAI-compatible: <b>TokenHarbor DeepSeek-V4.1-Flash</b> (default), <b>AMD DeepSeek-V4.1-Flash</b> (spare), Custom</td><td>Vision + tool calling; free/low-cost; switchable in Settings.</td></tr>
+    <tr><td>Database</td><td>SQLite + Drizzle ORM</td><td>Zero-setup, file-based, easy for judges; typed schema.</td></tr>
+    <tr><td>Styling / i18n</td><td>Tailwind CSS v4; custom AR/EN dictionary + RTL/LTR</td><td>Fast, consistent design; bilingual requirement.</td></tr>
+    <tr><td>Markdown</td><td>react-markdown + remark-gfm + remark-math + rehype-katex</td><td>Tables, lists, links, LaTeX math in chat answers.</td></tr>
+    <tr><td>Barcode</td><td>In-house Code128 encoder → SVG</td><td>No dependency; prints crisp labels.</td></tr>
+    <tr><td>Web toolkit</td><td>Keyless: DuckDuckGo (via reader), Openverse/Wikimedia, page reader</td><td>Real web access with no API keys.</td></tr>
+    <tr><td>Publishing</td><td>Bluesky (AT Protocol)</td><td>Free, no app review, supports image posts.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 6. DATA MODEL ============ -->
+<section class="chapter">
+  <h2>6. Data Model</h2>
+  <p>SQLite via Drizzle. Seven tables: the catalog, the stock ledger, agent actions (the approval queue),
+  an audit log, settings, and a persisted chat (conversations + messages).</p>
+  <div class="diagram"><pre class="mermaid">
+erDiagram
+  PRODUCTS ||--o{ STOCK_MOVEMENTS : "logs"
+  PRODUCTS ||--o{ ACTIONS : "target of"
+  CONVERSATIONS ||--o{ MESSAGES : "contains"
+  PRODUCTS {
+    text id PK
+    text barcode
+    text name
+    text category
+    real cost_price
+    real selling_price
+    int stock_qty
+    int low_stock_threshold
+    text last_sold_date
+    text media_asset_path
+    text created_at
+  }
+  STOCK_MOVEMENTS {
+    text id PK
+    text product_id FK
+    text type "sale|receive|adjust|loss"
+    int qty
+    text source "scan|manual|agent"
+    text created_at
+  }
+  ACTIONS {
+    text id PK
+    text kind "discount|sourcing"
+    text product_id
+    real old_price
+    real new_price
+    real discount_pct
+    text platform
+    text post_text
+    text payload_json
+    text status "pending|published|rejected"
+    text published_url
+    text artifact_path
+  }
+  AUDIT_LOG {
+    int id PK
+    text action_id
+    text event
+    text payload_json
+    text created_at
+  }
+  SETTINGS {
+    text key PK
+    text value
+  }
+  CONVERSATIONS {
+    text id PK
+    text title
+    int message_count
+    text updated_at
+  }
+  MESSAGES {
+    text id PK
+    text conversation_id FK
+    int seq
+    text type "user|step|tool|assistant"
+    text role
+    text text
+    text tool_name
+    text detail_json
+  }
+  </pre></div>
+  <div class="caption">Figure 4 — Entity relationship diagram</div>
+
+  <h3>Key tables</h3>
+  <h4>products — the catalog</h4>
+  <p>Each row is a SKU. <code>barcode</code> (synthetic EAN-13) drives scanning; <code>last_sold_date</code>
+  drives stagnation; <code>low_stock_threshold</code> drives alerts. <code>cost_price</code> is the hard floor for
+  every discount.</p>
+  <h4>stock_movements — the ledger</h4>
+  <p>Every sale/receive/adjust is appended here (signed <code>qty</code>). This is the auditable proof that the
+  system "touches reality" — the numbers move because real events happened.</p>
+  <h4>actions — the approval queue</h4>
+  <p>A single table with a <code>kind</code> discriminator: <code>discount</code> (a social post + price change) or
+  <code>sourcing</code> (a new product). <code>status</code> moves <b>pending → published / rejected</b> only via
+  the approve endpoint. <code>payload_json</code> holds the sourcing product details.</p>
+  <h4>conversations + messages — persisted chat</h4>
+  <p>The agent's trace is stored as ordered messages (user, step, tool, assistant) so a thread survives navigation
+  and reloads.</p>
+</section>
+
+<!-- ============ 7. THE AGENT ============ -->
+<section class="chapter">
+  <h2>7. The Agent</h2>
+
+  <h3>7.1 Design principles</h3>
+  <ul>
+    <li><b>Autonomous, not scripted.</b> The model receives a goal and decides its own steps and tools. The prompt
+    is a "toolbox", not a fixed pipeline.</li>
+    <li><b>Real, not simulated.</b> Every tool performs a real read or write: DB queries, live web, vision, publishing.</li>
+    <li><b>Safe by construction.</b> Irreversible effects are only <i>proposed</i>; a human approves them.</li>
+    <li><b>Transparent.</b> Each step and tool call is streamed to the UI and persisted.</li>
+  </ul>
+
+  <h3>7.2 The execution loop</h3>
+  <div class="diagram"><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant U as User (chat)
+  participant API as /api/agent
+  participant M as LLM (tools)
+  participant T as Tool
+  participant DB as SQLite
+  U->>API: POST goal + conversationId
+  API->>DB: save user message
+  API->>M: streamText(system, history, tools)
+  loop until the model stops
+    M-->>API: tool-call(name, args)
+    API->>T: execute
+    T->>DB: read / write (real)
+    T-->>API: result
+    API-->>U: NDJSON event (tool_start / tool_result / reasoning)
+  end
+  M-->>API: final assistant text
+  API->>DB: persist steps, tools, answer
+  API-->>U: assistant + done
+  </pre></div>
+  <div class="caption">Figure 5 — Agent loop with live streaming</div>
+
+  <h3>7.3 Streaming protocol</h3>
+  <p><code>/api/agent</code> returns <b>NDJSON</b> (one JSON object per line). The client renders each event
+  immediately — that is the live "logging" the merchant sees.</p>
+  <table>
+    <tr><th>Event</th><th>Meaning</th></tr>
+    <tr><td><code>conversation</code></td><td>The thread id (created if new).</td></tr>
+    <tr><td><code>step_start</code> / <code>reasoning</code></td><td>A new step / the model's narration line.</td></tr>
+    <tr><td><code>tool_start</code></td><td>A tool was called (name + input) — chip shows a spinner.</td></tr>
+    <tr><td><code>tool_result</code></td><td>The tool finished (output) — chip shows a check.</td></tr>
+    <tr><td><code>assistant</code></td><td>The final answer text (rendered as Markdown).</td></tr>
+    <tr><td><code>done</code> / <code>error</code></td><td>Loop finished / a failure.</td></tr>
+  </table>
+
+  <h3>7.4 Tool catalog (18 real tools)</h3>
+  <table>
+    <tr><th>Group</th><th>Tool</th><th>Effect</th></tr>
+    <tr><td rowspan="5">Inventory</td><td>find_stagnant_products</td><td>Read: stale SKUs by age</td></tr>
+    <tr><td>list_inventory</td><td>Read: browse catalog</td></tr>
+    <tr><td>get_product</td><td>Read: full details</td></tr>
+    <tr><td>find_by_barcode</td><td>Read: product by barcode</td></tr>
+    <tr><td>low_stock_report</td><td>Read: items ≤ threshold</td></tr>
+    <tr><td rowspan="2">Sales / stock</td><td>record_sale</td><td><b>Write:</b> stock −n, lastSold=today, ledger</td></tr>
+    <tr><td>receive_stock</td><td><b>Write:</b> stock +n, ledger</td></tr>
+    <tr><td rowspan="4">Web "browser"</td><td>web_search</td><td>Read: general web search</td></tr>
+    <tr><td>fetch_url</td><td>Read: any page as text</td></tr>
+    <tr><td>search_images</td><td>Read: product photos</td></tr>
+    <tr><td>download_image</td><td><b>Write:</b> image → media library</td></tr>
+    <tr><td rowspan="3">Marketing</td><td>generate_campaign</td><td>Vision: promo copy from the product image</td></tr>
+    <tr><td>propose_discount</td><td><b>Queue:</b> one pending post+price action</td></tr>
+    <tr><td>propose_discounts</td><td><b>Queue:</b> many pending actions in one call</td></tr>
+    <tr><td rowspan="4">Sourcing</td><td>search_market</td><td>Read: trend/news signals</td></tr>
+    <tr><td>research_product</td><td>Read: reference summary</td></tr>
+    <tr><td>suggest_products</td><td>Read: grounded candidate list</td></tr>
+    <tr><td>draft_product</td><td><b>Queue:</b> a new product for approval (+image)</td></tr>
+  </table>
+
+  <h3>7.5 Prompting strategy</h3>
+  <p>The system prompt (Arabic and English variants, chosen by the UI language) describes a <b>toolbox</b> and a
+  short "how you work" section — it does <b>not</b> force a rigid script. It carries a few hard rules: never invent
+  data/sources, never price ≤ cost, propose don't execute, cite short links, respect the platform length.</p>
+
+  <h3>7.6 Model providers</h3>
+  <p>Provider is switchable in Settings (DB-first, then env). Presets: <b>TokenHarbor</b> (default),
+  <b>AMD GPU Cloud</b> (spare), and <b>Custom</b>. Each keeps its own API key slot, so switching preserves keys.
+  A "Test connection" button pings the provider's <code>/models</code>.</p>
+</section>
+
+<!-- ============ 8. HITL ============ -->
+<section class="chapter">
+  <h2>8. Human-in-the-Loop</h2>
+  <p>This is the competition's "approval point", implemented — not described.</p>
+  <div class="diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> pending : agent proposes (discount or sourcing)
+  pending --> published : owner approves → real write + publish
+  pending --> rejected : owner rejects → no effect
+  published --> [*]
+  rejected --> [*]
+  </pre></div>
+  <div class="caption">Figure 6 — Action lifecycle</div>
+  <ul>
+    <li>The agent can <b>only</b> insert a <code>pending</code> action. It has no write path to prices or publishing.</li>
+    <li><code>POST /api/actions/[id]/approve</code> is the sole executor: it re-checks the <b>cost floor</b>, then
+    writes the price / inserts the product and publishes.</li>
+    <li>Every transition is written to <code>audit_log</code>.</li>
+  </ul>
+  <div class="box warn"><b>Cost-floor guard, enforced twice:</b> in the pricing tool <i>and</i> again inside the
+  approve endpoint — so even a tampered action can never price at or below cost.</div>
+</section>
+
+<!-- ============ 9. FLOWS ============ -->
+<section class="chapter">
+  <h2>9. Core Flows</h2>
+
+  <h3>9.1 Liquidation</h3>
+  <p>Find stale items → read one → vision copy → propose a safe discount → (Posts) preview → approve → price + publish.</p>
+
+  <h3>9.2 Sourcing</h3>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  Ask["Owner asks for product ideas"] --> S["web_search / fetch_url (real)"]
+  S --> Img["search_images → download_image"]
+  Img --> Draft["draft_product → PENDING sourcing"]
+  Draft --> Appr{"Approvals inbox"}
+  Appr -->|approve| Add["insert product with image"]
+  Appr -->|reject| Discard["discard"]
+  </pre></div>
+  <div class="caption">Figure 7 — Sourcing flow</div>
+
+  <h3>9.3 Sell / Receive (the barcode loop)</h3>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  Scan["Scan / enter barcode"] --> Find["find product"]
+  Find --> Act{"Sell / Receive / Adjust"}
+  Act -->|Sell| Dec["stock − n · lastSold = today"]
+  Act -->|Receive| Inc["stock + n"]
+  Act -->|Adjust| Set["set exact qty"]
+  Dec --> Mov[("append movement")]
+  Inc --> Mov
+  Set --> Mov
+  </pre></div>
+  <div class="caption">Figure 8 — Stock-movement loop. A sale removes the item from the stagnant list immediately.</div>
+
+  <h3>9.4 Publishing (Bluesky, with image)</h3>
+  <div class="diagram"><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant O as Owner
+  participant API as approve endpoint
+  participant DB as SQLite
+  participant BS as Bluesky (AT Protocol)
+  O->>API: approve action
+  API->>DB: re-check cost floor
+  API->>DB: updatePrice / insert product
+  API->>BS: createSession (handle + app password)
+  API->>BS: uploadBlob(image)
+  API->>BS: createRecord(post + image embed)
+  BS-->>API: post URL
+  API->>DB: mark published + artifact path
+  API-->>O: result + published URL (+ /published/&lt;id&gt;)
+  </pre></div>
+  <div class="caption">Figure 9 — Publishing sequence</div>
+  <div class="box small">Posts are clamped to the platform's limit (Bluesky 300 graphemes; X 280; IG 2200; …) at a
+  word boundary, so text is never cut mid-sentence.</div>
+</section>
+
+<!-- ============ 10. WEB TOOLKIT ============ -->
+<section class="chapter">
+  <h2>10. Web Toolkit</h2>
+  <p>A keyless, real "browser" for the agent — the agent chooses when to use it, for any reason (research a
+  product, compare prices, verify a fact, find a photo).</p>
+  <table>
+    <tr><th>Function</th><th>Backend</th><th>Notes</th></tr>
+    <tr><td><code>web_search</code></td><td>DuckDuckGo via a clean reader; real result URLs decoded</td><td>General web search, not limited to specific sites.</td></tr>
+    <tr><td><code>fetch_url</code></td><td>Direct fetch → clean text; reader fallback</td><td>Reads any page; SSRF-guarded (blocks private IPs).</td></tr>
+    <tr><td><code>search_images</code></td><td>Openverse → Wikimedia Commons</td><td>Real product photos.</td></tr>
+    <tr><td><code>download_image</code></td><td>Fetch bytes → <code>public/uploads/</code></td><td>Type/size checked; used for products &amp; posts.</td></tr>
+  </table>
+  <p class="small">The engineering-critical detail: the reader endpoint rejects requests carrying a browser
+  User-Agent, so the toolkit sends a minimal one. Results are cached ~10 minutes.</p>
+</section>
+
+<!-- ============ 11. BARCODE ============ -->
+<section class="chapter">
+  <h2>11. Barcode &amp; Labels</h2>
+  <p>Each product has a synthetic <b>EAN-13-style</b> barcode, generated deterministically at seed time and on
+  creation. The scanner looks products up by it; <code>/labels</code> renders a <b>Code128</b> SVG for each and
+  prints as a sheet (the app chrome is hidden in print).</p>
+  <ul>
+    <li><code>server/barcode/code128.ts</code> — encoder → module string → <code>&lt;svg&gt;</code>.</li>
+    <li><code>GET /api/labels/[id]</code> — returns the SVG (<code>image/svg+xml</code>).</li>
+    <li>Scanner input has three paths: <b>camera</b> (BarcodeDetector, ZXing fallback), <b>manual typing</b>, and a
+    <b>virtual laser-scanner</b> input (real scanners act as fast keyboards).</li>
+  </ul>
+  <div class="box warn">Camera APIs require a secure context. Use the <b>laptop webcam on localhost</b>, or any
+  browser over <b>HTTPS</b> (the deployed server). Manual entry always works as a fallback.</div>
+</section>
+
+<!-- ============ 12. FRONTEND ============ -->
+<section class="chapter">
+  <h2>12. Frontend</h2>
+  <ul>
+    <li><b>App shell</b> — sidebar + mobile nav; the agent workspace is full-height.</li>
+    <li><b>Bilingual</b> — a single dictionary (<code>lib/i18n.ts</code>) + <code>LanguageProvider</code> that flips
+    <code>dir</code> RTL/LTR and persists the choice (cookie + localStorage).</li>
+    <li><b>Chat</b> — <code>ChatWorkspace</code> (threads sidebar, new/switch/delete) and <code>MessageList</code>
+    (user bubbles, reasoning lines, tool chips with expandable JSON, Markdown answer). A live elapsed timer keeps
+    long runs feeling alive.</li>
+    <li><b>Markdown</b> — GFM tables/lists, KaTeX math, code highlighting; links render as short bounded pills;
+    tables scroll horizontally instead of squeezing columns.</li>
+  </ul>
+</section>
+
+<!-- ============ 13. API ============ -->
+<section class="chapter">
+  <h2>13. API Reference</h2>
+  <table>
+    <tr><th>Method · Route</th><th>Purpose</th></tr>
+    <tr><td>POST <code>/api/agent</code></td><td>Run the agent; streams NDJSON; persists to a conversation.</td></tr>
+    <tr><td>GET <code>/api/conversations</code> · POST (create)</td><td>List / create chat threads.</td></tr>
+    <tr><td>GET · DELETE <code>/api/conversations/[id]</code></td><td>Load messages / delete a thread.</td></tr>
+    <tr><td>GET <code>/api/products</code> · POST</td><td>List (filters) / create (auto-barcode).</td></tr>
+    <tr><td>GET·PATCH·DELETE <code>/api/products/[id]</code></td><td>Read / update / delete.</td></tr>
+    <tr><td>GET <code>/api/scan/[code]</code></td><td>Product + recent movements by barcode.</td></tr>
+    <tr><td>POST <code>/api/sales</code></td><td>Record a real sale.</td></tr>
+    <tr><td>GET·POST <code>/api/movements</code></td><td>List movements / receive or adjust stock.</td></tr>
+    <tr><td>GET <code>/api/actions</code></td><td>List actions (pending / published / by kind).</td></tr>
+    <tr><td>POST <code>/api/actions/[id]/approve</code> · <code>/reject</code></td><td><b>The executor.</b></td></tr>
+    <tr><td>PATCH <code>/api/actions/[id]</code></td><td>Set/replace a sourcing action's image before approval.</td></tr>
+    <tr><td>GET <code>/api/labels/[id]</code></td><td>Code128 SVG.</td></tr>
+    <tr><td>GET·POST <code>/api/settings</code> · PUT (test)</td><td>Read masked settings / save / test connection.</td></tr>
+    <tr><td>POST <code>/api/uploads</code></td><td>Image upload → <code>public/uploads/</code>.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 14. SECURITY ============ -->
+<section class="chapter">
+  <h2>14. Security &amp; Data Safety</h2>
+  <ul>
+    <li><b>No keys in code.</b> Secrets live only in <code>.env</code> (git-ignored) or the local DB set via the UI.
+    <code>.env.example</code> ships placeholders only.</li>
+    <li><b>Zero PII.</b> All catalog data is synthetic; barcodes are generated.</li>
+    <li><b>SSRF guard.</b> The page reader and image downloader reject private/loopback hosts and non-HTTP schemes.</li>
+    <li><b>Upload validation.</b> Type allow-list + 6 MB cap.</li>
+    <li><b>One writer.</b> The approve endpoint is the only path that mutates prices or publishes, and it re-validates
+    the cost floor.</li>
+    <li><b>No shell execution.</b> The agent has a rich tool set but no OS command access (RCE-averse on a public host).</li>
+    <li><b>Masks secrets</b> in the Settings UI (never returns full keys).</li>
+  </ul>
+</section>
+
+<!-- ============ 15. CONFIG ============ -->
+<section class="chapter">
+  <h2>15. Configuration &amp; Environment</h2>
+  <p>Resolution order for a setting: <b>DB (set in UI) → environment variable → default</b>.</p>
+  <table>
+    <tr><th>Variable</th><th>Purpose</th></tr>
+    <tr><td><code>TOKENHARBOR_BASE_URL</code>, <code>TOKENHARBOR_MODEL</code>, <code>TOKENHARBOR_API_KEY</code></td><td>Default model provider.</td></tr>
+    <tr><td><code>TOKENHARBOR_API_KEY_2</code></td><td>Optional second TokenHarbor key (backup preset).</td></tr>
+    <tr><td><code>AMD_BASE_URL</code>, <code>AMD_MODEL</code>, <code>AMD_API_KEY</code></td><td>Spare provider (AMD GPU Cloud).</td></tr>
+    <tr><td><code>BLSKY_HANDLE</code>, <code>BLSKY_APP_PASSWORD</code>, <code>BLSKY_PDS</code></td><td>Bluesky publishing (optional).</td></tr>
+    <tr><td><code>DB_FILE</code></td><td>SQLite path (default <code>./data/app.db</code>).</td></tr>
+  </table>
+  <div class="box small">The model key can also be entered entirely from the Settings UI (stored in the local DB),
+  so the app can run without a pre-filled <code>.env</code>.</div>
+</section>
+
+<!-- ============ 16. OPERATIONS ============ -->
+<section class="chapter">
+  <h2>16. Setup, Build &amp; Operations</h2>
+  <h3>First run</h3>
+  <pre><code>nvm use            # Node 24 (.nvmrc)
+npm install
+cp .env.example .env   # add a model key (or set it in Settings)
+npm run migrate        # create/upgrade the schema (idempotent)
+npm run seed           # 200 synthetic products + images
+npm run dev            # http://localhost:3000</code></pre>
+  <h3>Production</h3>
+  <pre><code>npm run build &amp;&amp; npm run start</code></pre>
+  <h3>Scripts</h3>
+  <table>
+    <tr><th>Script</th><th>Purpose</th></tr>
+    <tr><td><code>npm run seed</code></td><td>Generate the synthetic catalog.</td></tr>
+    <tr><td><code>npm run migrate</code></td><td>Add/upgrade tables &amp; columns in place.</td></tr>
+    <tr><td><code>npm run reset</code></td><td>Clear movements/actions/audit and re-seed.</td></tr>
+    <tr><td><code>npm run agent:check</code></td><td>Run the agent end-to-end from the CLI.</td></tr>
+    <tr><td><code>npm run approve:check</code></td><td>Approve the latest pending action (real write/publish).</td></tr>
+  </table>
+  <div class="box warn"><b>Deployment notes.</b> SQLite and uploads live on the server's disk → use a host with a
+  <b>persistent volume</b>. The phone-camera scanner needs <b>HTTPS</b>. Scripts use webpack because Next 16's
+  Turbopack/native SWC is unstable on some Node builds.</div>
+</section>
+
+<!-- ============ 17. TESTING ============ -->
+<section class="chapter">
+  <h2>17. Verification &amp; Testing</h2>
+  <p>What has been verified in the working prototype:</p>
+  <table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Agent end-to-end (CLI + HTTP)</td><td>Multi-step tool calls; persisted trace; Arabic/English answers.</td></tr>
+    <tr><td>Approve → real price write → publish</td><td>Stock/price change persisted; Bluesky post published <b>with image</b>.</td></tr>
+    <tr><td>Batch discounts</td><td>Multiple pending actions created in one call.</td></tr>
+    <tr><td>Create product → barcode</td><td>Auto-generated, scannable via <code>/api/scan</code>, label renders.</td></tr>
+    <tr><td>Sell/Receive</td><td>Stock and <code>lastSoldDate</code> update; movement appended; item leaves stale list.</td></tr>
+    <tr><td>Post length</td><td>Clamped to the platform limit at a word boundary (no truncation).</td></tr>
+    <tr><td>Bilingual UI</td><td>All routes 200 in AR (RTL) and EN (LTR).</td></tr>
+    <tr><td>CI</td><td>GitHub Actions builds on Node 24 — green.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 18. ROADMAP ============ -->
+<section class="chapter" id="roadmap">
+  <h2>18. Limitations &amp; Roadmap</h2>
+  <h3>Known limitations (by design, this phase)</h3>
+  <ul>
+    <li>Single-item sale by scan — no cart/checkout, receipts, or payments yet.</li>
+    <li>No customer records, suppliers, or purchase orders.</li>
+    <li>Publishing is Bluesky only (Meta needs app review; X is paid; Telegram blocked).</li>
+    <li>Single store, single user; the currency field is stored but the formatter uses JOD.</li>
+    <li>No shell/code execution exposed (security).</li>
+  </ul>
+  <h3>Roadmap (post-competition)</h3>
+  <p>Multi-item checkout &amp; receipts · customers &amp; loyalty · suppliers &amp; purchase orders · returns · CSV
+  import/export · proactive notifications (low-stock, stagnation) · WhatsApp/Instagram adapters · multi-store &amp;
+  roles · hosted Postgres for scale.</p>
+</section>
+
+<!-- ============ 19. GLOSSARY ============ -->
+<section class="chapter">
+  <h2>19. Glossary</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Agent</td><td>The LLM-driven loop that chooses tools to achieve a goal.</td></tr>
+    <tr><td>Tool</td><td>A function the agent can call to read/write the real world (DB, web, publish).</td></tr>
+    <tr><td>HITL</td><td>Human-in-the-loop — the approval gate before irreversible effects.</td></tr>
+    <tr><td>Action</td><td>A pending unit of work (discount or sourcing) awaiting approval.</td></tr>
+    <tr><td>Cost floor</td><td>The rule that a discount can never reach or go below cost.</td></tr>
+    <tr><td>Stagnation</td><td>Days since last sale; drives which items get a discount.</td></tr>
+    <tr><td>Movement</td><td>A signed stock change (sale/receive/adjust) in the ledger.</td></tr>
+    <tr><td>Bluesky</td><td>A free social network (AT Protocol) the agent publishes to.</td></tr>
+    <tr><td>Code128 / EAN-13</td><td>Barcode symbologies used for labels and product lookup.</td></tr>
+    <tr><td>NDJSON</td><td>Newline-delimited JSON — the streaming format for agent events.</td></tr>
+  </table>
+  <p class="small" style="margin-top:26px">© 2026 Ultimate Team · Makhzouni · RoboCraft 2.0.0 — Track 04. Internal technical documentation.</p>
+</section>
+
+<script>
+  mermaid.initialize({ startOnLoad:false, theme:"base",
+    themeVariables:{ fontFamily:"Segoe UI, system-ui, sans-serif", fontSize:"14px",
+      primaryColor:"#e8efff", primaryBorderColor:"#2563eb", lineColor:"#64748b", primaryTextColor:"#0b1526" },
+    flowchart:{ htmlLabels:true, curve:"basis" },
+    securityLevel:"loose" });
+  window.addEventListener("load", async () => { try { await mermaid.run(); } catch(e){} });
+</script>
+</body>
+</html>
