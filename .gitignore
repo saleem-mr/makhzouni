@@ -52,3 +52,7 @@ next-env.d.ts
 
 # local model keys / snapshots
 .env*.local
+
+# internal working docs (kept locally, not published)
+context.md
+plan.md
