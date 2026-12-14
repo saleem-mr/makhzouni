@@ -13,14 +13,14 @@
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;color:var(--ink);background:#fff;
-    font-family:"Carlito","Liberation Sans",Arial,sans-serif;font-size:9.2pt;line-height:1.36;
+    font-family:"Carlito","Liberation Sans",Arial,sans-serif;font-size:9pt;line-height:1.34;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  @page{size:A4;margin:10mm 12mm;}
+  @page{size:A4;margin:10mm 13mm;}
   @page:first{margin:0 0 11mm;}
 
   /* cover band */
   .band{background:linear-gradient(125deg,#0b1220 0%,#10224a 52%,#0b6b7a 100%);color:#fff;
-    padding:9mm 13mm 6mm;}
+    padding:9mm 15mm 6mm;}
   .band .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;}
   .brand{display:flex;align-items:center;gap:3.5mm;}
   .brand .glyph{width:11.5mm;height:11.5mm;border-radius:3mm;background:linear-gradient(135deg,#3b82f6,#22d3ee);
@@ -29,7 +29,7 @@
     line-height:1.05;color:#fff;}
   .brand .ar{font-family:"Noto Sans Arabic","Carlito",sans-serif;font-weight:700;font-size:13.5pt;
     color:#a5f3fc;margin-left:2.5mm;}
-  .tag{margin:1.5mm 0 0;font-size:9.2pt;line-height:1.36;color:#c7d3e5;max-width:112mm;}
+  .tag{margin:1.5mm 0 0;font-size:9pt;line-height:1.34;color:#c7d3e5;max-width:112mm;}
   .meta{text-align:right;font-size:8.8pt;line-height:1.5;color:#c7d3e5;flex:none;}
   .meta b{color:#fff;font-weight:700;}
   .meta .k{color:#8fb3d6;font-size:7.8pt;letter-spacing:.7px;text-transform:uppercase;}
@@ -42,27 +42,27 @@
   .sheet{max-width:210mm;margin:0 auto;background:#fff;}
   @media screen{ body{background:#eef1f5;padding:10mm 0;} .sheet{box-shadow:0 2px 18px rgba(15,23,42,.14);} }
   @media print{ body{background:#fff;padding:0;} .sheet{max-width:none;margin:0;box-shadow:none;} }
-  .content{padding:4mm 12mm 0;}
+  .content{padding:4mm 13mm 0;}
   
 
   h2{font-family:"Montserrat","Carlito",sans-serif;font-size:11pt;font-weight:800;color:var(--navy2);
-    margin:3.6mm 0 1.8mm;padding:0 0 1.2mm;border-bottom:1.8px solid var(--navy);
+    margin:3mm 0 1.5mm;padding:0 0 1.2mm;border-bottom:1.8px solid var(--navy);
     display:flex;align-items:center;gap:2mm;}
   h2 .n{display:inline-flex;align-items:center;justify-content:center;min-width:5.6mm;height:5.6mm;
     border-radius:1.4mm;background:var(--navy);color:#fff;font-size:8.4pt;font-weight:800;line-height:1;}
   h3{font-family:"Montserrat","Carlito",sans-serif;font-size:9.4pt;font-weight:800;color:var(--navy2);margin:0 0 1mm;}
-  p{margin:0 0 2mm;}
+  p{margin:0 0 1.7mm;}
   ul{margin:0 0 2.2mm;padding-left:4.4mm;}
-  li{margin:0 0 1.1mm;}
+  li{margin:0 0 .9mm;}
   li::marker{color:var(--gold);}
   code{font-family:"DejaVu Sans Mono",Consolas,Menlo,monospace;font-size:8.4pt;background:#eef2f8;
     padding:.3mm 1.2mm;border-radius:1mm;color:#17324d;word-break:break-word;}
   .muted{color:var(--muted);}
   .small{font-size:8.6pt;}
-  .lead{font-size:9.8pt;color:#334155;margin:0 0 2.6mm;line-height:1.42;}
+  .lead{font-size:9.5pt;color:#334155;margin:0 0 2.2mm;line-height:1.38;}
 
   .box{border:1px solid var(--line);border-left:3px solid var(--navy);background:var(--soft);
-    padding:2mm 2.8mm;border-radius:1.6mm;margin:0 0 2.4mm;break-inside:avoid;}
+    padding:1.8mm 2.6mm;border-radius:1.6mm;margin:0 0 2mm;break-inside:avoid;}
   .box.ok{border-left-color:var(--green);background:var(--greenbg);}
   .box h3{margin-bottom:1.2mm;}
   .box p:last-child{margin-bottom:0;}
@@ -72,7 +72,7 @@
   /* figure */
   .fig{border:1px solid var(--line);border-radius:2mm;padding:2mm 2.4mm 1.8mm;background:#fff;
     margin:0 0 2.6mm;break-inside:avoid;}
-  .fig svg{display:block;margin:0 auto;width:100%;max-width:160mm;height:auto;}
+  .fig svg{display:block;margin:0 auto;width:100%;max-width:150mm;height:auto;}
   .figcap{font-size:8.6pt;color:var(--muted);text-align:center;margin-top:1.2mm;font-weight:700;}
   .legend{display:flex;flex-wrap:wrap;gap:1.4mm 4mm;justify-content:center;margin:1mm 0 0;
     font-size:7.8pt;color:var(--muted);}
@@ -99,26 +99,26 @@
   .mono{font-family:"DejaVu Sans Mono",monospace;font-size:9px;fill:#26364a;}
 
   .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;margin:0 0 1.5mm;}
-  .toolgrp{break-inside:avoid;margin-bottom:1.8mm;}
-  .toolgrp .h{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:8.2pt;
+  .toolgrp{break-inside:avoid;margin-bottom:1.5mm;}
+  .toolgrp .h{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:7.9pt;
     letter-spacing:.5px;text-transform:uppercase;color:var(--gold);margin-bottom:1.2mm;}
-  .toolgrp .items{font-size:8.8pt;line-height:1.46;}
-  .toolgrp .items code{font-size:8pt;margin:0 .5mm .6mm 0;display:inline-block;}
+  .toolgrp .items{font-size:8.5pt;line-height:1.4;}
+  .toolgrp .items code{font-size:7.7pt;margin:0 .5mm .6mm 0;display:inline-block;}
   .toolgrp .items.small{font-size:8.8pt;}
 
-  .stats{display:flex;gap:2.6mm;margin:0 0 2mm;}
+  .stats{display:flex;gap:2.6mm;margin:0 0 1.8mm;}
   .stat{flex:1;border:1px solid var(--line);border-radius:1.8mm;padding:1.6mm 2mm;text-align:center;
     background:#fafbfe;break-inside:avoid;}
   .stat .v{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:14pt;color:var(--navy2);line-height:1.08;}
   .stat .l{font-size:7.6pt;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:.6mm;font-weight:700;}
 
-  table{width:100%;border-collapse:collapse;margin:0 0 2.2mm;font-size:8.7pt;line-height:1.32;}
-  th,td{border:1px solid var(--line);padding:1.1mm 1.8mm;text-align:left;vertical-align:top;}
+  table{width:100%;border-collapse:collapse;margin:0 0 1.8mm;font-size:8.4pt;line-height:1.28;}
+  th,td{border:1px solid var(--line);padding:.9mm 1.6mm;text-align:left;vertical-align:top;}
   th{background:var(--navy2);color:#fff;font-weight:700;font-size:8.7pt;}
   td{background:#fff;}
   tr,td{break-inside:avoid;}
 
-  .flow{display:flex;align-items:stretch;gap:0;margin:0 0 2.2mm;break-inside:avoid;}
+  .flow{display:flex;align-items:stretch;gap:0;margin:0 0 1.8mm;break-inside:avoid;}
   .fbox{border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:1.6mm;
     padding:1.9mm 2.4mm;flex:1;min-width:0;background:var(--soft);}
   .fbox .h{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:8.7pt;color:var(--navy2);margin-bottom:.8mm;}
@@ -182,67 +182,80 @@
 
   <h2><span class="n">1</span>Architecture</h2>
   <div class="fig">
-    <svg viewBox="0 0 640 268" role="img" aria-label="System architecture">
+    <svg viewBox="0 0 700 338" role="img" aria-label="System architecture">
       <!-- owner -->
-      <rect class="act" x="8" y="96" width="104" height="62" rx="9"/>
-      <text class="t" x="60" y="120" text-anchor="middle">Shop owner</text>
-      <text class="s" x="60" y="136" text-anchor="middle">browser · phone camera</text>
-      <text class="s" x="60" y="149" text-anchor="middle">Arabic RTL / English</text>
-      <line class="edge" x1="112" y1="118" x2="148" y2="118" marker-end="url(#mN)"/>
-      <line class="edge" x1="148" y1="140" x2="112" y2="140" marker-end="url(#mN)"/>
+      <rect class="act" x="8" y="128" width="104" height="62" rx="9"/>
+      <text class="t" x="60" y="152" text-anchor="middle">Shop owner</text>
+      <text class="s" x="60" y="168" text-anchor="middle">browser · phone camera</text>
+      <text class="s" x="60" y="181" text-anchor="middle">Arabic RTL / English</text>
+      <line class="edge" x1="112" y1="150" x2="148" y2="150" marker-end="url(#mN)"/>
+      <line class="edge" x1="148" y1="172" x2="112" y2="172" marker-end="url(#mN)"/>
       <!-- app -->
-      <rect class="act" x="148" y="54" width="176" height="128" rx="10"/>
-      <text class="t" x="236" y="76" text-anchor="middle" style="font-size:10px">Next.js 16 app · TypeScript</text>
-      <text class="s" x="236" y="91" text-anchor="middle">8 screens · AR/EN · RTL</text>
-      <text class="mono" x="236" y="107" text-anchor="middle">Dashboard · Scanner · Inventory</text>
-      <text class="mono" x="236" y="121" text-anchor="middle">Agent · Approvals · Posts</text>
-      <text class="mono" x="236" y="135" text-anchor="middle">Labels · Settings</text>
-      <line x1="160" y1="147" x2="312" y2="147" stroke="#d7dee6" stroke-width="1"/>
-      <text class="s" x="236" y="161" text-anchor="middle">/api/agent → NDJSON stream</text>
-      <text class="s" x="236" y="174" text-anchor="middle">/api/actions/[id]/approve</text>
+      <rect class="act" x="148" y="86" width="176" height="128" rx="10"/>
+      <text class="t" x="236" y="108" text-anchor="middle" style="font-size:10px">Next.js 16 app · TypeScript</text>
+      <text class="s" x="236" y="123" text-anchor="middle">8 screens · AR/EN · RTL</text>
+      <text class="mono" x="236" y="139" text-anchor="middle">Dashboard · Scanner · Inventory</text>
+      <text class="mono" x="236" y="153" text-anchor="middle">Agent · Approvals · Posts</text>
+      <text class="mono" x="236" y="167" text-anchor="middle">Labels · Settings</text>
+      <line x1="160" y1="179" x2="312" y2="179" stroke="#d7dee6" stroke-width="1"/>
+      <text class="s" x="236" y="193" text-anchor="middle">/api/agent → NDJSON stream</text>
+      <text class="s" x="236" y="206" text-anchor="middle">/api/actions/[id]/approve</text>
       <!-- agent core -->
-      <line class="edge" x1="324" y1="92" x2="356" y2="92" marker-end="url(#mN)"/>
-      <line class="edge" x1="356" y1="116" x2="324" y2="116" marker-end="url(#mN)"/>
-      <rect class="tool" x="356" y="60" width="168" height="74" rx="9"/>
-      <text class="t" x="440" y="82" text-anchor="middle" style="font-size:10px">Agent loop</text>
-      <text class="s" x="440" y="97" text-anchor="middle">Vercel AI SDK v7 streamText</text>
-      <text class="s" x="440" y="110" text-anchor="middle">self-decomposition · ≤20 steps</text>
-      <text class="s" x="440" y="123" text-anchor="middle">OPENAI-COMPATIBLE LLM</text>
+      <line class="edge" x1="324" y1="124" x2="356" y2="124" marker-end="url(#mN)"/>
+      <line class="edge" x1="356" y1="148" x2="324" y2="148" marker-end="url(#mN)"/>
+      <rect class="tool" x="356" y="92" width="168" height="74" rx="9"/>
+      <text class="t" x="440" y="114" text-anchor="middle" style="font-size:10px">Agent loop</text>
+      <text class="s" x="440" y="129" text-anchor="middle">Vercel AI SDK v7 streamText</text>
+      <text class="s" x="440" y="142" text-anchor="middle">self-decomposition · ≤20 steps</text>
+      <text class="s" x="440" y="155" text-anchor="middle">OPENAI-COMPATIBLE LLM</text>
       <!-- model -->
-      <line class="edge" x1="524" y1="84" x2="556" y2="84" marker-end="url(#mN)"/>
-      <rect class="tool" x="556" y="56" width="78" height="54" rx="8"/>
-      <text class="t" x="595" y="77" text-anchor="middle" style="font-size:9.4px">LLM</text>
-      <text class="s" x="595" y="91" text-anchor="middle" style="font-size:8.4px">tools + vision</text>
-      <text class="s" x="595" y="102" text-anchor="middle" style="font-size:8.4px">streaming</text>
+      <line class="edge" x1="524" y1="116" x2="556" y2="116" marker-end="url(#mN)"/>
+      <rect class="tool" x="556" y="88" width="78" height="54" rx="8"/>
+      <text class="t" x="595" y="109" text-anchor="middle" style="font-size:9.4px">LLM</text>
+      <text class="s" x="595" y="123" text-anchor="middle" style="font-size:8.4px">tools + vision</text>
+      <text class="s" x="595" y="134" text-anchor="middle" style="font-size:8.4px">streaming</text>
       <!-- tools -->
-      <line class="edge" x1="440" y1="134" x2="440" y2="150" marker-end="url(#mN)"/>
-      <rect class="tool" x="342" y="150" width="196" height="42" rx="8"/>
-      <text class="t" x="440" y="167" text-anchor="middle" style="font-size:9.8px">18 real tools</text>
-      <text class="s" x="440" y="181" text-anchor="middle" style="font-size:8.6px">inventory · sales · web · marketing · sourcing</text>
+      <line class="edge" x1="440" y1="166" x2="440" y2="182" marker-end="url(#mN)"/>
+      <rect class="tool" x="342" y="182" width="196" height="42" rx="8"/>
+      <text class="t" x="440" y="199" text-anchor="middle" style="font-size:9.8px">18 real tools</text>
+      <text class="s" x="440" y="213" text-anchor="middle" style="font-size:8.6px">inventory · sales · web · marketing · sourcing</text>
       <!-- external -->
-      <line class="edge" x1="538" y1="164" x2="556" y2="164" marker-end="url(#mN)"/>
-      <rect class="act" x="556" y="136" width="78" height="68" rx="8"/>
-      <text class="t" x="595" y="155" text-anchor="middle" style="font-size:9.2px">External</text>
-      <text class="s" x="595" y="169" text-anchor="middle" style="font-size:8.2px">live web search</text>
-      <text class="s" x="595" y="180" text-anchor="middle" style="font-size:8.2px">page reader · images</text>
-      <text class="s" x="595" y="191" text-anchor="middle" style="font-size:8.2px">Bluesky (AT)</text>
+      <line class="edge" x1="538" y1="196" x2="556" y2="196" marker-end="url(#mN)"/>
+      <rect class="act" x="556" y="168" width="78" height="68" rx="8"/>
+      <text class="t" x="595" y="187" text-anchor="middle" style="font-size:9.2px">External</text>
+      <text class="s" x="595" y="201" text-anchor="middle" style="font-size:8.2px">live web search</text>
+      <text class="s" x="595" y="212" text-anchor="middle" style="font-size:8.2px">page reader · images</text>
+      <text class="s" x="595" y="223" text-anchor="middle" style="font-size:8.2px">Bluesky (AT)</text>
       <!-- db -->
-      <line class="edge" x1="236" y1="182" x2="236" y2="206" marker-end="url(#mN)"/>
-      <rect class="dbf" x="148" y="206" width="176" height="48" rx="8"/>
-      <text class="t2" x="236" y="226" text-anchor="middle" style="font-size:10px">SQLite + Drizzle</text>
-      <text class="s2" x="236" y="241" text-anchor="middle" style="font-size:8.4px">products · stock_movements · actions · audit_log</text>
-      <text class="s2" x="236" y="251" text-anchor="middle" style="font-size:8.4px">settings · conversations · messages</text>
+      <rect class="dbf" x="148" y="282" width="176" height="48" rx="8"/>
+      <text class="t2" x="236" y="302" text-anchor="middle" style="font-size:10px">SQLite + Drizzle</text>
+      <text class="s2" x="236" y="317" text-anchor="middle" style="font-size:8.4px">products · stock_movements · actions · audit_log</text>
+      <text class="s2" x="236" y="327" text-anchor="middle" style="font-size:8.4px">settings · conversations · messages</text>
       <!-- approve (human gate) -->
-      <rect class="hum" x="354" y="206" width="184" height="48" rx="8"/>
-      <text class="t" x="446" y="225" text-anchor="middle" style="font-size:9.1px;fill:#1c3f86">Approve endpoint — sole writer</text>
-      <text class="s" x="446" y="240" text-anchor="middle" style="font-size:8.4px">re-checks cost floor → writes price</text>
-      <text class="s" x="446" y="250" text-anchor="middle" style="font-size:8.4px">inserts product · publishes · audits</text>
-      <path class="edge" d="M302,230 L354,230" marker-end="url(#mN)"/>
-      <path class="edgeg" d="M440,192 L440,206" marker-end="url(#mG)"/>
-      <text class="g" x="474" y="202" text-anchor="middle">only pending</text>
-      <!-- publish artifact: from approve endpoint, right then 90° up into External -->
-      <path class="edgegre" d="M538,230 L600,230 L600,204" marker-end="url(#mGre)"/>
-      <text class="gg" x="604" y="222" text-anchor="start">/published/&lt;id&gt;</text>
+      <rect class="hum" x="354" y="282" width="184" height="48" rx="8"/>
+      <text class="t" x="446" y="301" text-anchor="middle" style="font-size:9.1px;fill:#1c3f86">Approve endpoint — sole writer</text>
+      <text class="s" x="446" y="316" text-anchor="middle" style="font-size:8.4px">re-checks cost floor → writes price</text>
+      <text class="s" x="446" y="326" text-anchor="middle" style="font-size:8.4px">inserts product · publishes · audits</text>
+      <!-- Routing between the top row (ends y=236) and the bottom row (starts y=282).
+           Vertical channels: app->db x=178 | app->approve x=300 & x=404 | tools->db x=470 & x=262 | pending x=444 | publish x=600 -->
+      <!-- app -> db (pages read the DB) -->
+      <line class="edge" x1="178" y1="214" x2="178" y2="282" marker-end="url(#mN)"/>
+      <text class="s" x="172" y="252" text-anchor="end" style="font-size:7.6px">pages</text>
+      <!-- app -> approve (the only write path): down x=300, right along y=244 to x=404, down into approve -->
+      <path class="edge" d="M300,214 L300,244 L404,244 L404,282" marker-end="url(#mN)"/>
+      <text class="s" x="352" y="239" text-anchor="middle" style="font-size:7.6px">POST approve / reject</text>
+      <!-- tools -> db: down x=470, left along y=254 to x=262, down into db -->
+      <path class="edge" d="M470,224 L470,254 L262,254 L262,282" marker-end="url(#mN)"/>
+      <text class="s" x="318" y="264" text-anchor="middle" style="font-size:7.6px">reads &amp; writes &#8594; DB</text>
+      <!-- agent -> approve: dashed (x=444 channel), label on the right at y=273 -->
+      <path class="edgeg" d="M444,224 L444,282" marker-end="url(#mG)" style="stroke-dasharray:4 3"/>
+      <text class="g" x="450" y="275" text-anchor="start" style="font-size:7.6px">pending only</text>
+      <!-- approve -> db (writes price, inserts product, audits) -->
+      <path class="edge" d="M354,306 L324,306" marker-end="url(#mN)"/>
+      <!-- approve -> external: right to x=600, then 90 deg up into External bottom (y=236) -->
+      <path class="edgegre" d="M538,300 L600,300 L600,236" marker-end="url(#mGre)"/>
+      <text class="gg" x="604" y="280" text-anchor="start" style="font-size:7.6px">publish</text>
+      <text class="gg" x="604" y="291" text-anchor="start" style="font-size:7.6px">/published/&lt;id&gt;</text>
     </svg>
     <div class="figcap">Figure 1 — The app, agent loop, tools and the single write path (approve).</div>
     <div class="legend">
