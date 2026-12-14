@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>مخزوني (Makhzouni) — Technical Description</title>
+<meta name="author" content="Ultimate Team" />
+<meta name="description" content="RoboCraft 2.0.0 Phase 2 — Track 04 Small & Medium Businesses — technical description" />
+<style>
+  :root{
+    --ink:#0b1526; --navy:#123a5a; --navy2:#0d2c45; --steel:#3f5d75; --gold:#9a7b3f;
+    --line:#d7dee6; --soft:#f6f8fa; --muted:#5f6c7c; --green:#1f6b45; --greenbg:#f0fdf4;
+    --human:#eaf1fb; --human-line:#2f5fb0; --amber:#b45309; --amberbg:#fffbeb;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;color:var(--ink);background:#fff;
+    font-family:"Carlito","Liberation Sans",Arial,sans-serif;font-size:9pt;line-height:1.34;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  @page{size:A4;margin:10mm 13mm;}
+  @page:first{margin:0 0 11mm;}
+
+  /* cover band */
+  .band{background:linear-gradient(125deg,#0b1220 0%,#10224a 52%,#0b6b7a 100%);color:#fff;
+    padding:9mm 15mm 6mm;}
+  .band .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;}
+  .brand{display:flex;align-items:center;gap:3.5mm;}
+  .brand .glyph{width:11.5mm;height:11.5mm;border-radius:3mm;background:linear-gradient(135deg,#3b82f6,#22d3ee);
+    display:flex;align-items:center;justify-content:center;flex:none;}
+  .brand h1{margin:0;font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:21pt;
+    line-height:1.05;color:#fff;}
+  .brand .ar{font-family:"Noto Sans Arabic","Carlito",sans-serif;font-weight:700;font-size:13.5pt;
+    color:#a5f3fc;margin-left:2.5mm;}
+  .tag{margin:1.5mm 0 0;font-size:9pt;line-height:1.34;color:#c7d3e5;max-width:112mm;}
+  .meta{text-align:right;font-size:8.8pt;line-height:1.5;color:#c7d3e5;flex:none;}
+  .meta b{color:#fff;font-weight:700;}
+  .meta .k{color:#8fb3d6;font-size:7.8pt;letter-spacing:.7px;text-transform:uppercase;}
+  .band .chips{display:flex;gap:2.2mm;margin-top:4mm;flex-wrap:wrap;}
+  .chip{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#e8f1fb;
+    border-radius:999px;padding:1mm 3mm;font-size:8.2pt;font-weight:700;}
+  .chip b{color:#fff;font-weight:800;}
+  .chip .g{color:#fbbf24;}
+
+  .sheet{max-width:210mm;margin:0 auto;background:#fff;}
+  @media screen{ body{background:#eef1f5;padding:10mm 0;} .sheet{box-shadow:0 2px 18px rgba(15,23,42,.14);} }
+  @media print{ body{background:#fff;padding:0;} .sheet{max-width:none;margin:0;box-shadow:none;} }
+  .content{padding:4mm 13mm 0;}
+  
+
+  h2{font-family:"Montserrat","Carlito",sans-serif;font-size:11pt;font-weight:800;color:var(--navy2);
+    margin:3mm 0 1.5mm;padding:0 0 1.2mm;border-bottom:1.8px solid var(--navy);
+    display:flex;align-items:center;gap:2mm;}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;min-width:5.6mm;height:5.6mm;
+    border-radius:1.4mm;background:var(--navy);color:#fff;font-size:8.4pt;font-weight:800;line-height:1;}
+  h3{font-family:"Montserrat","Carlito",sans-serif;font-size:9.4pt;font-weight:800;color:var(--navy2);margin:0 0 1mm;}
+  p{margin:0 0 1.7mm;}
+  ul{margin:0 0 2.2mm;padding-left:4.4mm;}
+  li{margin:0 0 .9mm;}
+  li::marker{color:var(--gold);}
+  code{font-family:"DejaVu Sans Mono",Consolas,Menlo,monospace;font-size:8.4pt;background:#eef2f8;
+    padding:.3mm 1.2mm;border-radius:1mm;color:#17324d;word-break:break-word;}
+  .muted{color:var(--muted);}
+  .small{font-size:8.6pt;}
+  .lead{font-size:9.5pt;color:#334155;margin:0 0 2.2mm;line-height:1.38;}
+
+  .box{border:1px solid var(--line);border-left:3px solid var(--navy);background:var(--soft);
+    padding:1.8mm 2.6mm;border-radius:1.6mm;margin:0 0 2mm;break-inside:avoid;}
+  .box.ok{border-left-color:var(--green);background:var(--greenbg);}
+  .box h3{margin-bottom:1.2mm;}
+  .box p:last-child{margin-bottom:0;}
+  .box h3{margin-bottom:1mm;}
+  .two p{line-height:1.34;}
+
+  /* figure */
+  .fig{border:1px solid var(--line);border-radius:2mm;padding:2mm 2.4mm 1.8mm;background:#fff;
+    margin:0 0 2.6mm;break-inside:avoid;}
+  .fig svg{display:block;margin:0 auto;width:100%;max-width:150mm;height:auto;}
+  .fig .mermaid{text-align:center;max-width:118mm;margin:0 auto;}
+  .fig .mermaid svg{max-width:100%;height:auto;}
+  .figcap{font-size:8.6pt;color:var(--muted);text-align:center;margin-top:1.2mm;font-weight:700;}
+  .legend{display:flex;flex-wrap:wrap;gap:1.4mm 4mm;justify-content:center;margin:1mm 0 0;
+    font-size:7.8pt;color:var(--muted);}
+  .legend .it{display:flex;align-items:center;gap:1.4mm;}
+  .lg-act{width:5.4mm;height:2.6mm;border:1.4px solid var(--navy);border-radius:1mm;display:inline-block;background:#fff;}
+  .lg-tool{width:5.4mm;height:2.6mm;border:1.4px solid var(--gold);border-radius:1mm;display:inline-block;background:#fbf8f1;}
+  .lg-hum{width:5.4mm;height:2.6mm;border:1.4px solid var(--human-line);border-radius:1mm;display:inline-block;background:var(--human);}
+  .lg-db{width:5.4mm;height:2.6mm;border:1.4px solid var(--navy2);border-radius:1mm;display:inline-block;background:#0d2c45;}
+
+  /* SVG classes */
+  .act{fill:#fff;stroke:var(--navy);stroke-width:1.5;}
+  .tool{fill:#fbf8f1;stroke:var(--gold);stroke-width:1.5;}
+  .hum{fill:var(--human);stroke:var(--human-line);stroke-width:1.6;}
+  .dbf{fill:var(--navy2);}
+  .edge{stroke:var(--navy);stroke-width:1.45;fill:none;}
+  .edgeg{stroke:var(--gold);stroke-width:1.35;fill:none;}
+  .edgegre{stroke:#16a34a;stroke-width:1.35;fill:none;}
+  .t{font-family:"Montserrat","Carlito",sans-serif;font-weight:700;font-size:11px;fill:var(--ink);}
+  .t2{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:11px;fill:#fff;}
+  .s{font-family:"Carlito",Arial,sans-serif;font-size:9.8px;fill:#4a5a6a;}
+  .s2{font-family:"Carlito",Arial,sans-serif;font-size:9.8px;fill:#cfe0f2;}
+  .g{font-family:"Montserrat","Carlito",sans-serif;font-size:8.8px;fill:#8a6408;font-weight:700;}
+  .gg{font-family:"Montserrat","Carlito",sans-serif;font-size:8.8px;fill:#15803d;font-weight:700;}
+  .mono{font-family:"DejaVu Sans Mono",monospace;font-size:9px;fill:#26364a;}
+
+  .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;margin:0 0 1.5mm;}
+  .toolgrp{break-inside:avoid;margin-bottom:1.5mm;}
+  .toolgrp .h{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:7.9pt;
+    letter-spacing:.5px;text-transform:uppercase;color:var(--gold);margin-bottom:1.2mm;}
+  .toolgrp .items{font-size:8.5pt;line-height:1.4;}
+  .toolgrp .items code{font-size:7.7pt;margin:0 .5mm .6mm 0;display:inline-block;}
+  .toolgrp .items.small{font-size:8.8pt;}
+
+  .stats{display:flex;gap:2.6mm;margin:0 0 1.8mm;}
+  .stat{flex:1;border:1px solid var(--line);border-radius:1.8mm;padding:1.6mm 2mm;text-align:center;
+    background:#fafbfe;break-inside:avoid;}
+  .stat .v{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:14pt;color:var(--navy2);line-height:1.08;}
+  .stat .l{font-size:7.6pt;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:.6mm;font-weight:700;}
+
+  table{width:100%;border-collapse:collapse;margin:0 0 1.8mm;font-size:8.4pt;line-height:1.28;}
+  th,td{border:1px solid var(--line);padding:.9mm 1.6mm;text-align:left;vertical-align:top;}
+  th{background:var(--navy2);color:#fff;font-weight:700;font-size:8.7pt;}
+  td{background:#fff;}
+  tr,td{break-inside:avoid;}
+
+  .flow{display:flex;align-items:stretch;gap:0;margin:0 0 1.8mm;break-inside:avoid;}
+  .fbox{border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:1.6mm;
+    padding:1.9mm 2.4mm;flex:1;min-width:0;background:var(--soft);}
+  .fbox .h{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:8.7pt;color:var(--navy2);margin-bottom:.8mm;}
+  .fbox .d{font-size:8.6pt;color:#475569;line-height:1.38;}
+  .fbox.hum{border-left-color:var(--human-line);background:var(--human);}
+  .fbox.ok{border-left-color:var(--green);background:var(--greenbg);}
+  .farrow{flex:none;width:5.4mm;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:12pt;font-weight:800;}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;}
+
+  .footer{display:flex;justify-content:space-between;align-items:center;margin-top:2mm;
+    padding-top:1.2mm;border-top:.8px solid var(--line);font-size:7.7pt;color:var(--muted);}
+  .footer b{color:var(--navy2);}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="mN" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L7,5 L1,9" fill="none" stroke="#123a5a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="mG" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L7,5 L1,9" fill="none" stroke="#9a7b3f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="mGre" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L7,5 L1,9" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="mNs" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M7,1 L1,5 L7,9" fill="none" stroke="#123a5a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs></svg>
+
+<div class="band">
+  <div class="row">
+    <div>
+      <div class="brand">
+        <div class="glyph">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/>
+            <path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/>
+          </svg>
+        </div>
+        <h1>مخزوني</h1><span class="ar">Makhzouni</span>
+      </div>
+      <p class="tag">Autonomous inventory &amp; sourcing agent for small shops — clears dead stock, sources new products, operates the store, markets it — always pausing for the owner's approval.</p>
+    </div>
+    <div class="meta">
+      <div class="k">RoboCraft 2.0.0 · Phase 2</div>
+      <div><b>Team Ultimate Team</b> · Track 04 — Small &amp; Medium Businesses</div>
+      <div style="margin-top:2.2mm"><span class="k">Live prototype</span><br/><b>makhzouni.mawqi3k.com</b></div>
+      <div style="margin-top:1.6mm"><span class="k">Source code</span><br/><b>github.com/saleem-mr/makhzouni</b></div>
+    </div>
+  </div>
+  <div class="chips">
+    <span class="chip"><b>200</b> synthetic SKUs</span>
+    <span class="chip"><b>18</b> real agent tools</span>
+    <span class="chip"><b>8</b> screens · AR RTL / EN</span>
+    <span class="chip">cost floor <span class="g">never ≤ cost</span></span>
+    <span class="chip">live web · vision · <b>Bluesky</b></span>
+  </div>
+</div>
+
+<div class="content">
+
+  <p class="lead"><b>Problem &amp; goal.</b> Small and medium retailers bleed cash from dead and slow-moving stock, and lack the time or skills to run the promotions that clear it — or to decide what to buy next. <b>مخزوني</b> is an autonomous AI agent that does the work: it receives a goal, plans its own steps, calls real tools, and proposes a concrete action. Nothing irreversible happens until the owner approves. After approval the agent <b>really</b> updates the price, publishes the promo or adds the product to inventory.</p>
+
+  <h2><span class="n">1</span>Architecture</h2>
+  <div class="fig">
+    <div class="mermaid">
+flowchart TD
+  Owner["Shop owner<br/>browser · phone camera<br/>Arabic RTL / English"]
+  App["Next.js 16 app · TypeScript<br/>8 screens · AR/EN · RTL"]
+  Loop["Agent loop<br/>Vercel AI SDK v7 streamText<br/>self-decomposition ≤ 20 steps"]
+  LLM["LLM<br/>tools + vision · streaming"]
+  Tools["18 real tools<br/>inventory · sales · web · marketing · sourcing"]
+  Ext["External<br/>live web search · page reader<br/>images · Bluesky (AT)"]
+  DB[("SQLite + Drizzle<br/>products · stock_movements · actions<br/>audit_log · settings · conversations · messages")]
+  Approve["Approve endpoint — sole writer<br/>re-checks cost floor → writes price<br/>inserts product · publishes · audits"]
+
+  Owner <--> App
+  App -->|"POST /api/agent + NDJSON stream"| Loop
+  Loop <--> LLM
+  Loop -->|"chooses tools"| Tools
+  Tools <--> Ext
+  Tools <-->|"reads & writes"| DB
+  App <-->|"pages (R/W)"| DB
+  App -->|"POST approve / reject"| Approve
+  Loop -.->|"pending only"| Approve
+  Approve <-->|"writes price · inserts product · audits"| DB
+  Approve -->|"publish"| Ext
+
+  classDef app fill:#ffffff,stroke:#123a5a,stroke-width:1.5px,color:#0b1526;
+  classDef tool fill:#fbf8f1,stroke:#9a7b3f,stroke-width:1.5px,color:#0b1526;
+  classDef hum fill:#eaf1fb,stroke:#2f5fb0,stroke-width:1.6px,color:#1c3f86;
+  classDef db fill:#0d2c45,stroke:#0d2c45,color:#ffffff;
+  class Owner,Ext app;
+  class Loop,LLM,Tools tool;
+  class Approve hum;
+  class DB db;
+    </div>
+    <div class="figcap">Figure 1 — The app, agent loop, tools and the single write path (approve).</div>
+    <div class="legend">
+      <span class="it"><span class="lg-act"></span>app / external</span>
+      <span class="it"><span class="lg-tool"></span>agent · tools</span>
+      <span class="it"><span class="lg-hum"></span>human gate (only writer)</span>
+      <span class="it"><span class="lg-db"></span>SQLite</span>
+    </div>
+  </div>
+
+  <h2><span class="n">2</span>Why it counts as a working agent</h2>
+  <ul>
+    <li><b>Goal → steps by itself at run time.</b> One goal string; the model chooses which of the 18 tools to call, and in what order (streamed live as steps and tool chips).</li>
+    <li><b>Real external tools, not simulations.</b> Live keyless web search (DuckDuckGo via reader, Wikipedia, news), page reader, image search/download, a vision model and real Bluesky posting — with timeouts, fallbacks and an SSRF guard. No fixed hard-coded results.</li>
+    <li><b>A real, verifiable effect outside the chat.</b> After approval: the DB price really changes, the product is really inserted, the post is really published (with image) and a <code>/published/&lt;id&gt;</code> offer page is served; every step is in <code>audit_log</code>.</li>
+    <li><b>The human-approval point is implemented.</b> The agent can only create <code>pending</code> actions; a separate endpoint, called from the Approvals / Posts card, performs the write.</li>
+  </ul>
+  <div class="box ok">
+    <h3>Safety &amp; fairness rules in code</h3>
+    <p class="small"><b>Cost floor:</b> a discount is never allowed at or below cost (enforced in the tool <i>and</i> re-checked at approval). <b>Bands:</b> 10% ≥45 days, 20% ≥76, 30% ≥121. <b>Post length:</b> clamped per platform (Bluesky 300 graphemes, word boundary). <b>Idempotent approval:</b> a non-pending action is rejected.</p>
+  </div>
+
+  <h2><span class="n">3</span>Tools — 18 real tools the agent chooses between</h2>
+  <div class="tools-grid">
+    <div class="toolgrp">
+      <div class="h">Inventory</div>
+      <div class="items"><code>find_stagnant_products</code> <code>list_inventory</code> <code>get_product</code> <code>find_by_barcode</code> <code>low_stock_report</code></div>
+    </div>
+    <div class="toolgrp">
+      <div class="h">Sales &amp; stock — real DB writes</div>
+      <div class="items"><code>record_sale</code> <code>receive_stock</code></div>
+    </div>
+    <div class="toolgrp">
+      <div class="h">Web — like a browser, keyless</div>
+      <div class="items"><code>web_search</code> <code>fetch_url</code> <code>search_images</code> <code>download_image</code></div>
+    </div>
+    <div class="toolgrp">
+      <div class="h">Marketing</div>
+      <div class="items"><code>generate_campaign</code> <code>propose_discount</code> <code>propose_discounts</code></div>
+    </div>
+    <div class="toolgrp">
+      <div class="h">Sourcing</div>
+      <div class="items"><code>suggest_products</code> <code>research_product</code> <code>search_market</code> <code>draft_product</code></div>
+    </div>
+    <div class="toolgrp">
+      <div class="h">Also in the product</div>
+      <div class="items small">Scanner (phone-camera barcode → Sell / Receive / Adjust), printable Code128 labels, saved conversations, bilingual UI, switchable provider.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div><b>مخزوني · Makhzouni</b> — Technical Description · Ultimate Team · Track 04</div>
+    <div>makhzouni.mawqi3k.com · github.com/saleem-mr/makhzouni</div>
+  </div>
+</div>
+
+<div class="content" style="padding-top:0">
+  <h2><span class="n">4</span>Language model &amp; why</h2>
+  <p>OpenAI-compatible endpoint, <b>switchable in Settings</b> — default <b>TokenHarbor <code>deepseek-v4.1-flash:free</code></b>; spare <b>AMD GPU Cloud <code>DeepSeek-V4.1-Flash</code></b>; plus any custom endpoint. Chosen because it natively supports <b>tool calling</b>, <b>image input</b> (product photos for promo copy), long context and streaming — and the agent is model-agnostic. The system prompt defines a <b>toolbox</b>, not a rigid script: the model decides what to do and when.</p>
+  <p class="small muted">Demo prompt (AR): «اعرض لي أكثر المنتجات ركوداً واقترح عرضاً للمنتج الأول.» — the agent finds stale SKUs, reads one, writes copy from its image, and queues a pending discount.</p>
+
+  <h2><span class="n">5</span>Human-in-the-loop, implemented</h2>
+  <div class="flow">
+    <div class="fbox hum"><div class="h">Agent proposes</div><div class="d">Inserts a <code>pending</code> action — <code>discount</code> or <code>sourcing</code>. Never writes or publishes.</div></div>
+    <div class="farrow">→</div>
+    <div class="fbox"><div class="h">Owner decides</div><div class="d">Approvals / Posts card: product, old→new price, copy, image. <b>Approve</b> or <b>Reject</b>.</div></div>
+    <div class="farrow">→</div>
+    <div class="fbox ok"><div class="h">Approve = execute</div><div class="d">Only <code>POST /api/actions/[id]/approve</code> writes: price, product, post, audit log.</div></div>
+  </div>
+  <p class="small">Rejecting changes nothing. The approve endpoint re-checks the cost floor before any write, and an action that is not <code>pending</code> is refused (409) — so a double-click cannot execute twice.</p>
+
+  <h2><span class="n">6</span>Data — synthetic, zero PII</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">200</div><div class="l">products</div></div>
+    <div class="stat"><div class="v">3</div><div class="l">categories</div></div>
+    <div class="stat"><div class="v">18</div><div class="l">product types</div></div>
+    <div class="stat"><div class="v">0</div><div class="l">personal data</div></div>
+  </div>
+  <p>Team-generated by our own scripts (<code>server/db/seed.ts</code>): realistic cost/selling prices, stock quantities, last-sold dates (≈45% stagnant &gt;45 days), synthetic EAN-13-style barcodes, and <b>one real Unsplash photo per product type</b> (free Unsplash License). Live sourcing reads <b>public</b> sources only at request time (search, Wikipedia, open image APIs). API keys and the Bluesky app password come from a git-ignored <code>.env</code> or the Settings UI — <b>no real keys in the code</b>. Full statement: <code>docs/data-source.md</code>.</p>
+
+  <h2><span class="n">7</span>What we did <i>not</i> do (honestly)</h2>
+  <ul>
+    <li><b>No Instagram / Facebook / X posting.</b> Meta needs app review, X has no free tier, Telegram is blocked here. The connected channel is <b>Bluesky</b>; the app also serves a verifiable <code>/published/&lt;id&gt;</code> offer page.</li>
+    <li><b>No paid ads, no customer messaging, no autonomous spending.</b> Out of scope by design — the agent's boundaries.</li>
+    <li><b>Not a full POS.</b> Single-item sale by scan; no cart, customers, suppliers, returns or CSV import yet.</li>
+    <li><b>Single store, single user</b>; no shell or code execution exposed (security).</li>
+    <li>Inventory data is <b>synthetic</b>, not a live POS integration.</li>
+  </ul>
+
+  <h2><span class="n">8</span>Monthly cost &amp; how to run</h2>
+  <table>
+    <tr><th>Item</th><th>Cost</th></tr>
+    <tr><td>LLM — TokenHarbor <code>:free</code> (default)</td><td><b>$0</b> within free tier (rate-limited)</td></tr>
+    <tr><td>LLM — spare AMD DeepSeek-V4.1-Flash</td><td>≈ $0.14 / $0.28 per 1M in/out tokens → <b>cents to ~$1</b> at ~200 runs</td></tr>
+    <tr><td>Bluesky · SQLite · hosting</td><td>Free (self-hosted; SQLite + uploads need persistent disk, HTTPS for the camera)</td></tr>
+  </table>
+  <p>A typical run is a few thousand tokens. <b>Run:</b> <code>nvm use</code> → <code>npm install</code> → add a model key to <code>.env</code> → <code>npm run migrate</code> → <code>npm run seed</code> → <code>npm run build &amp;&amp; npm start</code>. Full steps, demo cases and the first case to try are in the <b>README</b>.</p>
+
+  <div class="box">
+    <div class="two">
+      <div><h3>What the judge should try first</h3><p class="small" style="margin-bottom:0">1 · <b>Liquidate:</b> ask the agent to show the most stagnant products and propose an offer for the first; open <b>Posts</b>, press <b>Approve &amp; publish</b> → the price changes and the promo goes out with its image. 2 · <b>Source:</b> ask for a trending product with a photo → <b>Approvals</b> → add to inventory. 3 · <b>Scan:</b> on a phone, scan a printed label → <b>Sell</b> → stock drops and the item leaves the stale list.</p></div>
+      <div><h3>Stack</h3><p class="small" style="margin-bottom:0">Next.js 16 (App Router, TypeScript) · Tailwind CSS · Vercel AI SDK v7 · Drizzle ORM + SQLite (better-sqlite3) · Code128 barcode encoding · Bluesky AT Protocol · Node 20–24 · MIT License · CI workflow in the repo.</p></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div><b>مخزوني · Makhzouni</b> — Technical Description · Ultimate Team · Track 04</div>
+    <div>makhzouni.mawqi3k.com · github.com/saleem-mr/makhzouni</div>
+  </div>
+</div>
+
+</div><!-- /sheet -->
+<script src="mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:true,securityLevel:"loose",theme:"base",themeVariables:{fontFamily:"Carlito, Arial, sans-serif",fontSize:"11px",lineColor:"#123a5a",primaryColor:"#ffffff",primaryBorderColor:"#123a5a",primaryTextColor:"#0b1526"},flowchart:{curve:"basis",nodeSpacing:22,rankSpacing:30}});
+</script>
+</body>
+</html>

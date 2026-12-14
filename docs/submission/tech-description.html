@@ -144,6 +144,8 @@
     <path d="M1,1 L7,5 L1,9" fill="none" stroke="#9a7b3f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <marker id="mGre" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
     <path d="M1,1 L7,5 L1,9" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="mNs" markerWidth="10" markerHeight="10" refX="1" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M7,1 L1,5 L7,9" fill="none" stroke="#123a5a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs></svg>
 
 <div class="band">
@@ -238,15 +240,15 @@
       <text class="s" x="446" y="326" text-anchor="middle" style="font-size:8.4px">inserts product · publishes · audits</text>
       <!-- Routing between the top row (ends y=236) and the bottom row (starts y=282).
            Vertical channels: app->db x=178 | app->approve x=300 & x=404 | tools->db x=470 & x=262 | pending x=444 | publish x=600 -->
-      <!-- app -> db (pages read the DB) -->
-      <line class="edge" x1="178" y1="214" x2="178" y2="282" marker-end="url(#mN)"/>
-      <text class="s" x="172" y="252" text-anchor="end" style="font-size:7.6px">pages</text>
+      <!-- app <-> db (pages read and write the DB): double-headed -->
+      <line class="edge" x1="178" y1="214" x2="178" y2="282" marker-start="url(#mNs)" marker-end="url(#mN)"/>
+      <text class="s" x="172" y="252" text-anchor="end" style="font-size:7.6px">pages (R/W)</text>
       <!-- app -> approve (the only write path): down x=300, right along y=244 to x=404, down into approve -->
       <path class="edge" d="M300,214 L300,244 L404,244 L404,282" marker-end="url(#mN)"/>
       <text class="s" x="352" y="239" text-anchor="middle" style="font-size:7.6px">POST approve / reject</text>
-      <!-- tools -> db: down x=470, left along y=254 to x=262, down into db -->
-      <path class="edge" d="M470,224 L470,254 L262,254 L262,282" marker-end="url(#mN)"/>
-      <text class="s" x="318" y="264" text-anchor="middle" style="font-size:7.6px">reads &amp; writes &#8594; DB</text>
+      <!-- tools <-> db: down x=470, left along y=254 to x=262, down into db : double-headed -->
+      <path class="edge" d="M470,224 L470,254 L262,254 L262,282" marker-start="url(#mNs)" marker-end="url(#mN)"/>
+      <text class="s" x="318" y="264" text-anchor="middle" style="font-size:7.6px">reads &amp; writes DB</text>
       <!-- agent -> approve: dashed (x=444 channel), label on the right at y=273 -->
       <path class="edgeg" d="M444,224 L444,282" marker-end="url(#mG)" style="stroke-dasharray:4 3"/>
       <text class="g" x="450" y="275" text-anchor="start" style="font-size:7.6px">pending only</text>
