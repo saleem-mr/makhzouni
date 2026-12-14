@@ -5,104 +5,92 @@
 <title>Makhzouni — Technical Documentation</title>
 <style>
   :root{
-    --ink:#0b1526; --muted:#5b6472; --line:#dbe3ef; --brand:#2563eb; --brand2:#0891b2;
-    --bg:#ffffff; --soft:#f6f8fc; --code:#0f172a; --codebg:#eef2f8;
+    --ink:#0b1526; --navy:#123a5a; --navy2:#0d2c45; --steel:#3f5d75; --gold:#9a7b3f;
+    --line:#d7dee6; --soft:#f6f8fa; --muted:#657282; --green:#1f6b45; --human:#eaf1fb; --human-line:#2f5fb0;
   }
-  *{ box-sizing:border-box; }
-  html,body{ margin:0; padding:0; color:var(--ink); background:var(--bg);
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;color:var(--ink);background:#fff;
     font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    font-size:11.3pt; line-height:1.62; }
+    font-size:11.2pt;line-height:1.62;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  @page{size:A4;margin:15mm 14mm;}
+  @page:first{margin:0;}
+  h1,h2,h3,h4{line-height:1.25;color:var(--ink);}
+  h2{font-size:19pt;margin:0 0 10px;padding-bottom:6px;border-bottom:3px solid var(--navy);}
+  h3{font-size:13.6pt;margin:20px 0 6px;color:var(--navy2);}
+  h4{font-size:11.6pt;margin:15px 0 4px;color:#234;}
+  p{margin:7px 0;text-align:justify;}
+  a{color:var(--navy);text-decoration:none;}
+  code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-family:Consolas,Menlo,monospace;font-size:9.6pt;}
+  pre{background:#0f172a;color:#e6edf7;padding:12px 14px;border-radius:8px;overflow:auto;font-size:9.2pt;line-height:1.5;}
+  pre code{background:none;color:inherit;padding:0;}
+  table{width:100%;border-collapse:collapse;margin:9px 0;font-size:10pt;}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;}
+  th{background:var(--soft);font-weight:700;color:var(--navy2);}
+  tr:nth-child(even) td{background:#fafbfe;}
+  .muted,.small{color:var(--muted);} .small{font-size:9pt;}
 
-  @page{ size:A4; margin:16mm 15mm; }
-  @page:first{ margin:0; }
+  .cover{height:297mm;padding:34mm 24mm;color:#fff;background:linear-gradient(150deg,#0b1220 0%,#10224a 55%,#0b6b7a 100%);page-break-after:always;position:relative;}
+  .cover .brandrow{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;}
+  .cover .logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#22d3ee);}
+  .cover h1{font-size:40pt;margin:70px 0 6px;color:#fff;}
+  .cover h2{border:none;color:#cbd5e1;font-size:16pt;font-weight:400;}
+  .cover .meta{position:absolute;bottom:34mm;left:24mm;right:24mm;color:#cbd5e1;font-size:10.5pt;}
+  .cover .meta b{color:#fff;}
 
-  h1,h2,h3,h4{ line-height:1.25; color:var(--ink); }
-  h2{ font-size:19pt; margin:0 0 10px; padding-bottom:6px; border-bottom:3px solid var(--brand); }
-  h3{ font-size:14pt; margin:22px 0 6px; color:#123; }
-  h4{ font-size:11.8pt; margin:16px 0 4px; color:#234; }
-  p{ margin:7px 0; }
-  a{ color:var(--brand); text-decoration:none; }
-  code{ font-family:Consolas,Menlo,monospace; background:var(--codebg); padding:1px 5px; border-radius:5px; font-size:9.6pt; }
-  pre{ background:var(--code); color:#e6edf7; padding:12px 14px; border-radius:10px; overflow:auto; font-size:9.2pt; line-height:1.5; }
-  pre code{ background:none; color:inherit; padding:0; }
-  table{ width:100%; border-collapse:collapse; margin:10px 0; font-size:10pt; }
-  th,td{ border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
-  th{ background:var(--soft); font-weight:700; }
-  tr:nth-child(even) td{ background:#fafbfe; }
-  .muted{ color:var(--muted); }
-  .small{ font-size:9pt; color:var(--muted); }
+  section.chapter{page-break-before:always;}
+  .lead{font-size:12.2pt;color:#334155;}
+  .box{border:1px solid var(--line);border-left:4px solid var(--navy);background:var(--soft);padding:10px 14px;border-radius:6px;margin:11px 0;}
+  .box.warn{border-left-color:#d97706;background:#fffbeb;}
+  .box.ok{border-left-color:var(--green);background:#f0fdf4;}
+  .toc ol{columns:2;column-gap:30px;padding-left:18px;} .toc li{break-inside:avoid;margin:3px 0;}
 
-  /* Cover */
-  .cover{ height:297mm; padding:34mm 24mm; color:#fff;
-    background:linear-gradient(150deg,#0b1220 0%,#10224a 55%,#0b6b7a 100%); page-break-after:always; position:relative; }
-  .cover .brandrow{ display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.5px; }
-  .cover .logo{ width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#3b82f6,#22d3ee); }
-  .cover h1{ font-size:40pt; margin:70px 0 6px; color:#fff; }
-  .cover h2{ border:none; color:#cbd5e1; font-size:16pt; font-weight:400; }
-  .cover .meta{ position:absolute; bottom:34mm; left:24mm; right:24mm; color:#cbd5e1; font-size:10.5pt; }
-  .cover .meta b{ color:#fff; }
+  /* ---- UML figure shell (reference style) ---- */
+  .fig{border:1px solid var(--line);border-radius:6px;padding:10px;background:#fff;break-inside:avoid;page-break-inside:avoid;margin:10px 0 4px;}
+  .figcap{font-size:9.4pt;color:var(--muted);text-align:center;margin-top:6px;font-weight:600;}
+  .fig svg{display:block;margin:0 auto;max-width:100%;height:auto;}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:8px 0 0;font-size:9.2pt;color:var(--muted);}
+  .legend .it{display:flex;align-items:center;gap:5px;}
+  .lg-dot{width:10px;height:10px;border-radius:50%;background:var(--navy);display:inline-block;}
+  .lg-act{width:26px;height:12px;border:1.4px solid var(--navy);border-radius:5px;display:inline-block;background:#fff;}
+  .lg-tool{width:26px;height:12px;border:1.4px solid var(--gold);border-radius:5px;display:inline-block;background:#fbf8f1;}
+  .lg-hum{width:26px;height:12px;border:1.4px solid var(--human-line);border-radius:5px;display:inline-block;background:var(--human);}
+  .lg-dec{width:13px;height:13px;border:1.4px solid var(--gold);transform:rotate(45deg);display:inline-block;background:#fbf7ec;}
+  .lg-bar{width:22px;height:5px;background:var(--navy);display:inline-block;border-radius:2px;}
+  .lg-end{width:14px;height:14px;border:1.6px solid var(--navy);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;}
+  .lg-end:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--navy);}
 
-  section.chapter{ page-break-before:always; }
-  .lead{ font-size:12.4pt; color:#334155; }
-
-  .box{ border:1px solid var(--line); border-left:4px solid var(--brand); background:var(--soft);
-    padding:10px 14px; border-radius:8px; margin:12px 0; }
-  .box.warn{ border-left-color:#d97706; background:#fffbeb; }
-  .box.ok{ border-left-color:#16a34a; background:#f0fdf4; }
-
-  /* ---------- Hand-built diagrams (pure HTML/CSS) ---------- */
-  .dg{ border:1px solid var(--line); border-radius:14px; padding:18px 16px; margin:14px 0 4px;
-    background:linear-gradient(180deg,#fbfcfe,#f3f7fd); break-inside:avoid; }
-  .dgm-title{ text-align:center; font-size:9.4pt; color:var(--muted); margin:6px 0 16px; font-weight:600; }
-
-  .node{ display:inline-block; border:1.5px solid #c7d4ea; background:#fff; border-radius:11px;
-    padding:9px 15px; font-weight:700; font-size:11pt; color:var(--ink); text-align:center;
-    box-shadow:0 1px 3px rgba(15,23,42,.06); }
-  .node small{ display:block; font-weight:500; font-size:8.6pt; color:var(--muted); margin-top:1px; }
-  .node.accent{ border-color:var(--brand); background:#eaf2ff; }
-  .node.ok{ border-color:#16a34a; background:#f0fdf4; }
-  .node.warn{ border-color:#d97706; background:#fffbeb; }
-  .node.gray{ background:#f8fafc; }
-
-  .arw{ color:#7c8aa0; font-size:16pt; font-weight:800; line-height:1; }
-  .arw.sm{ font-size:12pt; }
-  .stack{ display:flex; flex-direction:column; gap:9px; }
-  .row{ display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; }
-
-  /* layered architecture */
-  .layer{ border:1.5px solid #c7d4ea; border-radius:12px; background:#fff; padding:10px 14px;
-    box-shadow:0 1px 3px rgba(15,23,42,.05); }
-  .layer .lt{ font-weight:800; font-size:10.5pt; color:#0f172a; }
-  .layer .li{ font-size:9.2pt; color:#475569; }
-
-  /* sequence / steps */
-  .seq{ display:flex; flex-direction:column; }
-  .seq .m{ display:grid; grid-template-columns:26px auto 26px auto 1fr; align-items:center; gap:10px;
-    padding:8px 4px; border-bottom:1px dashed #e2e8f0; }
-  .seq .m:last-child{ border-bottom:none; }
-  .seq .n{ width:24px; height:24px; border-radius:50%; background:var(--brand); color:#fff;
-    display:flex; align-items:center; justify-content:center; font-size:9pt; font-weight:800; }
-  .seq .a{ font-weight:800; font-size:10pt; color:#0f172a; white-space:nowrap; }
-  .seq .v{ color:var(--brand); font-weight:800; text-align:center; font-size:12pt; }
-  .seq .msg{ font-size:9.6pt; color:#334155; }
-
-  /* ERD cards */
-  .er{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-  .er-card{ border:1.5px solid #c7d4ea; border-radius:11px; overflow:hidden; background:#fff; break-inside:avoid; }
-  .er-h{ background:#0b1220; color:#fff; font-weight:800; font-size:10pt; padding:6px 11px; letter-spacing:.3px; }
-  .er-card ul{ margin:0; padding:6px 11px 8px; list-style:none; }
-  .er-card li{ display:flex; justify-content:space-between; gap:8px; font-size:9pt; padding:2px 0; border-bottom:1px dashed #eef2f8; }
-  .er-card li:last-child{ border-bottom:none; }
-  .er-card li em{ font-style:normal; color:var(--brand); font-weight:700; font-size:8.4pt; }
-  .rel{ margin-top:10px; font-size:9.2pt; color:#334155; }
-  .rel b{ color:#0f172a; }
-
-  .kv{ font-size:10pt; }
-  .toc ol{ columns:2; column-gap:30px; padding-left:18px; }
-  .toc li{ break-inside:avoid; margin:3px 0; }
+  /* SVG shared classes */
+  .act{fill:#fff;stroke:var(--navy);stroke-width:1.6;}
+  .tool{fill:#fbf8f1;stroke:var(--gold);stroke-width:1.6;}
+  .hum{fill:var(--human);stroke:var(--human-line);stroke-width:1.7;}
+  .okf{fill:#f0fdf4;stroke:#16a34a;stroke-width:1.6;}
+  .decf{fill:#fbf7ec;stroke:var(--gold);stroke-width:1.6;}
+  .barf{fill:var(--navy);}
+  .life{stroke:#9aa7b6;stroke-width:1.2;stroke-dasharray:6 5;}
+  .edge{stroke:var(--navy);stroke-width:1.6;fill:none;}
+  .edgeg{stroke:var(--gold);stroke-width:1.5;fill:none;stroke-dasharray:5 4;}
+  .ret{stroke:#5b6472;stroke-width:1.25;fill:none;stroke-dasharray:5 4;}
+  .t{font-family:"Segoe UI",sans-serif;font-weight:700;font-size:12.5px;fill:var(--ink);}
+  .t2{font-family:"Segoe UI",sans-serif;font-weight:800;font-size:13px;fill:#fff;}
+  .s{font-family:"Segoe UI",sans-serif;font-size:10.4px;fill:#4a5a6a;}
+  .g{font-family:"Segoe UI",sans-serif;font-size:9.6px;fill:#8a6408;font-weight:700;}
+  .hdr{fill:var(--navy2);}
+  .entitle{font-family:"Segoe UI",sans-serif;font-weight:800;font-size:11.5px;fill:#fff;letter-spacing:.3px;}
+  .attr{font-family:Consolas,Menlo,monospace;font-size:9.2px;fill:#26364a;}
+  .attrk{font-family:"Segoe UI",sans-serif;font-size:8px;fill:var(--gold);font-weight:800;}
 </style>
 </head>
 <body>
+
+<!-- shared arrow markers -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="mN" markerWidth="12" markerHeight="12" refX="7.5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L8,5 L1,9" fill="none" stroke="#123a5a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="mG" markerWidth="12" markerHeight="12" refX="7.5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L8,5 L1,9" fill="none" stroke="#9a7b3f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="mR" markerWidth="12" markerHeight="12" refX="7.5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L8,5 L1,9" fill="none" stroke="#5b6472" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs></svg>
 
 <!-- ============ COVER ============ -->
 <div class="cover">
@@ -112,7 +100,7 @@
   <div class="meta">
     <b>Team:</b> Ultimate Team &nbsp;·&nbsp; <b>Track:</b> 04 — Small &amp; Medium Businesses<br/>
     <b>Event:</b> RoboCraft 2.0.0 — Phase 2 (working prototype)<br/>
-    <b>Audience:</b> internal engineering manual (team) &nbsp;·&nbsp; <b>Version:</b> 1.1 &nbsp;·&nbsp; <b>Date:</b> December 2026
+    <b>Audience:</b> internal engineering manual (team) &nbsp;·&nbsp; <b>Version:</b> 1.2 &nbsp;·&nbsp; <b>Date:</b> December 2026
   </div>
 </div>
 
@@ -142,11 +130,9 @@
       <li>Glossary</li>
     </ol>
   </div>
-  <div class="box small">
-    A complete engineering description of the prototype: architecture, data model, the agent engine (tools,
-    prompting, streaming), the human-approval guarantee, every page, every API route, security, configuration,
-    and operations. All diagrams are drawn in HTML/CSS.
-  </div>
+  <div class="box small">A complete engineering description of the prototype: architecture, data model, the agent
+  engine (tools, prompting, streaming), the human-approval guarantee, every page, every API route, security,
+  configuration and operations. All diagrams are UML-style drawings (inline SVG).</div>
 </section>
 
 <!-- ============ 1. EXEC SUMMARY ============ -->
@@ -155,7 +141,6 @@
   <p class="lead"><b>Makhzouni</b> is an autonomous agent for small/medium retailers. It performs the work a busy
   shop owner has no time for: clearing dead stock, deciding what to re-stock, keeping inventory counts accurate,
   and running the marketing — while <b>never taking an irreversible action without approval</b>.</p>
-
   <h3>What it does</h3>
   <table>
     <tr><th>Capability</th><th>Behavior</th></tr>
@@ -164,13 +149,9 @@
     <tr><td><b>Operate the store</b></td><td>Look up items by <b>barcode</b>, record <b>real sales</b> (stock drops, item leaves stale list), receive deliveries, report <b>low stock</b>.</td></tr>
     <tr><td><b>Market like a pro</b></td><td>Write enticing promo copy (no SKU/clutter), attach a real image, post to <b>Bluesky</b> within each platform's limit.</td></tr>
   </table>
-
-  <div class="box ok">
-    <b>The one guarantee:</b> the agent can only create a <b>pending</b> action. Prices change, posts publish, and
-    products are added <b>only</b> through the approve endpoint. A <b>cost-floor guard</b> is enforced twice, so a
-    price can never fall to or below cost.
-  </div>
-  <p>A working prototype (Phase 2). Single store, single owner, SQLite, deployed to a Node host.</p>
+  <div class="box ok"><b>The one guarantee:</b> the agent can only create a <b>pending</b> action. Prices change, posts
+  publish, and products are added <b>only</b> through the approve endpoint. A <b>cost-floor guard</b> is enforced twice,
+  so a price can never fall to or below cost.</div>
 </section>
 
 <!-- ============ 2. PROBLEM ============ -->
@@ -194,8 +175,8 @@
 <!-- ============ 3. PRODUCT OVERVIEW ============ -->
 <section class="chapter">
   <h2>3. Product Overview</h2>
-  <p>A single web app (bilingual <b>Arabic RTL / English LTR</b>) with an owner-facing console and a
-  phone-friendly scanner. The agent lives in the chat and runs real tools.</p>
+  <p>A single web app (bilingual <b>Arabic RTL / English LTR</b>) with an owner-facing console and a phone-friendly
+  scanner. The agent lives in the chat and runs real tools.</p>
   <table>
     <tr><th>Page</th><th>Route</th><th>Purpose</th></tr>
     <tr><td>Dashboard</td><td><code>/</code></td><td>KPIs (frozen cash, stagnant, low stock, sales today), embedded agent chat, chart, activity</td></tr>
@@ -214,53 +195,68 @@
   <h2>4. System Architecture</h2>
 
   <h3>4.1 System context</h3>
-  <p>Who talks to what. The owner (or their phone camera) uses the web app; the app calls an OpenAI-compatible
-  LLM, live public web sources, and Bluesky.</p>
-  <div class="dg">
-    <div class="row" style="gap:20px">
-      <div class="stack">
-        <span class="node">Shop owner / staff</span>
-        <span class="node">Phone camera</span>
-      </div>
-      <span class="arw">➜</span>
-      <span class="node accent" style="padding:16px 24px; font-size:12.5pt">Makhzouni<small>Next.js web app</small></span>
-      <span class="arw">➜</span>
-      <div class="stack">
-        <span class="node">LLM provider<small>TokenHarbor / AMD</small></span>
-        <span class="node">Live public web<small>search · pages · images</small></span>
-        <span class="node">Bluesky<small>AT Protocol</small></span>
-      </div>
+  <p>Who talks to what: the owner (or the phone camera) uses the web app; the app calls an OpenAI-compatible LLM,
+  live public web sources, and Bluesky.</p>
+  <div class="fig">
+    <svg viewBox="0 0 780 340" role="img" aria-label="System context diagram">
+      <!-- actors -->
+      <rect class="act" x="20" y="70" width="160" height="46" rx="9"/><text class="t" x="100" y="98" text-anchor="middle">Shop owner</text>
+      <rect class="act" x="20" y="196" width="160" height="46" rx="9"/><text class="t" x="100" y="224" text-anchor="middle">Phone camera</text>
+      <!-- center -->
+      <rect class="act" x="300" y="118" width="180" height="76" rx="12" style="fill:#eaf2ff;stroke:#2563eb;stroke-width:2"/>
+      <text class="t" x="390" y="150" text-anchor="middle" style="font-size:14px">Makhzouni</text>
+      <text class="s" x="390" y="170" text-anchor="middle">Next.js web app</text>
+      <!-- services -->
+      <rect class="tool" x="580" y="40" width="190" height="46" rx="9"/><text class="t" x="675" y="60" text-anchor="middle" style="font-size:12px">LLM provider</text><text class="s" x="675" y="76" text-anchor="middle">TokenHarbor · AMD</text>
+      <rect class="tool" x="580" y="128" width="190" height="46" rx="9"/><text class="t" x="675" y="148" text-anchor="middle" style="font-size:12px">Live public web</text><text class="s" x="675" y="164" text-anchor="middle">search · pages · images</text>
+      <rect class="tool" x="580" y="216" width="190" height="46" rx="9"/><text class="t" x="675" y="236" text-anchor="middle" style="font-size:12px">Bluesky</text><text class="s" x="675" y="252" text-anchor="middle">AT Protocol</text>
+      <!-- edges -->
+      <line class="edge" x1="180" y1="93" x2="300" y2="140" marker-end="url(#mN)"/>
+      <line class="edge" x1="180" y1="219" x2="300" y2="172" marker-end="url(#mN)"/>
+      <line class="edge" x1="480" y1="146" x2="580" y2="66" marker-end="url(#mN)"/>
+      <line class="edge" x1="480" y1="156" x2="580" y2="151" marker-end="url(#mN)"/>
+      <line class="edge" x1="480" y1="168" x2="580" y2="236" marker-end="url(#mN)"/>
+    </svg>
+    <div class="legend">
+      <span class="it"><span class="lg-act"></span> actor / app</span>
+      <span class="it"><span class="lg-tool"></span> external service</span>
     </div>
+    <div class="figcap">Figure 1 — System context (UML-style).</div>
   </div>
-  <div class="dgm-title">Figure 1 — System context</div>
 
   <h3>4.2 Layered architecture</h3>
-  <p>Presentation (pages + chat) → API routes → server domain (agent engine, pricing, publishing, web toolkit,
-  barcode) → data (SQLite + media files).</p>
-  <div class="dg">
-    <div class="stack" style="gap:4px">
-      <div class="layer">
-        <span class="lt">① Presentation</span>
-        <div class="li">Pages: Dashboard · Scanner · Inventory · Agent · Approvals · Posts · Labels · Settings &nbsp;|&nbsp; Chat UI with streaming trace + Markdown/LaTeX</div>
-      </div>
-      <div style="text-align:center" class="arw">▼</div>
-      <div class="layer">
-        <span class="lt">② API routes <span class="small">(app/api)</span></span>
-        <div class="li">/agent &nbsp;·&nbsp; /actions/*/approve|reject &nbsp;·&nbsp; /products &nbsp;·&nbsp; /scan &nbsp;·&nbsp; /sales &nbsp;·&nbsp; /movements &nbsp;·&nbsp; /settings &nbsp;·&nbsp; /uploads &nbsp;·&nbsp; /labels &nbsp;·&nbsp; /conversations</div>
-      </div>
-      <div style="text-align:center" class="arw">▼</div>
-      <div class="layer">
-        <span class="lt">③ Server domain <span class="small">(server)</span></span>
-        <div class="li">Agent engine (prompt · tools · stream runner) &nbsp;·&nbsp; pricing (cost floor) &nbsp;·&nbsp; catalog &nbsp;·&nbsp; platform limits &nbsp;·&nbsp; web-search toolkit &nbsp;·&nbsp; Bluesky poster &nbsp;·&nbsp; Code128 barcode</div>
-      </div>
-      <div style="text-align:center" class="arw">▼</div>
-      <div class="layer" style="border-color:#16a34a; background:#f0fdf4">
-        <span class="lt">④ Data</span>
-        <div class="li">SQLite + Drizzle &nbsp;·&nbsp; <code>public/products</code> &nbsp;·&nbsp; <code>public/uploads</code></div>
-      </div>
-    </div>
+  <p>Presentation → API routes → server domain → data. Each layer depends only on the one below it.</p>
+  <div class="fig">
+    <svg viewBox="0 0 760 430" role="img" aria-label="Layered architecture diagram">
+      <!-- P1 -->
+      <rect class="act" x="40" y="16" width="680" height="72" rx="10"/>
+      <rect class="hdr" x="40" y="16" width="240" height="72" rx="10"/><rect class="hdr" x="270" y="16" width="10" height="72"/>
+      <text class="t2" x="58" y="44">① Presentation</text><text class="s" x="58" y="63" style="fill:#c7d6ea">pages + chat UI</text>
+      <text class="s" x="300" y="50">Dashboard · Scanner · Inventory · Agent · Approvals · Posts · Labels · Settings</text>
+      <text class="s" x="300" y="70">Chat: live tool trace · Markdown/LaTeX rendering</text>
+      <line class="edge" x1="380" y1="88" x2="380" y2="112" marker-end="url(#mN)"/>
+      <!-- P2 -->
+      <rect class="act" x="40" y="112" width="680" height="80" rx="10"/>
+      <rect class="hdr" x="40" y="112" width="240" height="80" rx="10"/><rect class="hdr" x="270" y="112" width="10" height="80"/>
+      <text class="t2" x="58" y="140">② API routes</text><text class="s" x="58" y="159" style="fill:#c7d6ea">app/api</text>
+      <text class="s" x="300" y="146">/agent · /actions/*/approve|reject · /products · /scan · /sales</text>
+      <text class="s" x="300" y="166">/movements · /settings · /uploads · /labels · /conversations</text>
+      <line class="edge" x1="380" y1="192" x2="380" y2="216" marker-end="url(#mN)"/>
+      <!-- P3 -->
+      <rect class="act" x="40" y="216" width="680" height="80" rx="10"/>
+      <rect class="hdr" x="40" y="216" width="240" height="80" rx="10"/><rect class="hdr" x="270" y="216" width="10" height="80"/>
+      <text class="t2" x="58" y="244">③ Server domain</text><text class="s" x="58" y="263" style="fill:#c7d6ea">server</text>
+      <text class="s" x="300" y="250">agent engine (prompt·tools·stream) · pricing (cost floor) · catalog</text>
+      <text class="s" x="300" y="270">platform limits · web toolkit · Bluesky poster · Code128 barcode</text>
+      <line class="edge" x1="380" y1="296" x2="380" y2="320" marker-end="url(#mN)"/>
+      <!-- P4 -->
+      <rect class="okf" x="40" y="320" width="680" height="70" rx="10"/>
+      <rect class="hdr" x="40" y="320" width="240" height="70" rx="10" style="fill:#1f6b45"/><rect class="hdr" x="270" y="320" width="10" height="70" style="fill:#1f6b45"/>
+      <text class="t2" x="58" y="348">④ Data</text><text class="s" x="58" y="367" style="fill:#cfe9db">persistent</text>
+      <text class="s" x="300" y="352">SQLite + Drizzle  ·  public/products  ·  public/uploads</text>
+    </svg>
+    <div class="figcap">Figure 2 — Layered architecture (package-style).</div>
   </div>
-  <div class="dgm-title">Figure 2 — Layered architecture</div>
 
   <h3>4.3 Component / module map</h3>
   <table>
@@ -273,31 +269,36 @@
     <tr><td><code>server/domain/pricing.ts</code></td><td>Discount bands + cost-floor clamp.</td></tr>
     <tr><td><code>server/domain/platforms.ts</code></td><td>Per-platform character limits + grapheme-safe clamp.</td></tr>
     <tr><td><code>server/domain/catalog.ts</code></td><td>Product subtype → image mapping.</td></tr>
-    <tr><td><code>server/search/*</code></td><td>Keyless web toolkit (search, page reader, images) + news/wikipedia.</td></tr>
+    <tr><td><code>server/search/*</code></td><td>Keyless web toolkit (search, page reader, images).</td></tr>
     <tr><td><code>server/publish/bluesky.ts</code></td><td>AT Protocol poster with image upload/embed.</td></tr>
     <tr><td><code>server/barcode/code128.ts</code></td><td>Code128 encoder → SVG (labels).</td></tr>
     <tr><td><code>server/config.ts</code></td><td>Settings resolver: DB → env → default.</td></tr>
   </table>
 
   <h3>4.4 Runtime topology (deployment)</h3>
-  <div class="dg">
-    <div class="row" style="gap:16px">
-      <div class="stack">
-        <span class="node">Laptop browser</span>
-        <span class="node">Phone browser<small>camera</small></span>
-      </div>
-      <span class="arw">➜</span>
-      <span class="node gray">HTTPS</span>
-      <span class="arw">➜</span>
-      <div class="layer" style="min-width:230px; border-color:var(--brand); background:#eaf2ff">
-        <span class="lt">Node server <span class="small">(persistent disk)</span></span>
-        <div class="li">Next.js 16 &nbsp;·&nbsp; <code>data/app.db</code> &nbsp;·&nbsp; <code>public/uploads/</code></div>
-      </div>
-      <span class="arw">➜</span>
-      <span class="node">LLM · web sources · Bluesky</span>
-    </div>
+  <div class="fig">
+    <svg viewBox="0 0 820 300" role="img" aria-label="Deployment diagram">
+      <!-- clients -->
+      <rect class="act" x="20" y="70" width="140" height="52" rx="8"/><text class="t" x="90" y="94" text-anchor="middle" style="font-size:12px">Laptop</text><text class="s" x="90" y="110" text-anchor="middle">browser</text>
+      <rect class="act" x="20" y="176" width="140" height="52" rx="8"/><text class="t" x="90" y="200" text-anchor="middle" style="font-size:12px">Phone</text><text class="s" x="90" y="216" text-anchor="middle">camera</text>
+      <!-- server node -->
+      <rect class="act" x="320" y="60" width="240" height="180" rx="10" style="stroke-width:2"/>
+      <text class="t" x="330" y="80" style="font-size:11px;fill:var(--steel)">«node»</text>
+      <text class="t" x="440" y="102" text-anchor="middle" style="font-size:13px">Node server</text>
+      <rect class="act" x="340" y="116" width="200" height="30" rx="6" style="fill:#eaf2ff;stroke:#2563eb"/><text class="s" x="440" y="135" text-anchor="middle">Next.js 16</text>
+      <rect class="okf" x="340" y="152" width="200" height="30" rx="6"/><text class="s" x="440" y="171" text-anchor="middle">data/app.db</text>
+      <rect class="okf" x="340" y="188" width="200" height="30" rx="6"/><text class="s" x="440" y="207" text-anchor="middle">public/uploads/</text>
+      <text class="s" x="440" y="232" text-anchor="middle" style="font-size:8.6px">persistent disk</text>
+      <!-- external -->
+      <rect class="tool" x="640" y="110" width="160" height="80" rx="8"/><text class="t" x="720" y="140" text-anchor="middle" style="font-size:11.5px">External</text><text class="s" x="720" y="158" text-anchor="middle">LLM · web · Bluesky</text>
+      <!-- edges -->
+      <line class="edge" x1="160" y1="96" x2="320" y2="130" marker-end="url(#mN)"/>
+      <line class="edge" x1="160" y1="202" x2="320" y2="170" marker-end="url(#mN)"/>
+      <text class="g" x="238" y="112" text-anchor="middle">HTTPS</text>
+      <line class="edge" x1="560" y1="150" x2="640" y2="150" marker-end="url(#mN)"/>
+    </svg>
+    <div class="figcap">Figure 3 — Deployment: server needs <b>persistent storage</b>; the phone camera needs <b>HTTPS</b>.</div>
   </div>
-  <div class="dgm-title">Figure 3 — Runtime topology. The server needs <b>persistent storage</b>; the phone camera needs <b>HTTPS</b>.</div>
 </section>
 
 <!-- ============ 5. STACK ============ -->
@@ -317,294 +318,316 @@
   </table>
 </section>
 
-<!-- ============ 6. DATA MODEL ============ -->
+<!-- ============ 6. DATA MODEL (ERD) ============ -->
 <section class="chapter">
   <h2>6. Data Model</h2>
-  <p>SQLite via Drizzle. Seven tables: the catalog, the stock ledger, agent actions (the approval queue),
-  an audit log, settings, and a persisted chat (conversations + messages).</p>
+  <p>SQLite via Drizzle. Seven tables: the catalog, the stock ledger, agent actions (the approval queue), an
+  audit log, settings, and a persisted chat (conversations + messages).</p>
+  <div class="fig">
+    <svg viewBox="0 0 900 560" role="img" aria-label="Entity relationship diagram">
 
-  <div class="dg">
-    <div class="er">
-      <div class="er-card">
-        <div class="er-h">PRODUCTS</div>
-        <ul>
-          <li><span>id</span><em>PK</em></li>
-          <li><span>barcode</span><em>unique</em></li>
-          <li><span>name</span></li>
-          <li><span>category</span></li>
-          <li><span>cost_price</span><em>floor</em></li>
-          <li><span>selling_price</span></li>
-          <li><span>stock_qty</span></li>
-          <li><span>low_stock_threshold</span></li>
-          <li><span>last_sold_date</span><em>stagnation</em></li>
-          <li><span>media_asset_path</span></li>
-          <li><span>created_at</span></li>
-        </ul>
-      </div>
-      <div class="er-card">
-        <div class="er-h">STOCK_MOVEMENTS</div>
-        <ul>
-          <li><span>id</span><em>PK</em></li>
-          <li><span>product_id</span><em>FK</em></li>
-          <li><span>type</span><em>sale/receive/adjust</em></li>
-          <li><span>qty</span><em>signed</em></li>
-          <li><span>note</span></li>
-          <li><span>source</span><em>scan/manual/agent</em></li>
-          <li><span>created_at</span></li>
-        </ul>
-      </div>
-      <div class="er-card">
-        <div class="er-h">ACTIONS</div>
-        <ul>
-          <li><span>id</span><em>PK</em></li>
-          <li><span>kind</span><em>discount/sourcing</em></li>
-          <li><span>product_id</span></li>
-          <li><span>old_price / new_price</span></li>
-          <li><span>discount_pct</span></li>
-          <li><span>platform</span></li>
-          <li><span>post_text</span></li>
-          <li><span>payload_json</span></li>
-          <li><span>status</span><em>pending→published/rejected</em></li>
-          <li><span>published_url / artifact_path</span></li>
-        </ul>
-      </div>
-      <div class="er-card">
-        <div class="er-h">AUDIT_LOG</div>
-        <ul>
-          <li><span>id</span><em>PK</em></li>
-          <li><span>action_id</span></li>
-          <li><span>event</span></li>
-          <li><span>payload_json</span></li>
-          <li><span>created_at</span></li>
-        </ul>
-      </div>
-      <div class="er-card">
-        <div class="er-h">CONVERSATIONS</div>
-        <ul>
-          <li><span>id</span><em>PK</em></li>
-          <li><span>title</span></li>
-          <li><span>preview</span></li>
-          <li><span>message_count</span></li>
-          <li><span>status</span></li>
-          <li><span>created_at / updated_at</span></li>
-        </ul>
-      </div>
-      <div class="er-card">
-        <div class="er-h">MESSAGES</div>
-        <ul>
-          <li><span>id</span><em>PK</em></li>
-          <li><span>conversation_id</span><em>FK</em></li>
-          <li><span>seq</span></li>
-          <li><span>type</span><em>user/step/tool/assistant</em></li>
-          <li><span>role</span></li>
-          <li><span>text</span></li>
-          <li><span>tool_name / detail_json</span></li>
-        </ul>
-      </div>
-      <div class="er-card" style="grid-column:1 / -1">
-        <div class="er-h">SETTINGS</div>
-        <ul>
-          <li><span>key</span><em>PK</em></li>
-          <li><span>value</span><em>provider · keys · store · bluesky</em></li>
-        </ul>
-      </div>
-    </div>
-    <div class="rel">
-      <b>Relationships:</b> PRODUCTS 1—∞ STOCK_MOVEMENTS (each movement logs one product) &nbsp;·&nbsp;
-      PRODUCTS 1—∞ ACTIONS (an action targets one product; sourcing uses “-”) &nbsp;·&nbsp;
-      CONVERSATIONS 1—∞ MESSAGES (a thread contains its ordered messages) &nbsp;·&nbsp;
-      AUDIT_LOG references an action by id.
-    </div>
+      <!-- PRODUCTS -->
+      <rect class="act" x="330" y="20" width="240" height="210" rx="6"/>
+      <rect class="hdr" x="330" y="20" width="240" height="28" rx="6"/><rect class="hdr" x="330" y="36" width="240" height="12"/>
+      <text class="entitle" x="342" y="39">PRODUCTS</text>
+      <text class="attr" x="342" y="64">id</text><text class="attrk" x="552" y="64" text-anchor="end">PK</text>
+      <text class="attr" x="342" y="80">barcode</text><text class="attrk" x="552" y="80" text-anchor="end">UQ</text>
+      <text class="attr" x="342" y="96">name</text>
+      <text class="attr" x="342" y="112">category</text>
+      <text class="attr" x="342" y="128">cost_price</text><text class="attrk" x="552" y="128" text-anchor="end">floor</text>
+      <text class="attr" x="342" y="144">selling_price</text>
+      <text class="attr" x="342" y="160">stock_qty</text>
+      <text class="attr" x="342" y="176">last_sold_date</text><text class="attrk" x="552" y="176" text-anchor="end">age</text>
+      <text class="attr" x="342" y="192">media_asset_path</text>
+      <text class="attr" x="342" y="208">created_at</text>
+
+      <!-- STOCK_MOVEMENTS -->
+      <rect class="act" x="30" y="60" width="250" height="150" rx="6"/>
+      <rect class="hdr" x="30" y="60" width="250" height="28" rx="6"/><rect class="hdr" x="30" y="76" width="250" height="12"/>
+      <text class="entitle" x="42" y="79">STOCK_MOVEMENTS</text>
+      <text class="attr" x="42" y="104">id</text><text class="attrk" x="268" y="104" text-anchor="end">PK</text>
+      <text class="attr" x="42" y="120">product_id</text><text class="attrk" x="268" y="120" text-anchor="end">FK</text>
+      <text class="attr" x="42" y="136">type</text>
+      <text class="attr" x="42" y="152">qty (signed)</text>
+      <text class="attr" x="42" y="168">source</text>
+      <text class="attr" x="42" y="184">created_at</text>
+
+      <!-- ACTIONS -->
+      <rect class="act" x="620" y="60" width="250" height="200" rx="6"/>
+      <rect class="hdr" x="620" y="60" width="250" height="28" rx="6"/><rect class="hdr" x="620" y="76" width="250" height="12"/>
+      <text class="entitle" x="632" y="79">ACTIONS</text>
+      <text class="attr" x="632" y="104">id</text><text class="attrk" x="858" y="104" text-anchor="end">PK</text>
+      <text class="attr" x="632" y="120">kind (discount|sourcing)</text>
+      <text class="attr" x="632" y="136">product_id</text>
+      <text class="attr" x="632" y="152">old_price / new_price</text>
+      <text class="attr" x="632" y="168">discount_pct · platform</text>
+      <text class="attr" x="632" y="184">post_text · payload_json</text>
+      <text class="attr" x="632" y="200">status</text><text class="attrk" x="858" y="200" text-anchor="end">workflow</text>
+      <text class="attr" x="632" y="216">published_url</text>
+      <text class="attr" x="632" y="232">artifact_path</text>
+      <text class="attr" x="632" y="248">created_at</text>
+
+      <!-- CONVERSATIONS -->
+      <rect class="act" x="30" y="330" width="250" height="132" rx="6"/>
+      <rect class="hdr" x="30" y="330" width="250" height="28" rx="6"/><rect class="hdr" x="30" y="346" width="250" height="12"/>
+      <text class="entitle" x="42" y="349">CONVERSATIONS</text>
+      <text class="attr" x="42" y="374">id</text><text class="attrk" x="268" y="374" text-anchor="end">PK</text>
+      <text class="attr" x="42" y="390">title · preview</text>
+      <text class="attr" x="42" y="406">message_count</text>
+      <text class="attr" x="42" y="422">status</text>
+      <text class="attr" x="42" y="438">created_at / updated_at</text>
+
+      <!-- MESSAGES -->
+      <rect class="act" x="330" y="320" width="240" height="150" rx="6"/>
+      <rect class="hdr" x="330" y="320" width="240" height="28" rx="6"/><rect class="hdr" x="330" y="336" width="240" height="12"/>
+      <text class="entitle" x="342" y="339">MESSAGES</text>
+      <text class="attr" x="342" y="364">id</text><text class="attrk" x="552" y="364" text-anchor="end">PK</text>
+      <text class="attr" x="342" y="380">conversation_id</text><text class="attrk" x="552" y="380" text-anchor="end">FK</text>
+      <text class="attr" x="342" y="396">seq · type</text>
+      <text class="attr" x="342" y="412">role</text>
+      <text class="attr" x="342" y="428">text</text>
+      <text class="attr" x="342" y="444">tool_name / detail_json</text>
+      <text class="attr" x="342" y="460">created_at</text>
+
+      <!-- AUDIT_LOG -->
+      <rect class="act" x="620" y="330" width="250" height="120" rx="6"/>
+      <rect class="hdr" x="620" y="330" width="250" height="28" rx="6"/><rect class="hdr" x="620" y="346" width="250" height="12"/>
+      <text class="entitle" x="632" y="349">AUDIT_LOG</text>
+      <text class="attr" x="632" y="374">id</text><text class="attrk" x="858" y="374" text-anchor="end">PK</text>
+      <text class="attr" x="632" y="390">action_id</text>
+      <text class="attr" x="632" y="406">event</text>
+      <text class="attr" x="632" y="422">payload_json</text>
+      <text class="attr" x="632" y="438">created_at</text>
+
+      <!-- SETTINGS -->
+      <rect class="act" x="620" y="470" width="250" height="70" rx="6"/>
+      <rect class="hdr" x="620" y="470" width="250" height="28" rx="6"/><rect class="hdr" x="620" y="486" width="250" height="12"/>
+      <text class="entitle" x="632" y="489">SETTINGS</text>
+      <text class="attr" x="632" y="514">key</text><text class="attrk" x="858" y="514" text-anchor="end">PK</text>
+      <text class="attr" x="632" y="530">value</text>
+
+      <!-- relationships -->
+      <path class="edge" d="M280,135 L330,135" marker-end="url(#mN)"/>
+      <text class="g" x="305" y="128" text-anchor="middle">1..*</text>
+      <path class="edge" d="M570,135 L620,135" marker-end="url(#mN)"/>
+      <text class="g" x="595" y="128" text-anchor="middle">1..*</text>
+      <path class="edge" d="M280,396 L330,396" marker-end="url(#mN)"/>
+      <text class="g" x="305" y="389" text-anchor="middle">1..*</text>
+    </svg>
+    <div class="figcap">Figure 4 — Entity-relationship diagram (PK = primary key, FK = foreign key, UQ = unique). AUDIT_LOG.action_id references an action.</div>
   </div>
-  <div class="dgm-title">Figure 4 — Entity relationship diagram</div>
-
   <h3>Key tables</h3>
-  <h4>products — the catalog</h4>
-  <p>Each row is a SKU. <code>barcode</code> (synthetic EAN-13) drives scanning; <code>last_sold_date</code>
-  drives stagnation; <code>low_stock_threshold</code> drives alerts. <code>cost_price</code> is the hard floor for
-  every discount.</p>
-  <h4>stock_movements — the ledger</h4>
-  <p>Every sale/receive/adjust is appended here (signed <code>qty</code>). This is the auditable proof that the
-  system "touches reality".</p>
-  <h4>actions — the approval queue</h4>
-  <p>One table with a <code>kind</code> discriminator: <code>discount</code> (post + price change) or
-  <code>sourcing</code> (new product). <code>status</code> moves <b>pending → published / rejected</b> only via the
-  approve endpoint.</p>
-  <h4>conversations + messages — persisted chat</h4>
-  <p>The agent's trace is stored as ordered messages so a thread survives navigation and reloads.</p>
+  <p><b>products</b> — one row per SKU. <code>barcode</code> drives scanning, <code>last_sold_date</code> drives
+  stagnation, <code>cost_price</code> is the hard floor. <b>stock_movements</b> is the signed ledger of every
+  sale/receive/adjust. <b>actions</b> is the approval queue (<code>kind</code> = discount | sourcing;
+  <code>status</code> = pending → published / rejected). <b>conversations</b>+<b>messages</b> persist the chat trace.</p>
 </section>
 
-<!-- ============ 7. THE AGENT ============ -->
+<!-- ============ 7. THE AGENT (SEQUENCE) ============ -->
 <section class="chapter">
   <h2>7. The Agent</h2>
-
   <h3>7.1 Design principles</h3>
   <ul>
-    <li><b>Autonomous, not scripted.</b> The model receives a goal and decides its own steps and tools. The prompt
-    is a "toolbox", not a fixed pipeline.</li>
-    <li><b>Real, not simulated.</b> Every tool performs a real read or write: DB queries, live web, vision, publishing.</li>
+    <li><b>Autonomous, not scripted.</b> The model receives a goal and decides its own steps and tools.</li>
+    <li><b>Real, not simulated.</b> Every tool performs a real read or write: DB, live web, vision, publishing.</li>
     <li><b>Safe by construction.</b> Irreversible effects are only <i>proposed</i>; a human approves them.</li>
     <li><b>Transparent.</b> Each step and tool call is streamed to the UI and persisted.</li>
   </ul>
 
   <h3>7.2 The execution loop</h3>
-  <div class="dg">
-    <div class="seq">
-      <div class="m"><span class="n">1</span><span class="a">User</span><span class="v">→</span><span class="a">/api/agent</span><span class="msg">POST goal + conversationId</span></div>
-      <div class="m"><span class="n">2</span><span class="a">/api/agent</span><span class="v">→</span><span class="a">SQLite</span><span class="msg">save the user message</span></div>
-      <div class="m"><span class="n">3</span><span class="a">/api/agent</span><span class="v">→</span><span class="a">LLM</span><span class="msg">streamText(system, history, tools)</span></div>
-      <div class="m"><span class="n">4</span><span class="a">LLM</span><span class="v">→</span><span class="a">Tool</span><span class="msg">tool-call(name, args)</span></div>
-      <div class="m"><span class="n">5</span><span class="a">Tool</span><span class="v">→</span><span class="a">SQLite / Web</span><span class="msg">real read or write</span></div>
-      <div class="m"><span class="n">6</span><span class="a">/api/agent</span><span class="v">→</span><span class="a">User</span><span class="msg">stream NDJSON event (tool_start / result / reasoning)</span></div>
-      <div class="m"><span class="n">7</span><span class="a">LLM</span><span class="v">→</span><span class="a">/api/agent</span><span class="msg">final assistant text (loop ends)</span></div>
-      <div class="m"><span class="n">8</span><span class="a">/api/agent</span><span class="v">→</span><span class="a">SQLite</span><span class="msg">persist steps, tools, answer</span></div>
-      <div class="m"><span class="n">9</span><span class="a">/api/agent</span><span class="v">→</span><span class="a">User</span><span class="msg">assistant + done</span></div>
+  <div class="fig">
+    <svg viewBox="0 0 880 560" role="img" aria-label="Agent sequence diagram">
+      <!-- lifelines -->
+      <g>
+        <rect class="act" x="20" y="20" width="130" height="34" rx="7"/><text class="t" x="85" y="42" text-anchor="middle" style="font-size:11px">User</text>
+        <rect class="act" x="190" y="20" width="150" height="34" rx="7"/><text class="t" x="265" y="42" text-anchor="middle" style="font-size:11px">/api/agent</text>
+        <rect class="act" x="380" y="20" width="130" height="34" rx="7"/><text class="t" x="445" y="42" text-anchor="middle" style="font-size:11px">LLM</text>
+        <rect class="act" x="550" y="20" width="130" height="34" rx="7"/><text class="t" x="615" y="42" text-anchor="middle" style="font-size:11px">Tool</text>
+        <rect class="act" x="720" y="20" width="140" height="34" rx="7"/><text class="t" x="790" y="42" text-anchor="middle" style="font-size:11px">SQLite / Web</text>
+      </g>
+      <line class="life" x1="85" y1="54" x2="85" y2="545"/>
+      <line class="life" x1="265" y1="54" x2="265" y2="545"/>
+      <line class="life" x1="445" y1="54" x2="445" y2="545"/>
+      <line class="life" x1="615" y1="54" x2="615" y2="545"/>
+      <line class="life" x1="790" y1="54" x2="790" y2="545"/>
+      <!-- messages -->
+      <line class="edge" x1="85" y1="92" x2="265" y2="92" marker-end="url(#mN)"/><text class="s" x="175" y="85" text-anchor="middle">1 · POST goal + conversationId</text>
+      <line class="edge" x1="265" y1="128" x2="790" y2="128" marker-end="url(#mN)"/><text class="s" x="527" y="121" text-anchor="middle">2 · save user message</text>
+      <line class="edge" x1="265" y1="170" x2="445" y2="170" marker-end="url(#mN)"/><text class="s" x="355" y="163" text-anchor="middle">3 · streamText(system, tools)</text>
+      <line class="edge" x1="445" y1="212" x2="615" y2="212" marker-end="url(#mN)"/><text class="s" x="530" y="205" text-anchor="middle">4 · tool-call(name, args)</text>
+      <line class="edge" x1="615" y1="254" x2="790" y2="254" marker-end="url(#mN)"/><text class="s" x="702" y="247" text-anchor="middle">5 · read / write</text>
+      <line class="ret" x1="790" y1="296" x2="615" y2="296" marker-end="url(#mR)"/><text class="s" x="702" y="289" text-anchor="middle">6 · result</text>
+      <line class="ret" x1="615" y1="338" x2="445" y2="338" marker-end="url(#mR)"/><text class="s" x="530" y="331" text-anchor="middle">7 · tool result</text>
+      <line class="edge" x1="265" y1="380" x2="85" y2="380" marker-end="url(#mN)"/><text class="s" x="175" y="373" text-anchor="middle">8 · NDJSON event (live)</text>
+      <line class="ret" x1="445" y1="422" x2="265" y2="422" marker-end="url(#mR)"/><text class="s" x="355" y="415" text-anchor="middle">9 · final assistant text</text>
+      <line class="edge" x1="265" y1="464" x2="790" y2="464" marker-end="url(#mN)"/><text class="s" x="527" y="457" text-anchor="middle">10 · persist steps, tools, answer</text>
+      <line class="edge" x1="265" y1="506" x2="85" y2="506" marker-end="url(#mN)"/><text class="s" x="175" y="499" text-anchor="middle">11 · assistant + done</text>
+    </svg>
+    <div class="legend">
+      <span class="it">solid → request</span>
+      <span class="it">dashed → return</span>
     </div>
+    <div class="figcap">Figure 5 — Agent execution sequence (loops 4–8 until the model stops).</div>
   </div>
-  <div class="dgm-title">Figure 5 — Agent loop with live streaming</div>
 
-  <h3>7.3 Streaming protocol</h3>
-  <p><code>/api/agent</code> returns <b>NDJSON</b> (one JSON object per line). The client renders each event
-  immediately — that is the live "logging" the merchant sees.</p>
-  <table>
-    <tr><th>Event</th><th>Meaning</th></tr>
-    <tr><td><code>conversation</code></td><td>The thread id (created if new).</td></tr>
-    <tr><td><code>step_start</code> / <code>reasoning</code></td><td>A new step / the model's narration line.</td></tr>
-    <tr><td><code>tool_start</code></td><td>A tool was called (name + input) — chip shows a spinner.</td></tr>
-    <tr><td><code>tool_result</code></td><td>The tool finished (output) — chip shows a check.</td></tr>
-    <tr><td><code>assistant</code></td><td>The final answer text (rendered as Markdown).</td></tr>
-    <tr><td><code>done</code> / <code>error</code></td><td>Loop finished / a failure.</td></tr>
-  </table>
-
-  <h3>7.4 Tool catalog (18 real tools)</h3>
-  <table>
-    <tr><th>Group</th><th>Tool</th><th>Effect</th></tr>
-    <tr><td rowspan="5">Inventory</td><td>find_stagnant_products</td><td>Read: stale SKUs by age</td></tr>
-    <tr><td>list_inventory</td><td>Read: browse catalog</td></tr>
-    <tr><td>get_product</td><td>Read: full details</td></tr>
-    <tr><td>find_by_barcode</td><td>Read: product by barcode</td></tr>
-    <tr><td>low_stock_report</td><td>Read: items ≤ threshold</td></tr>
-    <tr><td rowspan="2">Sales / stock</td><td>record_sale</td><td><b>Write:</b> stock −n, lastSold=today, ledger</td></tr>
-    <tr><td>receive_stock</td><td><b>Write:</b> stock +n, ledger</td></tr>
-    <tr><td rowspan="4">Web "browser"</td><td>web_search</td><td>Read: general web search</td></tr>
-    <tr><td>fetch_url</td><td>Read: any page as text</td></tr>
-    <tr><td>search_images</td><td>Read: product photos</td></tr>
-    <tr><td>download_image</td><td><b>Write:</b> image → media library</td></tr>
-    <tr><td rowspan="3">Marketing</td><td>generate_campaign</td><td>Vision: promo copy from the product image</td></tr>
-    <tr><td>propose_discount</td><td><b>Queue:</b> one pending post+price action</td></tr>
-    <tr><td>propose_discounts</td><td><b>Queue:</b> many pending actions in one call</td></tr>
-    <tr><td rowspan="4">Sourcing</td><td>search_market</td><td>Read: trend/news signals</td></tr>
-    <tr><td>research_product</td><td>Read: reference summary</td></tr>
-    <tr><td>suggest_products</td><td>Read: grounded candidate list</td></tr>
-    <tr><td>draft_product</td><td><b>Queue:</b> a new product for approval (+image)</td></tr>
-  </table>
-
-  <h3>7.5 Prompting strategy</h3>
-  <p>The system prompt (Arabic and English variants, chosen by the UI language) describes a <b>toolbox</b> and a
-  short "how you work" section — it does <b>not</b> force a rigid script. It carries a few hard rules: never invent
-  data/sources, never price ≤ cost, propose don't execute, cite short links, respect the platform length.</p>
-
-  <h3>7.6 Model providers</h3>
-  <p>Provider is switchable in Settings (DB-first, then env). Presets: <b>TokenHarbor</b> (default),
-  <b>AMD GPU Cloud</b> (spare), and <b>Custom</b>. Each keeps its own API key slot, so switching preserves keys.
-  A "Test connection" button pings the provider's <code>/models</code>.</p>
+  <h3>7.3 Streaming protocol &amp; tools</h3>
+  <p><code>/api/agent</code> returns <b>NDJSON</b> events (<code>conversation</code>, <code>step_start</code>,
+  <code>reasoning</code>, <code>tool_start</code>, <code>tool_result</code>, <code>assistant</code>,
+  <code>done</code>/<code>error</code>) so the UI renders each step live. There are <b>18 tools</b>:
+  inventory (find_stagnant_products, list_inventory, get_product, find_by_barcode, low_stock_report) ·
+  sales (record_sale, receive_stock) · web (web_search, fetch_url, search_images, download_image) ·
+  marketing (generate_campaign, propose_discount, propose_discounts) ·
+  sourcing (search_market, research_product, suggest_products, draft_product).</p>
 </section>
 
-<!-- ============ 8. HITL ============ -->
+<!-- ============ 8. HITL (STATE) ============ -->
 <section class="chapter">
   <h2>8. Human-in-the-Loop</h2>
-  <p>This is the competition's "approval point", implemented — not described.</p>
-  <div class="dg">
-    <div class="row" style="gap:14px">
-      <span class="node accent">pending<small>agent proposes</small></span>
-      <span class="arw sm">➜<br/><span class="small" style="font-weight:700;color:#16a34a">approve</span></span>
-      <span class="node ok">published<small>real write + publish</small></span>
-      <span style="width:26px"></span>
-      <span class="node warn">rejected<small>no effect</small></span>
-    </div>
+  <p>The competition's "approval point", implemented — not described.</p>
+  <div class="fig">
+    <svg viewBox="0 0 760 220" role="img" aria-label="Action lifecycle state diagram">
+      <!-- start -->
+      <circle cx="50" cy="110" r="10" fill="#123a5a"/>
+      <line class="edge" x1="60" y1="110" x2="120" y2="110" marker-end="url(#mN)"/>
+      <!-- pending -->
+      <rect class="hum" x="120" y="82" width="150" height="56" rx="12"/>
+      <text class="t" x="195" y="108" text-anchor="middle">pending</text><text class="s" x="195" y="126" text-anchor="middle">agent proposes</text>
+      <!-- approve up -->
+      <path class="edge" d="M270,100 L340,100 L340,60 L400,60" marker-end="url(#mN)"/>
+      <text class="g" x="318" y="92" text-anchor="middle">approve</text>
+      <!-- reject down -->
+      <path class="edgeg" d="M270,120 L340,120 L340,160 L400,160" marker-end="url(#mG)"/>
+      <text class="g" x="318" y="140" text-anchor="middle">reject</text>
+      <!-- published -->
+      <rect class="okf" x="400" y="34" width="180" height="52" rx="12"/>
+      <text class="t" x="490" y="58" text-anchor="middle">published</text><text class="s" x="490" y="75" text-anchor="middle">real write + publish</text>
+      <!-- rejected -->
+      <rect class="act" x="400" y="136" width="180" height="48" rx="12"/>
+      <text class="t" x="490" y="164" text-anchor="middle">rejected</text>
+      <!-- to end -->
+      <line class="edge" x1="580" y1="60" x2="650" y2="60" marker-end="url(#mN)"/>
+      <circle cx="672" cy="60" r="13" fill="none" stroke="#123a5a" stroke-width="1.8"/><circle cx="672" cy="60" r="6" fill="#123a5a"/>
+      <line class="edge" x1="580" y1="160" x2="650" y2="160" marker-end="url(#mN)"/>
+      <circle cx="672" cy="160" r="13" fill="none" stroke="#123a5a" stroke-width="1.8"/><circle cx="672" cy="160" r="6" fill="#123a5a"/>
+    </svg>
+    <div class="figcap">Figure 6 — Action lifecycle: the agent can only create <b>pending</b>; only approval writes/publishes.</div>
   </div>
-  <div class="dgm-title">Figure 6 — Action lifecycle (pending is the only state the agent can create)</div>
-  <ul>
-    <li>On <b>approve</b>: the pending action → <b>published</b> (price written / product inserted, then publish).
-    On <b>reject</b>: → <b>rejected</b>, nothing happens.</li>
-    <li>The agent has no write path to prices or publishing; <code>POST /api/actions/[id]/approve</code> is the sole executor.</li>
-    <li>Every transition is written to <code>audit_log</code>.</li>
-  </ul>
   <div class="box warn"><b>Cost-floor guard, enforced twice:</b> in the pricing tool <i>and</i> again inside the
   approve endpoint — so even a tampered action can never price at or below cost.</div>
 </section>
 
-<!-- ============ 9. FLOWS ============ -->
+<!-- ============ 9. FLOWS (ACTIVITY) ============ -->
 <section class="chapter">
   <h2>9. Core Flows</h2>
-
   <h3>9.1 Liquidation</h3>
   <p>Find stale items → read one → vision copy → propose a safe discount → (Posts) preview → approve → price + publish.</p>
 
-  <h3>9.2 Sourcing</h3>
-  <div class="dg">
-    <div class="row" style="gap:12px">
-      <span class="node">Owner asks for ideas</span>
-      <span class="arw">➜</span>
-      <span class="node">web_search / fetch_url<small>real web</small></span>
-      <span class="arw">➜</span>
-      <span class="node">search_images<small>→ download_image</small></span>
-      <span class="arw">➜</span>
-      <span class="node accent">draft_product<small>pending sourcing</small></span>
-      <span class="arw">➜</span>
-      <span class="node warn">Approvals inbox</span>
-    </div>
-    <div class="row" style="gap:12px; margin-top:10px">
-      <span class="node ok">approve → insert product with image</span>
-      <span class="arw sm" style="color:#94a3b8">|</span>
-      <span class="node gray">reject → discard</span>
-    </div>
+  <h3>9.2 Sourcing flow</h3>
+  <div class="fig">
+    <svg viewBox="0 0 860 420" role="img" aria-label="Sourcing activity diagram">
+      <!-- start -->
+      <circle cx="410" cy="18" r="9" fill="#123a5a"/>
+      <line class="edge" x1="410" y1="27" x2="410" y2="44" marker-end="url(#mN)"/>
+      <!-- owner -->
+      <rect class="act" x="305" y="44" width="210" height="48" rx="10"/><text class="t" x="410" y="74" text-anchor="middle">Owner asks for product ideas</text>
+      <line class="edge" x1="410" y1="92" x2="410" y2="110" marker-end="url(#mN)"/>
+      <!-- web -->
+      <rect class="tool" x="300" y="110" width="220" height="48" rx="10"/><text class="t" x="410" y="132" text-anchor="middle" style="font-size:11.5px">web_search · fetch_url</text><text class="s" x="410" y="149" text-anchor="middle">real web research</text>
+      <line class="edge" x1="410" y1="158" x2="410" y2="176" marker-end="url(#mN)"/>
+      <!-- images -->
+      <rect class="tool" x="300" y="176" width="220" height="48" rx="10"/><text class="t" x="410" y="198" text-anchor="middle" style="font-size:11.5px">search_images → download</text><text class="s" x="410" y="215" text-anchor="middle">real product photo</text>
+      <line class="edge" x1="410" y1="224" x2="410" y2="242" marker-end="url(#mN)"/>
+      <!-- draft -->
+      <rect class="hum" x="300" y="242" width="220" height="48" rx="10"/><text class="t" x="410" y="264" text-anchor="middle" style="font-size:11.5px;fill:#1c3f86">draft_product</text><text class="s" x="410" y="281" text-anchor="middle">pending sourcing action</text>
+      <line class="edge" x1="410" y1="290" x2="410" y2="306" marker-end="url(#mN)"/>
+      <!-- decision -->
+      <polygon class="decf" points="410,306 486,336 410,366 334,336"/>
+      <text class="t" x="410" y="340" text-anchor="middle" style="font-size:10.5px">Approval?</text>
+      <!-- approve right -->
+      <path class="edge" d="M486,336 L560,336 L560,360 L618,360" marker-end="url(#mN)"/>
+      <text class="g" x="516" y="329" text-anchor="middle">approve</text>
+      <rect class="okf" x="618" y="336" width="230" height="48" rx="10"/><text class="s" x="733" y="356" text-anchor="middle">product added to inventory</text><text class="s" x="733" y="372" text-anchor="middle">(with its real image)</text>
+      <!-- reject left -->
+      <path class="edgeg" d="M334,336 L260,336 L260,360 L202,360" marker-end="url(#mG)"/>
+      <text class="g" x="300" y="329" text-anchor="middle">reject</text>
+      <rect class="act" x="22" y="336" width="180" height="48" rx="10"/><text class="s" x="112" y="356" text-anchor="middle">discarded</text><text class="s" x="112" y="372" text-anchor="middle">nothing added</text>
+    </svg>
+    <div class="legend"><span class="it"><span class="lg-hum"></span> human gate</span><span class="it"><span class="lg-tool"></span> tool</span><span class="it"><span class="lg-dec"></span> decision</span></div>
+    <div class="figcap">Figure 7 — Sourcing: research → find photo → draft → approval (approve adds the product with its image).</div>
   </div>
-  <div class="dgm-title">Figure 7 — Sourcing flow</div>
 
-  <h3>9.3 Sell / Receive (the barcode loop)</h3>
-  <div class="dg">
-    <div class="row" style="gap:12px">
-      <span class="node">Scan / enter barcode</span>
-      <span class="arw">➜</span>
-      <span class="node">find product</span>
-      <span class="arw">➜</span>
-      <span class="node accent">Sell / Receive / Adjust</span>
-    </div>
-    <div class="row" style="gap:12px; margin-top:10px">
-      <span class="node">Sell → <b>stock − n</b><small>lastSold = today</small></span>
-      <span class="node">Receive → <b>stock + n</b></span>
-      <span class="node">Adjust → set exact qty</span>
-    </div>
-    <div style="text-align:center; margin-top:8px" class="arw">▼</div>
-    <div class="row"><span class="node ok">append movement (ledger)</span></div>
+  <h3>9.3 Sell / Receive loop</h3>
+  <div class="fig">
+    <svg viewBox="0 0 840 380" role="img" aria-label="Stock movement activity diagram">
+      <!-- start -->
+      <circle cx="420" cy="16" r="9" fill="#123a5a"/>
+      <line class="edge" x1="420" y1="25" x2="420" y2="42" marker-end="url(#mN)"/>
+      <!-- scan -->
+      <rect class="act" x="310" y="42" width="220" height="48" rx="10"/><text class="t" x="420" y="63" text-anchor="middle">Scan / enter barcode</text><text class="s" x="420" y="80" text-anchor="middle">camera · manual · laser</text>
+      <line class="edge" x1="420" y1="90" x2="420" y2="108" marker-end="url(#mN)"/>
+      <!-- find -->
+      <rect class="tool" x="310" y="108" width="220" height="48" rx="10"/><text class="t" x="420" y="129" text-anchor="middle" style="font-size:11.5px">find product (by barcode)</text><text class="s" x="420" y="146" text-anchor="middle">current stock</text>
+      <line class="edge" x1="420" y1="156" x2="420" y2="174" marker-end="url(#mN)"/>
+      <!-- decision -->
+      <polygon class="decf" points="420,174 508,210 420,246 332,210"/>
+      <text class="t" x="420" y="214" text-anchor="middle" style="font-size:10.5px">Action?</text>
+      <!-- left -> Sell -->
+      <path class="edge" d="M332,210 L200,210 L200,270" marker-end="url(#mN)"/>
+      <text class="g" x="262" y="203" text-anchor="middle">sell</text>
+      <rect class="act" x="90" y="270" width="220" height="50" rx="9"/><text class="s" x="200" y="292" text-anchor="middle">stock − n</text><text class="s" x="200" y="308" text-anchor="middle">lastSold = today</text>
+      <!-- down -> Receive -->
+      <line class="edge" x1="420" y1="246" x2="420" y2="270" marker-end="url(#mN)"/>
+      <text class="g" x="452" y="262" text-anchor="middle">receive</text>
+      <rect class="act" x="320" y="270" width="200" height="50" rx="9"/><text class="s" x="420" y="292" text-anchor="middle">stock + n</text><text class="s" x="420" y="308" text-anchor="middle">delivery</text>
+      <!-- right -> Adjust -->
+      <path class="edge" d="M508,210 L640,210 L640,270" marker-end="url(#mN)"/>
+      <text class="g" x="582" y="203" text-anchor="middle">adjust</text>
+      <rect class="act" x="530" y="270" width="220" height="50" rx="9"/><text class="s" x="640" y="292" text-anchor="middle">set exact qty</text><text class="s" x="640" y="308" text-anchor="middle">(correction)</text>
+      <!-- join bar -->
+      <line class="edge" x1="200" y1="320" x2="200" y2="336"/><line class="edge" x1="420" y1="320" x2="420" y2="336"/><line class="edge" x1="640" y1="320" x2="640" y2="336"/>
+      <rect class="barf" x="190" y="336" width="460" height="6" rx="2"/>
+      <line class="edge" x1="420" y1="342" x2="420" y2="352" marker-end="url(#mN)"/>
+      <rect class="okf" x="300" y="352" width="240" height="26" rx="8"/><text class="s" x="420" y="370" text-anchor="middle">movement appended to ledger</text>
+    </svg>
+    <div class="figcap">Figure 8 — A sale drops stock and updates last-sold, so the item leaves the stagnant list immediately.</div>
   </div>
-  <div class="dgm-title">Figure 8 — Stock-movement loop. A sale removes the item from the stagnant list immediately.</div>
+</section>
 
-  <h3>9.4 Publishing (Bluesky, with image)</h3>
-  <div class="dg">
-    <div class="seq">
-      <div class="m"><span class="n">1</span><span class="a">Owner</span><span class="v">→</span><span class="a">approve endpoint</span><span class="msg">approve action</span></div>
-      <div class="m"><span class="n">2</span><span class="a">endpoint</span><span class="v">→</span><span class="a">SQLite</span><span class="msg">re-check cost floor</span></div>
-      <div class="m"><span class="n">3</span><span class="a">endpoint</span><span class="v">→</span><span class="a">SQLite</span><span class="msg">updatePrice / insert product</span></div>
-      <div class="m"><span class="n">4</span><span class="a">endpoint</span><span class="v">→</span><span class="a">Bluesky</span><span class="msg">createSession (handle + app password)</span></div>
-      <div class="m"><span class="n">5</span><span class="a">endpoint</span><span class="v">→</span><span class="a">Bluesky</span><span class="msg">uploadBlob(image)</span></div>
-      <div class="m"><span class="n">6</span><span class="a">endpoint</span><span class="v">→</span><span class="a">Bluesky</span><span class="msg">createRecord(post + image embed)</span></div>
-      <div class="m"><span class="n">7</span><span class="a">Bluesky</span><span class="v">→</span><span class="a">endpoint</span><span class="msg">post URL</span></div>
-      <div class="m"><span class="n">8</span><span class="a">endpoint</span><span class="v">→</span><span class="a">SQLite</span><span class="msg">mark published + artifact path</span></div>
-      <div class="m"><span class="n">9</span><span class="a">endpoint</span><span class="v">→</span><span class="a">Owner</span><span class="msg">result + published URL (+ /published/&lt;id&gt;)</span></div>
-    </div>
+<!-- ============ 9.4 PUBLISHING (SEQUENCE) ============ -->
+<section class="chapter">
+  <h2>9.4 Publishing sequence (Bluesky, with image)</h2>
+  <div class="fig">
+    <svg viewBox="0 0 860 470" role="img" aria-label="Publishing sequence diagram">
+      <rect class="act" x="20" y="20" width="120" height="34" rx="7"/><text class="t" x="80" y="42" text-anchor="middle" style="font-size:11px">Owner</text>
+      <rect class="act" x="200" y="20" width="170" height="34" rx="7"/><text class="t" x="285" y="42" text-anchor="middle" style="font-size:11px">approve endpoint</text>
+      <rect class="act" x="450" y="20" width="130" height="34" rx="7"/><text class="t" x="515" y="42" text-anchor="middle" style="font-size:11px">SQLite</text>
+      <rect class="act" x="650" y="20" width="190" height="34" rx="7"/><text class="t" x="745" y="42" text-anchor="middle" style="font-size:11px">Bluesky (AT Protocol)</text>
+      <line class="life" x1="80" y1="54" x2="80" y2="455"/>
+      <line class="life" x1="285" y1="54" x2="285" y2="455"/>
+      <line class="life" x1="515" y1="54" x2="515" y2="455"/>
+      <line class="life" x1="745" y1="54" x2="745" y2="455"/>
+      <line class="edge" x1="80" y1="92" x2="285" y2="92" marker-end="url(#mN)"/><text class="s" x="182" y="85" text-anchor="middle">1 · approve action</text>
+      <line class="edge" x1="285" y1="134" x2="515" y2="134" marker-end="url(#mN)"/><text class="s" x="400" y="127" text-anchor="middle">2 · re-check cost floor</text>
+      <line class="edge" x1="285" y1="176" x2="515" y2="176" marker-end="url(#mN)"/><text class="s" x="400" y="169" text-anchor="middle">3 · updatePrice / insert product</text>
+      <line class="edge" x1="285" y1="218" x2="745" y2="218" marker-end="url(#mN)"/><text class="s" x="515" y="211" text-anchor="middle">4 · createSession</text>
+      <line class="edge" x1="285" y1="260" x2="745" y2="260" marker-end="url(#mN)"/><text class="s" x="515" y="253" text-anchor="middle">5 · uploadBlob(image)</text>
+      <line class="edge" x1="285" y1="302" x2="745" y2="302" marker-end="url(#mN)"/><text class="s" x="515" y="295" text-anchor="middle">6 · createRecord(post + image embed)</text>
+      <line class="ret" x1="745" y1="344" x2="285" y2="344" marker-end="url(#mR)"/><text class="s" x="515" y="337" text-anchor="middle">7 · post URL</text>
+      <line class="edge" x1="285" y1="386" x2="515" y2="386" marker-end="url(#mN)"/><text class="s" x="400" y="379" text-anchor="middle">8 · mark published + artifact</text>
+      <line class="edge" x1="285" y1="428" x2="80" y2="428" marker-end="url(#mN)"/><text class="s" x="182" y="421" text-anchor="middle">9 · result + URL</text>
+    </svg>
+    <div class="legend"><span class="it">solid → request</span><span class="it">dashed → return</span></div>
+    <div class="figcap">Figure 9 — Publishing sequence to Bluesky with the product image.</div>
   </div>
-  <div class="dgm-title">Figure 9 — Publishing sequence</div>
-  <div class="box small">Posts are clamped to the platform's limit (Bluesky 300 graphemes; X 280; IG 2200; …) at a
-  word boundary, so text is never cut mid-sentence.</div>
+  <div class="box small">Posts are clamped to the platform's limit (Bluesky 300 graphemes; X 280; IG 2200; …) at a word
+  boundary, so text is never cut mid-sentence.</div>
 </section>
 
 <!-- ============ 10. WEB TOOLKIT ============ -->
 <section class="chapter">
   <h2>10. Web Toolkit</h2>
-  <p>A keyless, real "browser" for the agent — the agent chooses when to use it, for any reason (research a
-  product, compare prices, verify a fact, find a photo).</p>
+  <p>A keyless, real "browser" for the agent — it decides when to use it, for any reason (research a product,
+  compare prices, verify a fact, find a photo).</p>
   <table>
     <tr><th>Function</th><th>Backend</th><th>Notes</th></tr>
     <tr><td><code>web_search</code></td><td>DuckDuckGo via a clean reader; real result URLs decoded</td><td>General web search, not limited to specific sites.</td></tr>
@@ -612,8 +635,8 @@
     <tr><td><code>search_images</code></td><td>Openverse → Wikimedia Commons</td><td>Real product photos.</td></tr>
     <tr><td><code>download_image</code></td><td>Fetch bytes → <code>public/uploads/</code></td><td>Type/size checked; used for products &amp; posts.</td></tr>
   </table>
-  <p class="small">Engineering detail: the reader endpoint rejects requests carrying a browser User-Agent, so the
-  toolkit sends a minimal one. Results are cached ~10 minutes.</p>
+  <p class="small">The reader endpoint rejects requests carrying a browser User-Agent, so the toolkit sends a minimal
+  one. Results are cached ~10 minutes.</p>
 </section>
 
 <!-- ============ 11. BARCODE ============ -->
@@ -624,12 +647,12 @@
   prints as a sheet (the app chrome is hidden in print).</p>
   <ul>
     <li><code>server/barcode/code128.ts</code> — encoder → module string → <code>&lt;svg&gt;</code>.</li>
-    <li><code>GET /api/labels/[id]</code> — returns the SVG (<code>image/svg+xml</code>).</li>
-    <li>Scanner input has three paths: <b>camera</b> (BarcodeDetector, ZXing fallback), <b>manual typing</b>, and a
+    <li><code>GET /api/labels/[id]</code> — returns the SVG.</li>
+    <li>Scanner input: <b>camera</b> (BarcodeDetector, ZXing fallback), <b>manual typing</b>, and a
     <b>virtual laser-scanner</b> input (real scanners act as fast keyboards).</li>
   </ul>
-  <div class="box warn">Camera APIs require a secure context. Use the <b>laptop webcam on localhost</b>, or any
-  browser over <b>HTTPS</b> (the deployed server). Manual entry always works as a fallback.</div>
+  <div class="box warn">Camera APIs require a secure context: use the <b>laptop webcam on localhost</b>, or any browser
+  over <b>HTTPS</b> (the deployed server). Manual entry always works as a fallback.</div>
 </section>
 
 <!-- ============ 12. FRONTEND ============ -->
@@ -639,10 +662,9 @@
     <li><b>App shell</b> — sidebar + mobile nav; the agent workspace is full-height.</li>
     <li><b>Bilingual</b> — a single dictionary (<code>lib/i18n.ts</code>) + <code>LanguageProvider</code> that flips
     <code>dir</code> RTL/LTR and persists the choice (cookie + localStorage).</li>
-    <li><b>Chat</b> — <code>ChatWorkspace</code> (threads sidebar, new/switch/delete) and <code>MessageList</code>
-    (user bubbles, reasoning lines, tool chips with expandable JSON, Markdown answer). A live elapsed timer keeps
-    long runs feeling alive.</li>
-    <li><b>Markdown</b> — GFM tables/lists, KaTeX math, code highlighting; links render as short bounded pills;
+    <li><b>Chat</b> — <code>ChatWorkspace</code> (threads sidebar) and <code>MessageList</code> (user bubbles,
+    reasoning lines, tool chips with expandable JSON, Markdown answer) with a live elapsed timer.</li>
+    <li><b>Markdown</b> — GFM tables/lists, KaTeX math, code highlighting; links render as short bounded pills; wide
     tables scroll horizontally instead of squeezing columns.</li>
   </ul>
 </section>
@@ -673,22 +695,20 @@
 <section class="chapter">
   <h2>14. Security &amp; Data Safety</h2>
   <ul>
-    <li><b>No keys in code.</b> Secrets live only in <code>.env</code> (git-ignored) or the local DB set via the UI.
-    <code>.env.example</code> ships placeholders only.</li>
+    <li><b>No keys in code.</b> Secrets only in <code>.env</code> (git-ignored) or the local DB set via the UI.</li>
     <li><b>Zero PII.</b> All catalog data is synthetic; barcodes are generated.</li>
-    <li><b>SSRF guard.</b> The page reader and image downloader reject private/loopback hosts and non-HTTP schemes.</li>
+    <li><b>SSRF guard.</b> Page reader / image downloader reject private hosts and non-HTTP schemes.</li>
     <li><b>Upload validation.</b> Type allow-list + 6 MB cap.</li>
     <li><b>One writer.</b> The approve endpoint is the only path that mutates prices or publishes, and it re-validates
     the cost floor.</li>
-    <li><b>No shell execution.</b> The agent has a rich tool set but no OS command access (RCE-averse on a public host).</li>
-    <li><b>Masks secrets</b> in the Settings UI (never returns full keys).</li>
+    <li><b>No shell execution.</b> Rich tool set, but no OS command access (RCE-averse on a public host).</li>
   </ul>
 </section>
 
 <!-- ============ 15. CONFIG ============ -->
 <section class="chapter">
   <h2>15. Configuration &amp; Environment</h2>
-  <p>Resolution order for a setting: <b>DB (set in UI) → environment variable → default</b>.</p>
+  <p>Resolution order: <b>DB (UI) → environment variable → default</b>.</p>
   <table>
     <tr><th>Variable</th><th>Purpose</th></tr>
     <tr><td><code>TOKENHARBOR_BASE_URL</code>, <code>TOKENHARBOR_MODEL</code>, <code>TOKENHARBOR_API_KEY</code></td><td>Default model provider.</td></tr>
@@ -697,8 +717,6 @@
     <tr><td><code>BLSKY_HANDLE</code>, <code>BLSKY_APP_PASSWORD</code>, <code>BLSKY_PDS</code></td><td>Bluesky publishing (optional).</td></tr>
     <tr><td><code>DB_FILE</code></td><td>SQLite path (default <code>./data/app.db</code>).</td></tr>
   </table>
-  <div class="box small">The model key can also be entered entirely from the Settings UI (stored in the local DB),
-  so the app can run without a pre-filled <code>.env</code>.</div>
 </section>
 
 <!-- ============ 16. OPERATIONS ============ -->
@@ -713,15 +731,6 @@ npm run seed           # 200 synthetic products + images
 npm run dev            # http://localhost:3000</code></pre>
   <h3>Production</h3>
   <pre><code>npm run build &amp;&amp; npm run start</code></pre>
-  <h3>Scripts</h3>
-  <table>
-    <tr><th>Script</th><th>Purpose</th></tr>
-    <tr><td><code>npm run seed</code></td><td>Generate the synthetic catalog.</td></tr>
-    <tr><td><code>npm run migrate</code></td><td>Add/upgrade tables &amp; columns in place.</td></tr>
-    <tr><td><code>npm run reset</code></td><td>Clear movements/actions/audit and re-seed.</td></tr>
-    <tr><td><code>npm run agent:check</code></td><td>Run the agent end-to-end from the CLI.</td></tr>
-    <tr><td><code>npm run approve:check</code></td><td>Approve the latest pending action (real write/publish).</td></tr>
-  </table>
   <div class="box warn"><b>Deployment notes.</b> SQLite and uploads live on the server's disk → use a host with a
   <b>persistent volume</b>. The phone-camera scanner needs <b>HTTPS</b>. Scripts use webpack because Next 16's
   Turbopack/native SWC is unstable on some Node builds.</div>
@@ -732,14 +741,14 @@ npm run dev            # http://localhost:3000</code></pre>
   <h2>17. Verification &amp; Testing</h2>
   <table>
     <tr><th>Check</th><th>Result</th></tr>
-    <tr><td>Agent end-to-end (CLI + HTTP)</td><td>Multi-step tool calls; persisted trace; Arabic/English answers.</td></tr>
-    <tr><td>Approve → real price write → publish</td><td>Stock/price change persisted; Bluesky post published <b>with image</b>.</td></tr>
-    <tr><td>Batch discounts</td><td>Multiple pending actions created in one call.</td></tr>
-    <tr><td>Create product → barcode</td><td>Auto-generated, scannable via <code>/api/scan</code>, label renders.</td></tr>
-    <tr><td>Sell/Receive</td><td>Stock and <code>lastSoldDate</code> update; movement appended; item leaves stale list.</td></tr>
-    <tr><td>Post length</td><td>Clamped to the platform limit at a word boundary (no truncation).</td></tr>
+    <tr><td>Agent end-to-end (CLI + HTTP)</td><td>Multi-step tool calls; persisted trace; AR/EN answers.</td></tr>
+    <tr><td>Approve → price write → publish</td><td>Persisted; Bluesky post published <b>with image</b>.</td></tr>
+    <tr><td>Batch discounts</td><td>Multiple pending actions in one call.</td></tr>
+    <tr><td>Create product → barcode</td><td>Auto-generated, scannable, label renders.</td></tr>
+    <tr><td>Sell/Receive</td><td>Stock + lastSoldDate update; movement appended.</td></tr>
+    <tr><td>Post length</td><td>Clamped to platform limit at a word boundary.</td></tr>
     <tr><td>Bilingual UI</td><td>All routes 200 in AR (RTL) and EN (LTR).</td></tr>
-    <tr><td>CI</td><td>GitHub Actions builds on Node 24 — green.</td></tr>
+    <tr><td>CI</td><td>GitHub Actions build on Node 24 — green.</td></tr>
   </table>
 </section>
 
@@ -756,8 +765,7 @@ npm run dev            # http://localhost:3000</code></pre>
   </ul>
   <h3>Roadmap (post-competition)</h3>
   <p>Multi-item checkout &amp; receipts · customers &amp; loyalty · suppliers &amp; purchase orders · returns · CSV
-  import/export · proactive notifications (low-stock, stagnation) · WhatsApp/Instagram adapters · multi-store &amp;
-  roles · hosted Postgres for scale.</p>
+  import/export · proactive notifications · WhatsApp/Instagram adapters · multi-store &amp; roles · hosted Postgres.</p>
 </section>
 
 <!-- ============ 19. GLOSSARY ============ -->
@@ -766,17 +774,14 @@ npm run dev            # http://localhost:3000</code></pre>
   <table>
     <tr><th>Term</th><th>Meaning</th></tr>
     <tr><td>Agent</td><td>The LLM-driven loop that chooses tools to achieve a goal.</td></tr>
-    <tr><td>Tool</td><td>A function the agent can call to read/write the real world (DB, web, publish).</td></tr>
+    <tr><td>Tool</td><td>A function the agent can call to read/write the real world.</td></tr>
     <tr><td>HITL</td><td>Human-in-the-loop — the approval gate before irreversible effects.</td></tr>
     <tr><td>Action</td><td>A pending unit of work (discount or sourcing) awaiting approval.</td></tr>
     <tr><td>Cost floor</td><td>The rule that a discount can never reach or go below cost.</td></tr>
-    <tr><td>Stagnation</td><td>Days since last sale; drives which items get a discount.</td></tr>
     <tr><td>Movement</td><td>A signed stock change (sale/receive/adjust) in the ledger.</td></tr>
-    <tr><td>Bluesky</td><td>A free social network (AT Protocol) the agent publishes to.</td></tr>
-    <tr><td>Code128 / EAN-13</td><td>Barcode symbologies used for labels and product lookup.</td></tr>
     <tr><td>NDJSON</td><td>Newline-delimited JSON — the streaming format for agent events.</td></tr>
   </table>
-  <p class="small" style="margin-top:26px">© 2026 Ultimate Team · Makhzouni · RoboCraft 2.0.0 — Track 04. Internal technical documentation.</p>
+  <p class="small" style="margin-top:24px">© 2026 Ultimate Team · Makhzouni · RoboCraft 2.0.0 — Track 04. Internal technical documentation.</p>
 </section>
 
 </body>
