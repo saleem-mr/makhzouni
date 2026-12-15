@@ -17,6 +17,7 @@
 | **Operate the store** | Looks up items by **barcode**, records **real sales** (stock drops, item leaves the stale list), receives deliveries, and reports **low stock**. |
 | **Market like a pro** | Writes enticing, expert-grade promo copy (no SKU/category clutter), attaches a real product image, and posts to **Bluesky** — respecting each platform's character limit. |
 | **Export to Excel** | Download the full catalog — prices, margin, stock, barcode and days-stagnant — as a real **.xlsx** file, ready for accounting / inventory tools. |
+| **Smart restock** | Low-stock thresholds are **velocity-based**: average daily sales over 60 days × a 14-day lead time, floored per category (clothing 5 · electronics 3 · cosmetics 6) — not a flat number. Recomputed on every sale. |
 
 Everything is **traceable** and **reversible only by the owner** — the agent can only create *pending* actions.
 

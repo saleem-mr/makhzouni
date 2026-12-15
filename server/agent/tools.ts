@@ -12,8 +12,10 @@ import {
   recordSale,
   receiveStock,
   listLowStock,
+  salesVelocityByProduct,
 } from "../db/queries";
 import { daysSince, proposePrice } from "../domain/pricing";
+import { LEAD_TIME_DAYS, VELOCITY_WINDOW_DAYS, round2 } from "../domain/restock";
 import { toDataUrl } from "../media";
 import { searchMarket, researchProduct, toCleanResult } from "../search/webSearch";
 import { webSearch, fetchUrl, searchImages } from "../search/web";
@@ -454,6 +456,9 @@ const low_stock_tool = tool({
   inputSchema: z.object({ limit: z.number().int().min(1).max(50).optional() }),
   execute: async ({ limit }) => {
     const rows = listLowStock().slice(0, limit ?? 20);
+    const velRows = salesVelocityByProduct(VELOCITY_WINDOW_DAYS);
+    const vel = new Map<string, number>();
+    for (const r of velRows) vel.set(r.productId, (r.units as number) / VELOCITY_WINDOW_DAYS);
     return rows.map((p) => ({
       productId: p.id,
       barcode: p.barcode,
@@ -461,6 +466,9 @@ const low_stock_tool = tool({
       category: p.category,
       stockQty: p.stockQty,
       lowStockThreshold: p.lowStockThreshold,
+      avgDailySales: round2(vel.get(p.id) ?? 0),
+      leadTimeDays: LEAD_TIME_DAYS,
+      note: "Threshold is velocity-based: ceil(avgDailySales × leadTime) floored by category.",
     }));
   },
 });

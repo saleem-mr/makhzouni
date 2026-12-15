@@ -30,6 +30,7 @@ updates the price, publishes the promo, or adds the product to inventory.
   - Marketing: `generate_campaign` (vision), `propose_discount`, `propose_discounts`
   - Sourcing: `suggest_products`, `research_product`, `search_market`, `draft_product`
 - **Data:** SQLite + Drizzle — `products`, `stock_movements`, `actions(kind: discount|sourcing)`,
+- **Restock (velocity-based):** a product is low-stock when `stockQty ≤ threshold`, where `threshold = max(categoryMin, ceil(avgDailySales × 14-day lead time))`, capped; `avgDailySales` comes from real sale movements over a rolling 60-day window, floored per category (ملابس 5 · إلكترونيات 3 · تجميل 6). Recomputed on every sale (`server/domain/restock.ts`).
   `audit_log`, `settings`, `conversations`, `messages`.
 - **Publishing:** a verifiable `/published/<id>` offer page is always created; a **real Bluesky**
   post (AT Protocol, with image) is made when credentials are present.

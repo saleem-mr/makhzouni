@@ -73,7 +73,7 @@
   .fig{border:1px solid var(--line);border-radius:2mm;padding:2mm 2.4mm 1.8mm;background:#fff;
     margin:0 0 2.6mm;break-inside:avoid;}
   .fig svg{display:block;margin:0 auto;width:100%;max-width:150mm;height:auto;}
-  .fig .mermaid{text-align:center;max-width:118mm;margin:0 auto;}
+  .fig .mermaid{text-align:center;max-width:98mm;margin:0 auto;}
   .fig .mermaid svg{max-width:100%;height:auto;}
   .figcap{font-size:8.6pt;color:var(--muted);text-align:center;margin-top:1.2mm;font-weight:700;}
   .legend{display:flex;flex-wrap:wrap;gap:1.4mm 4mm;justify-content:center;margin:1mm 0 0;
@@ -236,7 +236,7 @@ flowchart TD
   </ul>
   <div class="box ok">
     <h3>Safety &amp; fairness rules in code</h3>
-    <p class="small"><b>Cost floor:</b> a discount is never allowed at or below cost (enforced in the tool <i>and</i> re-checked at approval). <b>Bands:</b> 10% ≥45 days, 20% ≥76, 30% ≥121. <b>Post length:</b> clamped per platform (Bluesky 300 graphemes, word boundary). <b>Idempotent approval:</b> a non-pending action is rejected.</p>
+    <p class="small"><b>Cost floor:</b> a discount is never allowed at or below cost (enforced in the tool <i>and</i> re-checked at approval). <b>Bands:</b> 10% ≥45 days, 20% ≥76, 30% ≥121. <b>Post length:</b> clamped per platform (Bluesky 300 graphemes, word boundary). <b>Idempotent approval:</b> a non-pending action is rejected. <b>Restock:</b> low-stock thresholds are <b>velocity-based</b> — <code>ceil(avg daily sales over 60d × 14-day lead time)</code>, floored per category (ملابس 5 · إلكترونيات 3 · تجميل 6); recomputed on every sale.</p>
   </div>
 
   <h2><span class="n">3</span>Tools — 19 real tools the agent chooses between</h2>

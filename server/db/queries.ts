@@ -2,6 +2,7 @@ import { and, desc, eq, asc, like, or, sql } from "drizzle-orm";
 import { db } from "./client";
 import { products, actions, auditLog, settings, conversations, messages, stockMovements } from "./schema";
 import { STAGNANT_DAYS } from "../domain/pricing";
+import { LEAD_TIME_DAYS, VELOCITY_WINDOW_DAYS, recommendedThreshold } from "../domain/restock";
 
 const stagnExpr = sql<number>`(julianday('now') - julianday(${products.lastSoldDate}))`;
 
@@ -518,6 +519,7 @@ export function recordSale(barcode: string, qty = 1, source = "scan", note: stri
   const next = p.stockQty - qty;
   db.update(products).set({ stockQty: next, lastSoldDate: today() }).where(eq(products.id, p.id)).run();
   insertMovement(p.id, "sale", -qty, note, source);
+  recomputeLowStockThresholds(p.id);
   audit(null, "sale_recorded", { productId: p.id, qty, source, remaining: next });
   return { ok: true, product: getProduct(p.id)!, movementQty: -qty };
 }
@@ -542,6 +544,35 @@ export function setStockQty(barcode: string, qty: number, source = "manual", not
   insertMovement(p.id, "adjust", delta, note, source);
   audit(null, "stock_adjusted", { productId: p.id, from: p.stockQty, to: qty, source });
   return { ok: true, product: getProduct(p.id)!, movementQty: delta };
+}
+
+export function salesVelocityByProduct(windowDays = VELOCITY_WINDOW_DAYS) {
+  const since = new Date(Date.now() - windowDays * 86400000).toISOString();
+  return db
+    .select({ productId: stockMovements.productId, units: sql<number>`coalesce(sum(-${stockMovements.qty}),0)` })
+    .from(stockMovements)
+    .where(sql`${stockMovements.type} = 'sale' and ${stockMovements.createdAt} >= ${since}`)
+    .groupBy(stockMovements.productId)
+    .all();
+}
+
+// Recompute low-stock thresholds from sales velocity (all products, or just one).
+export function recomputeLowStockThresholds(productId?: string) {
+  const rows = salesVelocityByProduct(VELOCITY_WINDOW_DAYS);
+  const vel = new Map<string, number>();
+  for (const r of rows) vel.set(r.productId, (r.units as number) / VELOCITY_WINDOW_DAYS);
+  const prods: any[] = productId
+    ? ([getProduct(productId)].filter(Boolean) as any[])
+    : (db.select().from(products).all() as any[]);
+  let changed = 0;
+  for (const p of prods) {
+    const th = recommendedThreshold(p.category, vel.get(p.id) ?? 0);
+    if (th !== p.lowStockThreshold) {
+      db.update(products).set({ lowStockThreshold: th }).where(eq(products.id, p.id)).run();
+      changed++;
+    }
+  }
+  return { changed, products: prods.length, windowDays: VELOCITY_WINDOW_DAYS, leadTimeDays: LEAD_TIME_DAYS };
 }
 
 export function listLowStock() {
