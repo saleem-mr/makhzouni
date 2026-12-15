@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { CheckCircle2, X, Loader2, Send, Heart, MessageCircle, Repeat2, ImageIcon, Rocket, ShieldCheck, BadgePercent } from "lucide-react";
+import { CheckCircle2, X, Loader2, Send, Heart, MessageCircle, Repeat2, ImageIcon, Rocket, ShieldCheck, Clock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { useToast } from "@/components/ui/Toast";
@@ -23,6 +23,7 @@ type Row = {
   status: string;
   decidedAt?: string | null;
   publishedUrl?: string | null;
+  validUntil?: string | null;
 };
 
 export default function PostsPage() {
@@ -39,11 +40,11 @@ export default function PostsPage() {
     setLoading(true);
     const [a, b] = await Promise.all([
       fetch("/api/actions?status=pending", { cache: "no-store" }).then((r) => r.json()),
-      // "done" = completed discounts: published (price + post) AND applied (price only).
+      // "done" = completed actions (published offers and post-only posts).
       fetch("/api/actions?status=done", { cache: "no-store" }).then((r) => r.json()),
     ]);
-    setPending((a.actions || []).filter((x: Row) => x.kind === "discount"));
-    setPublished((b.actions || []).filter((x: Row) => x.kind === "discount"));
+    setPending((a.actions || []).filter((x: Row) => x.kind !== "sourcing"));
+    setPublished((b.actions || []).filter((x: Row) => x.kind !== "sourcing"));
     setLoading(false);
   }, []);
 
@@ -51,16 +52,13 @@ export default function PostsPage() {
     load();
   }, [load]);
 
-  async function act(id: string, kind: "approve" | "reject", publish?: boolean) {
+  async function act(id: string, kind: "approve" | "reject") {
     setBusy(id);
     try {
-      const qs = kind === "approve" && typeof publish === "boolean" ? `?publish=${publish ? 1 : 0}` : "";
-      const r = await fetch(`/api/actions/${id}/${kind}${qs}`, { method: "POST" });
+      const r = await fetch(`/api/actions/${id}/${kind}`, { method: "POST" });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || "failed");
-      if (kind === "reject") push(t("posts.rejectedToast"), "info");
-      else if (publish) push(t("posts.publishedToast"), "success");
-      else push(t("posts.priceOnlyToast"), "success");
+      push(kind === "approve" ? t("posts.publishedToast") : t("posts.rejectedToast"), kind === "approve" ? "success" : "info");
       setReject(null);
       await load();
     } catch (e: any) {
@@ -120,8 +118,8 @@ export default function PostsPage() {
                   <div className="text-sm font-extrabold text-ink">{t("brand.name")}</div>
                   <div className="text-[11px] text-muted">@{a.platform || "bluesky"} · {tab === "pending" ? t("posts.preview") : dt(a.decidedAt, lang)}</div>
                 </div>
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${tab === "pending" ? "bg-amber-100 text-amber-700" : a.status === "applied" ? "bg-sky-100 text-sky-700" : "bg-emerald-100 text-emerald-700"}`}>
-                  {tab === "pending" ? t("posts.pending") : a.status === "applied" ? t("posts.badgeApplied") : t("posts.tabPublished")}
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${tab === "pending" ? "bg-amber-100 text-amber-700" : "bg-emerald-100 text-emerald-700"}`}>
+                  {tab === "pending" ? t("posts.pending") : t("posts.tabPublished")}
                 </span>
               </div>
 
@@ -138,11 +136,24 @@ export default function PostsPage() {
                 </div>
               )}
 
-              <div className="mx-4 mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-sm">
-                <span className="text-muted line-through tnum">{jod(a.oldPrice, lang)}</span>
-                <span className="font-extrabold text-primary tnum">{jod(a.newPrice, lang)}</span>
-                <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-extrabold text-red-700 tnum">−{a.discountPct}%</span>
-              </div>
+              {a.kind === "discount" ? (
+                <>
+                  <div className="mx-4 mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-sm">
+                    <span className="text-muted line-through tnum">{jod(a.oldPrice, lang)}</span>
+                    <span className="font-extrabold text-primary tnum">{jod(a.newPrice, lang)}</span>
+                    <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-extrabold text-red-700 tnum">−{a.discountPct}%</span>
+                  </div>
+                  {a.validUntil ? (
+                    <div className="mx-4 mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-amber-700">
+                      <Clock size={12} /> {t("posts.validUntil")} {dt(a.validUntil, lang)}
+                    </div>
+                  ) : null}
+                </>
+              ) : (
+                <div className="mx-4 mt-3 inline-flex items-center gap-1 rounded-xl bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-600">
+                  {t("posts.postOnly")}
+                </div>
+              )}
 
               <div className="flex items-center gap-6 px-4 py-3 text-muted">
                 <span className="flex items-center gap-1 text-xs"><Heart size={15} /></span>
@@ -152,29 +163,22 @@ export default function PostsPage() {
               </div>
 
               {tab === "pending" ? (
-                <div className="space-y-2 border-t border-border p-3">
-                  <div className="flex flex-wrap gap-2">
-                    <Button variant="success" className="flex-1" onClick={() => act(a.id, "approve", true)} disabled={busy === a.id}>
-                      {busy === a.id ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
-                      {t("posts.approveAndPublish")}
-                    </Button>
-                    <Button variant="outline" className="flex-1" onClick={() => act(a.id, "approve", false)} disabled={busy === a.id}>
-                      <BadgePercent size={16} /> {t("posts.approvePriceOnly")}
-                    </Button>
-                  </div>
-                  <Button variant="outline" className="w-full" onClick={() => setReject(a)} disabled={busy === a.id}>
+                <div className="flex gap-2 border-t border-border p-3">
+                  <Button variant="success" className="flex-1" onClick={() => act(a.id, "approve")} disabled={busy === a.id}>
+                    {busy === a.id ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
+                    {t("posts.approveAndPublish")}
+                  </Button>
+                  <Button variant="outline" onClick={() => setReject(a)} disabled={busy === a.id}>
                     <X size={16} /> {t("posts.reject")}
                   </Button>
                 </div>
-              ) : a.status === "applied" ? (
-                <div className="flex items-center gap-2 border-t border-border p-3 text-xs font-extrabold text-sky-700">
-                  <BadgePercent size={14} /> {t("posts.priceOnlyNote")}
-                </div>
               ) : (
                 <div className="flex items-center gap-4 border-t border-border p-3 text-xs">
-                  <Link href={`/published/${a.id}`} className="inline-flex items-center gap-1 font-extrabold text-primary hover:underline">
-                    <ShieldCheck size={13} /> {t("posts.offerPage")}
-                  </Link>
+                  {a.kind === "discount" ? (
+                    <Link href={`/published/${a.id}`} className="inline-flex items-center gap-1 font-extrabold text-primary hover:underline">
+                      <ShieldCheck size={13} /> {t("posts.offerPage")}
+                    </Link>
+                  ) : null}
                   {a.publishedUrl ? (
                     <a href={a.publishedUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:underline">
                       {t("posts.external")} <Send size={12} />

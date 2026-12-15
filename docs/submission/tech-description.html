@@ -171,7 +171,7 @@
   </div>
   <div class="chips">
     <span class="chip"><b>200</b> synthetic SKUs</span>
-    <span class="chip"><b>19</b> real agent tools</span>
+    <span class="chip"><b>20</b> real agent tools</span>
     <span class="chip"><b>8</b> screens · AR RTL / EN</span>
     <span class="chip">cost floor <span class="g">never ≤ cost</span></span>
     <span class="chip">live web · vision · <b>Bluesky</b></span>
@@ -219,7 +219,7 @@
       <!-- tools -->
       <line class="edge" x1="440" y1="166" x2="440" y2="182" marker-end="url(#mN)"/>
       <rect class="tool" x="342" y="182" width="196" height="42" rx="8"/>
-      <text class="t" x="440" y="199" text-anchor="middle" style="font-size:9.8px">19 real tools</text>
+      <text class="t" x="440" y="199" text-anchor="middle" style="font-size:9.8px">20 real tools</text>
       <text class="s" x="440" y="213" text-anchor="middle" style="font-size:8.6px">inventory · sales · web · marketing · sourcing · export</text>
       <!-- external -->
       <line class="edge" x1="538" y1="196" x2="556" y2="196" marker-end="url(#mN)"/>
@@ -270,17 +270,17 @@
 
   <h2><span class="n">2</span>Why it counts as a working agent</h2>
   <ul>
-    <li><b>Goal → steps by itself at run time.</b> One goal string; the model chooses which of the 19 tools to call, and in what order (streamed live as steps and tool chips).</li>
+    <li><b>Goal → steps by itself at run time.</b> One goal string; the model chooses which of the 20 tools to call, and in what order (streamed live as steps and tool chips).</li>
     <li><b>Real external tools, not simulations.</b> Live keyless web search (DuckDuckGo via reader, Wikipedia, news), page reader, image search/download, a vision model and real Bluesky posting — with timeouts, fallbacks and an SSRF guard. No fixed hard-coded results.</li>
     <li><b>A real, verifiable effect outside the chat.</b> After approval: the DB price really changes, the product is really inserted, the post is really published (with image) and a <code>/published/&lt;id&gt;</code> offer page is served; every step is in <code>audit_log</code>.</li>
     <li><b>The human-approval point is implemented.</b> The agent can only create <code>pending</code> actions; a separate endpoint, called from the Approvals / Posts card, performs the write.</li>
   </ul>
   <div class="box ok">
     <h3>Safety &amp; fairness rules in code</h3>
-    <p class="small"><b>Cost floor:</b> a discount is never allowed at or below cost (enforced in the tool <i>and</i> re-checked at approval). <b>Bands:</b> 10% ≥45 days, 20% ≥76, 30% ≥121. <b>Post length:</b> clamped per platform (Bluesky 300 graphemes, word boundary). <b>Idempotent approval:</b> a non-pending action is rejected. <b>Restock:</b> low-stock thresholds are <b>velocity-based</b> — <code>ceil(avg daily sales over 60d × 14-day lead time)</code>, floored per category (ملابس 5 · إلكترونيات 3 · تجميل 6); recomputed on every sale.</p>
+    <p class="small"><b>Cost floor:</b> a discount is never allowed at or below cost (enforced in the tool <i>and</i> re-checked at approval). <b>Bands:</b> 10% ≥45 days, 20% ≥76, 30% ≥121. <b>Post length:</b> clamped per platform (Bluesky 300 graphemes, word boundary). <b>Idempotent approval:</b> a non-pending action is rejected. <b>Restock:</b> low-stock thresholds are <b>velocity-based</b> — <code>ceil(avg daily sales over 60d × 14-day lead time)</code>, floored per category (ملابس 5 · إلكترونيات 3 · تجميل 6); recomputed on every sale. <b>Offers:</b> a discount ALWAYS publishes (price + offer/post) with a chosen validity (<code>durationDays</code> 1–90); a <b>post-only</b> action publishes a post with no price change.</p>
   </div>
 
-  <h2><span class="n">3</span>Tools — 19 real tools the agent chooses between</h2>
+  <h2><span class="n">3</span>Tools — 20 real tools the agent chooses between</h2>
   <div class="tools-grid">
     <div class="toolgrp">
       <div class="h">Inventory</div>
@@ -296,7 +296,7 @@
     </div>
     <div class="toolgrp">
       <div class="h">Marketing</div>
-      <div class="items"><code>generate_campaign</code> <code>propose_discount</code> <code>propose_discounts</code></div>
+      <div class="items"><code>generate_campaign</code> <code>propose_discount</code> <code>propose_discounts</code> <code>propose_post</code></div>
     </div>
     <div class="toolgrp">
       <div class="h">Sourcing</div>

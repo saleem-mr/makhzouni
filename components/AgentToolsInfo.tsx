@@ -2,7 +2,7 @@
 
 import {
   PackageSearch, ListChecks, Search, Wand2, Tag, PackagePlus, Trophy, ShoppingCart, Boxes, ScanLine,
-  Globe, BookOpen, Image as ImageIcon, Download, Wrench,
+  Globe, BookOpen, Image as ImageIcon, Download, Wrench, Megaphone,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -34,6 +34,7 @@ export function AgentToolsInfo() {
       { name: "generate_campaign", label: t("tools.generate_campaign"), icon: Wand2 },
       { name: "propose_discount", label: t("tools.propose_discount"), icon: Tag },
       { name: "propose_discounts", label: t("tools.propose_discounts"), icon: Trophy },
+      { name: "propose_post", label: t("tools.propose_post"), icon: Megaphone },
     ]},
     { title: t("workspace.gSourcing"), tone: "bg-indigo-50 text-indigo-600", tools: [
       { name: "suggest_products", label: t("tools.suggest_products"), icon: Trophy },

@@ -17,6 +17,7 @@ export type PublishedRow = {
   mediaPath: string | null;
   decidedAt: string | null;
   publishedUrl: string | null;
+  validUntil?: string | null;
 };
 
 export function PublishedListView({ rows }: { rows: PublishedRow[] }) {
@@ -131,6 +132,11 @@ export function PublishedDetailView({ row }: { row: PublishedRow & { postText: s
               <span className="text-3xl font-extrabold text-primary tnum">{jod(row.newPrice, lang)}</span>
               <span className="text-lg text-muted line-through tnum">{jod(row.oldPrice, lang)}</span>
             </div>
+            {row.validUntil ? (
+              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 ring-1 ring-amber-200">
+                {t("posts.validUntil")} <span className="tnum">{dt(row.validUntil, lang)}</span>
+              </div>
+            ) : null}
           </div>
           <p className="whitespace-pre-wrap rounded-2xl bg-slate-50 p-4 text-sm leading-8 text-slate-700">{row.postText}</p>
           {row.publishedUrl ? (

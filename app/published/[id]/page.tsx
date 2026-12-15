@@ -24,6 +24,7 @@ export default async function ArtifactPage({ params }: { params: Promise<{ id: s
         mediaPath: a.mediaPath,
         decidedAt: a.decidedAt,
         publishedUrl: a.publishedUrl,
+        validUntil: a.validUntil,
         postText: a.postText,
       }}
     />

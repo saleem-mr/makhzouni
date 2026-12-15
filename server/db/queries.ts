@@ -213,15 +213,16 @@ export function updatePrice(id: string, newPrice: number) {
 
 export type NewAction = {
   id: string;
-  kind?: "discount" | "sourcing";
+  kind?: "discount" | "sourcing" | "post";
   productId: string;
-  oldPrice: number;
-  newPrice: number;
-  discountPct: number;
+  oldPrice?: number | null;
+  newPrice?: number | null;
+  discountPct?: number | null;
   platform: string;
   postText: string;
   mediaPath: string | null;
   payloadJson?: string | null;
+  validUntil?: string | null;
   status?: string;
 };
 
@@ -230,9 +231,9 @@ export function createAction(a: NewAction) {
     id: a.id,
     kind: a.kind ?? "discount",
     productId: a.productId,
-    oldPrice: a.oldPrice,
-    newPrice: a.newPrice,
-    discountPct: a.discountPct,
+    oldPrice: a.oldPrice ?? null,
+    newPrice: a.newPrice ?? null,
+    discountPct: a.discountPct ?? null,
     platform: a.platform,
     postText: a.postText,
     mediaPath: a.mediaPath,
@@ -242,6 +243,7 @@ export function createAction(a: NewAction) {
     decidedAt: null,
     publishedUrl: null,
     artifactPath: null,
+    validUntil: a.validUntil ?? null,
   };
   db.insert(actions).values(row).run();
   return getAction(a.id);

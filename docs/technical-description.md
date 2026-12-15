@@ -23,13 +23,14 @@ updates the price, publishes the promo, or adds the product to inventory.
   `deepseek-v4.1-flash:free`**, spare **AMD GPU Cloud `DeepSeek-V4.1-Flash`**, plus any custom endpoint.
   *Why:* native **tool calling + image input**, long context, streaming; the agent is model-agnostic.
   The system prompt defines a **toolbox**, not a fixed script — the model decides what to do and when.
-- **19 real tools:**
+- **20 real tools:**
   - Inventory: `find_stagnant_products`, `list_inventory`, `get_product`, `find_by_barcode`, `low_stock_report`, `export_inventory`
   - Sales / stock (real DB writes): `record_sale`, `receive_stock`
   - Web (keyless, "like a browser"): `web_search`, `fetch_url`, `search_images`, `download_image`
-  - Marketing: `generate_campaign` (vision), `propose_discount`, `propose_discounts`
+  - Marketing: `generate_campaign` (vision), `propose_discount`, `propose_discounts`, `propose_post` (no price change)
   - Sourcing: `suggest_products`, `research_product`, `search_market`, `draft_product`
 - **Data:** SQLite + Drizzle — `products`, `stock_movements`, `actions(kind: discount|sourcing)`,
+- **Offers & posts:** a discount ALWAYS publishes on approval (price change + real offer/post) with an agent-chosen validity `durationDays` (1–90, default 14 → `validUntil`); `propose_post` publishes a post with **no price change**.
 - **Restock (velocity-based):** a product is low-stock when `stockQty ≤ threshold`, where `threshold = max(categoryMin, ceil(avgDailySales × 14-day lead time))`, capped; `avgDailySales` comes from real sale movements over a rolling 60-day window, floored per category (ملابس 5 · إلكترونيات 3 · تجميل 6). Recomputed on every sale (`server/domain/restock.ts`).
   `audit_log`, `settings`, `conversations`, `messages`.
 - **Publishing:** a verifiable `/published/<id>` offer page is always created; a **real Bluesky**

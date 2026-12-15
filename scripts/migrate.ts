@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
 
 addColumn("actions", "kind", "kind TEXT NOT NULL DEFAULT 'discount'");
 addColumn("actions", "payload_json", "payload_json TEXT");
+addColumn("actions", "valid_until", "valid_until TEXT");
 
 // Products: barcode + low-stock threshold.
 addColumn("products", "barcode", "barcode TEXT");

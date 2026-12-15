@@ -19,7 +19,7 @@ export type ChatMessage = {
   status?: string;
 };
 
-const PROPOSE_TOOLS = new Set(["propose_discount", "propose_discounts", "draft_product"]);
+const PROPOSE_TOOLS = new Set(["propose_discount", "propose_discounts", "propose_post", "draft_product"]);
 
 function actionIdsOf(m: ChatMessage): string[] {
   const out: string[] = [];
@@ -350,7 +350,7 @@ function LiveWorking() {
 // Kept for backward compatibility (no longer appended at the end by callers).
 export function buildPendingNotice(messages: ChatMessage[], t: (k: string) => string): ChatMessage | null {
   const tools = new Set(messages.filter((m) => m.type === "tool").map((m) => m.toolName));
-  if (tools.has("propose_discount") || tools.has("propose_discounts")) {
+  if (tools.has("propose_discount") || tools.has("propose_discounts") || tools.has("propose_post")) {
     return { id: "notice-post", type: "notice", text: t("posts.createdNotice"), detail: { href: "/posts", label: t("nav.posts") } };
   }
   if (tools.has("draft_product")) {

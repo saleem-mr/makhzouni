@@ -40,6 +40,7 @@ export const actions = sqliteTable("actions", {
   decidedAt: text("decided_at"),
   publishedUrl: text("published_url"),
   artifactPath: text("artifact_path"),
+  validUntil: text("valid_until"),
 });
 
 export const auditLog = sqliteTable("audit_log", {

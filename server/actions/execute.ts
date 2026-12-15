@@ -10,18 +10,14 @@ export type ExecResult =
   | { ok: false; error: string; status?: number };
 
 // Approve = the ONLY path that performs real writes/publish. Enforces the cost floor again.
-// opts.publish lets the owner decide AT APPROVAL TIME whether to also publish a post:
-//   - true  → update price AND publish (artifact + real Bluesky post)
-//   - false → update price ONLY (no post, no offer page)
-//   - undefined → fall back to the agent's proposed intent (stored in payload.publish)
-export async function approveAction(id: string, opts: { publish?: boolean } = {}): Promise<ExecResult> {
+// Discounts ALWAYS publish (offer + real post) — there is no price-only mode.
+export async function approveAction(id: string): Promise<ExecResult> {
   const action = getAction(id);
   if (!action) return { ok: false, error: "not_found", status: 404 };
   if (action.status !== "pending") return { ok: false, error: `not_pending:${action.status}`, status: 409 };
 
-  if (action.kind === "sourcing") {
-    return approveSourcing(action);
-  }
+  if (action.kind === "sourcing") return approveSourcing(action);
+  if (action.kind === "post") return approvePost(action);
 
   const product = getProduct(action.productId);
   if (!product) return { ok: false, error: "product_not_found", status: 404 };
@@ -32,29 +28,12 @@ export async function approveAction(id: string, opts: { publish?: boolean } = {}
     return { ok: false, error: "below_cost_blocked", status: 422 };
   }
 
-  // 1) Real price change in the database (always happens on approval).
+  // 1) Real price change in the database.
   const before = product.sellingPrice;
   updatePrice(product.id, action.newPrice);
-  audit(id, "price_updated", { productId: product.id, from: before, to: action.newPrice });
+  audit(id, "price_updated", { productId: product.id, from: before, to: action.newPrice, validUntil: action.validUntil ?? null });
 
-  // Decide whether to ALSO publish a post — the owner can override the agent's intent here.
-  let intentPayload: any = {};
-  try {
-    intentPayload = action.payloadJson ? JSON.parse(action.payloadJson) : {};
-  } catch {
-    intentPayload = {};
-  }
-  const intent = typeof intentPayload.publish === "boolean" ? intentPayload.publish : true;
-  const shouldPublish = typeof opts.publish === "boolean" ? opts.publish : intent;
-
-  // Price-only: no artifact, no post. The price change above is the whole effect.
-  if (!shouldPublish) {
-    const updated = setActionStatus(id, "applied");
-    audit(id, "applied", { priceOnly: true, productId: product.id, from: before, to: action.newPrice });
-    return { ok: true, kind: "discount", action: updated, priceChanged: true, published: false, publishedUrl: null, artifactUrl: "" };
-  }
-
-  // 2) Real effect outside the app: a served artifact page + optional real Bluesky post (with the product image).
+  // 2) Real effect outside the app: a served artifact page + a real Bluesky post (with the product image).
   const artifactUrl = `/published/${id}`;
   let publishedUrl: string | null = null;
   let publishedImage = false;
@@ -72,9 +51,28 @@ export async function approveAction(id: string, opts: { publish?: boolean } = {}
     ...(publishedUrl ? { publishedUrl } : {}),
     artifactPath: artifactUrl,
   });
-  audit(id, "published", { artifactUrl, publishedUrl, withImage: publishedImage });
+  audit(id, "published", { artifactUrl, publishedUrl, withImage: publishedImage, validUntil: action.validUntil ?? null });
 
   return { ok: true, kind: "discount", action: updated, priceChanged: true, published: true, publishedUrl, artifactUrl };
+}
+
+// Post-only approval: publish a marketing post WITHOUT any price change (no offer).
+async function approvePost(action: any): Promise<ExecResult> {
+  const product = getProduct(action.productId);
+  let publishedUrl: string | null = null;
+  let publishedImage = false;
+  try {
+    const post = await postToBluesky(action.postText || "", action.mediaPath, product?.name);
+    if (post?.url) {
+      publishedUrl = post.url;
+      publishedImage = post.hasImage;
+    }
+  } catch (e: any) {
+    audit(action.id, "publish_failed", { channel: "bluesky", error: e?.message ?? String(e) });
+  }
+  const updated = setActionStatus(action.id, "published", publishedUrl ? { publishedUrl } : {});
+  audit(action.id, "post_published", { publishedUrl, withImage: publishedImage });
+  return { ok: true, kind: "post", action: updated, priceChanged: false, published: true, publishedUrl, artifactUrl: "" };
 }
 
 // Sourcing approval: really ADD the proposed product to the catalog.

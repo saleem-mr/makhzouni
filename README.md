@@ -16,6 +16,7 @@
 | **Source new products** | Searches the **live web** and **reads pages**, proposes concrete products **with real source links and photos**, and — after approval — **really adds them** to inventory. |
 | **Operate the store** | Looks up items by **barcode**, records **real sales** (stock drops, item leaves the stale list), receives deliveries, and reports **low stock**. |
 | **Market like a pro** | Writes enticing, expert-grade promo copy (no SKU/category clutter), attaches a real product image, and posts to **Bluesky** — respecting each platform's character limit. |
+| **Offers always publish** | Every discount becomes a live offer: price change **and** a real post, with an agent-chosen validity (1–90 days). Prefer no discount? The agent can publish a **post-only** (no price change). |
 | **Export to Excel** | Download the full catalog — prices, margin, stock, barcode and days-stagnant — as a real **.xlsx** file, ready for accounting / inventory tools. |
 | **Smart restock** | Low-stock thresholds are **velocity-based**: average daily sales over 60 days × a 14-day lead time, floored per category (clothing 5 · electronics 3 · cosmetics 6) — not a flat number. Recomputed on every sale. |
 
@@ -75,11 +76,11 @@ Next.js (App Router, TS)  ── Dashboard · Scanner · Inventory · Agent · A
 ├─ /api/agent            → streams the agent loop (Vercel AI SDK v7), tool-by-tool
 │      model: OpenAI-compatible (TokenHarbor / AMD) — vision + tool calling
 │
-├─ Agent tools (server/agent/tools.ts) — 19 real tools
+├─ Agent tools (server/agent/tools.ts) — 20 real tools
 │      Inventory  find_stagnant_products · list_inventory · get_product · find_by_barcode · low_stock_report · export_inventory
 │      Sales      record_sale · receive_stock
 │      Web        web_search · fetch_url · search_images · download_image
-│      Marketing  generate_campaign (vision) · propose_discount · propose_discounts
+│      Marketing  generate_campaign (vision) · propose_discount · propose_discounts · propose_post
 │      Sourcing   suggest_products · draft_product · research_product · search_market
 │
 ├─ /api/actions/[id]/approve → the ONLY path that performs real writes:
@@ -119,7 +120,7 @@ Instagram 2200, …) at the word boundary — never truncated mid-sentence.
 - **Inventory** — `find_stagnant_products`, `list_inventory`, `get_product`, `find_by_barcode`, `low_stock_report`, `export_inventory`
 - **Sales/stock** — `record_sale`, `receive_stock` *(real writes)*
 - **Web "browser"** — `web_search` (general search), `fetch_url` (read any page), `search_images`, `download_image`
-- **Marketing** — `generate_campaign` (vision copy), `propose_discount`, `propose_discounts` (batch)
+- **Marketing** — `generate_campaign` (vision copy), `propose_discount`, `propose_discounts` (batch), `propose_post` (no price change)
 - **Sourcing** — `suggest_products`, `draft_product`, `research_product`, `search_market`
 
 **Pricing rule:** discount bands by stagnation age (10% ≥45d · 20% ≥76d · 30% ≥121d), then **clamp above cost**.

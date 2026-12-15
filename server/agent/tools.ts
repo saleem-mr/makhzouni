@@ -123,16 +123,25 @@ const campaign_tool = tool({
   },
 });
 
+const DURATION_DEFAULT = 14;
+function clampDuration(d?: number): number {
+  const n = Math.round(Number(d ?? DURATION_DEFAULT));
+  return Math.min(90, Math.max(1, Number.isFinite(n) ? n : DURATION_DEFAULT));
+}
+function validUntilFor(days: number): string {
+  return new Date(Date.now() + days * 86400000).toISOString();
+}
+
 const propose_tool = tool({
   description:
-    "Propose a discount for a product. Computes a safe price (never below cost) and creates a PENDING action for the merchant to approve. Does NOT change the price and does NOT publish anything. Use alsoPost=false when the owner only wants the store-level price lowered WITHOUT a marketing post; use alsoPost=true (default) when they also want a promo post. The owner can still override this at approval time.",
+    "Propose a discount (offer) for a product. Computes a safe price (never below cost) and creates a PENDING action. On approval it ALWAYS publishes (price change + post/offer) — there is no price-only mode. Choose how long the offer stays valid via durationDays (1–90; default 14). Does NOT change or publish anything yet.",
   inputSchema: z.object({
     productId: z.string(),
     postText: z.string().optional(),
     platform: z.string().optional(),
-    alsoPost: z.boolean().optional(),
+    durationDays: z.number().int().min(1).max(90).optional(),
   }),
-  execute: async ({ productId, postText, platform, alsoPost }) => {
+  execute: async ({ productId, postText, platform, durationDays }) => {
     const p = getProduct(productId);
     if (!p) return { error: "product_not_found", productId };
 
@@ -149,12 +158,14 @@ const propose_tool = tool({
       `تخفيض ${proposal.discountPct}% على ${p.name.replace(/\s*#\d+\s*$/, "").trim()} — الآن ${proposal.newPrice} د.أ بدلاً من ${p.sellingPrice} د.أ!`;
 
     const ALLOWED = ["bluesky", "discord", "local"];
-    const chosenPlatform = (platform && ALLOWED.includes(platform)) ? platform : "bluesky";
+    const chosenPlatform = platform && ALLOWED.includes(platform) ? platform : "bluesky";
     const text = clampText(rawText, limitFor(chosenPlatform));
-    const publish = alsoPost !== false;
+    const dur = clampDuration(durationDays);
+    const validUntil = validUntilFor(dur);
 
     const action = createAction({
       id,
+      kind: "discount",
       productId: p.id,
       oldPrice: p.sellingPrice,
       newPrice: proposal.newPrice,
@@ -162,10 +173,11 @@ const propose_tool = tool({
       platform: chosenPlatform,
       postText: text,
       mediaPath: p.mediaAssetPath,
-      payloadJson: JSON.stringify({ publish }),
+      payloadJson: JSON.stringify({ durationDays: dur }),
+      validUntil,
       status: "pending",
     });
-    audit(id, "proposed", { productId: p.id, days, proposal, publish });
+    audit(id, "proposed", { productId: p.id, days, proposal, durationDays: dur });
 
     return {
       actionId: id,
@@ -174,20 +186,19 @@ const propose_tool = tool({
       oldPrice: p.sellingPrice,
       newPrice: proposal.newPrice,
       discountPct: proposal.discountPct,
+      durationDays: dur,
+      validUntil,
       platform: action?.platform,
       postText: text,
       status: "pending",
-      publish,
-      note: publish
-        ? "Pending human approval. The owner may approve the price ONLY, or price + publish. Nothing has changed yet."
-        : "Pending human approval. Proposed as a PRICE-ONLY change (no post). The owner can still choose to publish. Nothing has changed yet.",
+      note: "Pending human approval. On approval this ALWAYS publishes (price + offer/post). Nothing has changed yet.",
     };
   },
 });
 
 const propose_batch_tool = tool({
   description:
-    "Propose discounts for MULTIPLE products in one call (batch). Use this when the owner wants several items discounted at once. Computes safe prices (never below cost) and creates a PENDING action per product. Does NOT change prices or publish anything. Use alsoPost=false for store-level price changes only (no marketing posts); default true also prepares a promo post.",
+    "Propose discounts (offers) for MULTIPLE products in one call. Computes safe prices (never below cost) and creates a PENDING action per product. Each offer, on approval, ALWAYS publishes. Set durationDays once for all items (1–90; default 14). Does NOT change or publish anything yet.",
   inputSchema: z.object({
     items: z
       .array(
@@ -199,12 +210,13 @@ const propose_batch_tool = tool({
       .min(1)
       .max(20),
     platform: z.string().optional(),
-    alsoPost: z.boolean().optional(),
+    durationDays: z.number().int().min(1).max(90).optional(),
   }),
-  execute: async ({ items, platform, alsoPost }) => {
+  execute: async ({ items, platform, durationDays }) => {
     const ALLOWED = ["bluesky", "discord", "local"];
     const chosenPlatform = platform && ALLOWED.includes(platform) ? platform : "bluesky";
-    const publish = alsoPost !== false;
+    const dur = clampDuration(durationDays);
+    const validUntil = validUntilFor(dur);
     const results: any[] = [];
     for (const it of items) {
       const p = getProduct(it.productId);
@@ -226,6 +238,7 @@ const propose_batch_tool = tool({
       const text = clampText(rawText, limitFor(chosenPlatform));
       const action = createAction({
         id,
+        kind: "discount",
         productId: p.id,
         oldPrice: p.sellingPrice,
         newPrice: proposal.newPrice,
@@ -233,10 +246,11 @@ const propose_batch_tool = tool({
         platform: chosenPlatform,
         postText: text,
         mediaPath: p.mediaAssetPath,
-        payloadJson: JSON.stringify({ publish }),
+        payloadJson: JSON.stringify({ durationDays: dur }),
+        validUntil,
         status: "pending",
       });
-      audit(id, "proposed", { productId: p.id, days, proposal, publish });
+      audit(id, "proposed", { productId: p.id, days, proposal, durationDays: dur });
       results.push({
         actionId: id,
         productId: p.id,
@@ -244,17 +258,55 @@ const propose_batch_tool = tool({
         oldPrice: p.sellingPrice,
         newPrice: proposal.newPrice,
         discountPct: proposal.discountPct,
+        durationDays: dur,
+        validUntil,
         platform: action?.platform,
         status: "pending",
-        publish,
       });
     }
     return {
       created: results.filter((r) => r.actionId).length,
       failed: results.filter((r) => r.error).length,
+      durationDays: dur,
       results,
-      publish,
-      note: "All created discounts are PENDING human approval. The owner may approve the price ONLY, or price + publish. No price change or publish has happened yet.",
+      note: "All offers are PENDING approval. On approval each ALWAYS publishes (price + offer/post). Nothing has changed yet.",
+    };
+  },
+});
+
+const propose_post_tool = tool({
+  description:
+    "Propose a marketing POST for a product WITHOUT any price change (no offer/discount). Creates a PENDING action the owner approves before it is published. Use this when the owner wants to promote products but keep prices unchanged.",
+  inputSchema: z.object({
+    productId: z.string(),
+    postText: z.string(),
+    platform: z.string().optional(),
+  }),
+  execute: async ({ productId, postText, platform }) => {
+    const p = getProduct(productId);
+    if (!p) return { error: "product_not_found", productId };
+    const ALLOWED = ["bluesky", "discord", "local"];
+    const chosenPlatform = platform && ALLOWED.includes(platform) ? platform : "bluesky";
+    const text = clampText(postText, limitFor(chosenPlatform));
+    const id = newId("ACT");
+    const action = createAction({
+      id,
+      kind: "post",
+      productId: p.id,
+      platform: chosenPlatform,
+      postText: text,
+      mediaPath: p.mediaAssetPath,
+      status: "pending",
+    });
+    audit(id, "post_proposed", { productId: p.id });
+    return {
+      actionId: id,
+      productId: p.id,
+      productName: p.name,
+      platform: action?.platform,
+      postText: text,
+      status: "pending",
+      note: "Pending approval — publish only, NO price change. Nothing has been published yet.",
     };
   },
 });
@@ -547,6 +599,7 @@ export const agentTools = {
   generate_campaign: campaign_tool,
   propose_discount: propose_tool,
   propose_discounts: propose_batch_tool,
+  propose_post: propose_post_tool,
   list_inventory: list_tool,
   search_market: search_market_tool,
   research_product: research_product_tool,
