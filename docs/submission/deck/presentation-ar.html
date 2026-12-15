@@ -14,6 +14,8 @@
   body{background:var(--bg);color:var(--ink);
     font-family:"Noto Sans Arabic","Segoe UI","Carlito",Arial,sans-serif;
     overflow:hidden;}
+  bdi{unicode-bidi:isolate;}
+  .num,.stat .v,.pv{direction:ltr;unicode-bidi:isolate;}
 
   /* ---------- stage ---------- */
   .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 0%,#12203a,#070b12 70%);}
@@ -23,7 +25,7 @@
   .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s ease;
     display:flex;flex-direction:column;overflow:hidden;}
   .slide.active{opacity:1;visibility:visible;}
-  .pad{padding:5.4cqw 6cqw;display:flex;flex-direction:column;height:100%;position:relative;z-index:2;}
+  .pad{padding:5cqw 6cqw;display:flex;flex-direction:column;height:100%;position:relative;z-index:2;}
 
   /* ---------- typography ---------- */
   .kicker{font-family:"Montserrat","Carlito",sans-serif;font-weight:700;letter-spacing:.14em;
@@ -36,21 +38,14 @@
   .small{font-size:1.35cqw;line-height:1.6;color:var(--muted);}
   .big{font-size:3.1cqw;line-height:1.4;font-weight:800;color:var(--navy2);}
   b,strong{font-weight:800;color:inherit;}
-  .gold{color:var(--gold);}
-  .teal{color:var(--teal);}
-  ul{list-style:none;display:flex;flex-direction:column;gap:1.6cqw;}
-  ul li{position:relative;padding-inline-start:2.6cqw;font-size:2.05cqw;line-height:1.55;color:#243244;}
-  ul li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:.85cqw;height:.85cqw;
-    border-radius:50%;background:var(--gold);}
+  .gold{color:var(--gold);} .teal{color:var(--teal);}
 
   /* ---------- backgrounds ---------- */
   .bgimg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;}
   .scrim{position:absolute;inset:0;z-index:1;}
   .dark .scrim{background:linear-gradient(105deg,rgba(7,11,18,.94) 0%,rgba(9,16,30,.80) 48%,rgba(9,16,30,.42) 100%);}
-  .softscrim .scrim{background:linear-gradient(95deg,rgba(255,255,255,.96) 28%,rgba(255,255,255,.72) 60%,rgba(255,255,255,.15) 100%);}
   .dark{color:#eaf1fb;}
   .dark h1,.dark h2{color:#fff;}
-
   .covergrad{position:absolute;inset:0;background:
     radial-gradient(120% 90% at 85% 10%,rgba(11,107,122,.55),transparent 55%),
     linear-gradient(135deg,#0b1220 0%,#10224a 55%,#0b3b4a 100%);}
@@ -67,29 +62,25 @@
     font-size:1.6cqw;color:#9fb4cc;padding-top:3cqw;}
   .cover .meta b{color:#fff;}
 
-  /* ---------- stat grid ---------- */
-  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:2.4cqw;margin-top:auto;}
-  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:1.6cqw;
-    padding:2.4cqw 2.6cqw;backdrop-filter:blur(2px);}
-  .stat .v{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:5.4cqw;line-height:1;
-    color:#fff;}
-  .stat .v small{font-size:2.2cqw;font-weight:700;color:#8fd3dc;margin-inline-start:.4cqw;}
-  .stat .l{font-size:1.55cqw;line-height:1.45;color:#c7d3e5;margin-top:1cqw;}
+  /* ---------- problem panels (SVG illustrations) ---------- */
+  .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;margin-top:2.6cqw;flex:1;min-height:0;}
+  .panel{border:1px solid var(--line);border-radius:2cqw;background:#fff;padding:2.4cqw;
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6cqw;
+    box-shadow:0 10px 30px rgba(15,23,42,.07);}
+  .panel .pic{width:100%;display:flex;justify-content:center;margin-bottom:1cqw;}
+  .panel .pic svg{width:12cqw;height:12cqw;}
+  .panel .pt{font-size:1.9cqw;font-weight:800;color:var(--navy2);line-height:1.3;}
+  .panel .pv{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:4cqw;color:var(--gold);line-height:1;}
+  .panel .pl{font-size:1.35cqw;color:var(--muted);line-height:1.45;}
 
-  /* ---------- pipeline ---------- */
-  .pipe{display:flex;align-items:stretch;gap:0;margin-top:3cqw;}
-  .step{flex:1;background:#fff;border:1px solid var(--line);border-top:.5cqw solid var(--navy);
-    border-radius:1.4cqw;padding:2cqw 1.8cqw;display:flex;flex-direction:column;gap:.8cqw;min-width:0;}
-  .step .n{font-family:"Montserrat",sans-serif;font-weight:800;font-size:1.4cqw;color:#fff;
-    background:var(--navy);width:3cqw;height:3cqw;border-radius:.8cqw;display:flex;align-items:center;justify-content:center;}
-  .step .t{font-size:1.9cqw;font-weight:800;color:var(--navy2);line-height:1.25;}
-  .step .d{font-size:1.35cqw;color:#4a5a6a;line-height:1.4;}
-  .step.hum{border-top-color:var(--blue);background:#eaf1fb;}
-  .step.hum .n{background:var(--blue);}
-  .step.done{border-top-color:var(--green);background:#f0fdf4;}
-  .step.done .n{background:var(--green);}
-  .arrow{flex:none;width:2.6cqw;display:flex;align-items:center;justify-content:center;color:var(--gold);
-    font-size:2.4cqw;font-weight:800;}
+  /* ---------- cycle chart ---------- */
+  .cyclewrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:1cqw;}
+  .cyclewrap svg{width:100%;max-width:150cqw;height:auto;max-height:66cqh;}
+
+  /* ---------- mermaid ---------- */
+  .mmd{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:1cqw;}
+  .mmd .mermaid{max-width:100%;}
+  .mmd .mermaid svg{max-width:100%;height:auto;max-height:66cqh;}
 
   /* ---------- gate ---------- */
   .gate{display:grid;grid-template-columns:1fr auto 1fr;gap:2.4cqw;align-items:stretch;margin-top:2.6cqw;}
@@ -102,25 +93,13 @@
   .gbox .d{font-size:1.6cqw;color:#42526a;line-height:1.55;}
   .gmid{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:3.6cqw;font-weight:800;}
 
-  /* ---------- screen collage ---------- */
-  .shots{display:grid;gap:2cqw;margin-top:2.6cqw;}
-  .shots.hero{grid-template-columns:1.45fr 1fr;}
-  .shots .col{display:flex;flex-direction:column;gap:2cqw;}
-  .shot{border:1px solid var(--line);border-radius:1.2cqw;overflow:hidden;background:#fff;
-    box-shadow:0 8px 26px rgba(15,23,42,.12);flex:1;display:flex;flex-direction:column;}
-  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
-  .shot .cap{font-size:1.25cqw;color:var(--muted);font-weight:700;padding:.7cqw 1cqw;background:#fff;
-    border-top:1px solid var(--line);text-align:center;}
-  .shot.photo img{object-position:center;}
-
   /* ---------- chips ---------- */
   .chips{display:flex;flex-wrap:wrap;gap:1.4cqw;margin-top:2.4cqw;}
   .chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:1.1cqw 2.2cqw;
     font-size:1.75cqw;font-weight:700;color:var(--navy2);display:flex;align-items:center;gap:.9cqw;}
   .chip .dot{width:1.1cqw;height:1.1cqw;border-radius:50%;background:var(--gold);}
 
-  /* ---------- quote ---------- */
-  .quote{font-size:3.4cqw;line-height:1.4;font-weight:800;color:var(--navy2);}
+  .quote{font-size:3.2cqw;line-height:1.4;font-weight:800;color:var(--navy2);}
   .quote .mark{color:var(--gold);}
 
   /* ---------- footer brand ---------- */
@@ -136,7 +115,7 @@
     border-radius:10px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
   .nav button:hover{background:rgba(255,255,255,.20);}
   .counter{color:#c7d3e5;font-size:14px;font-weight:700;min-width:64px;text-align:center;
-    font-family:"Montserrat",sans-serif;}
+    font-family:"Montserrat",sans-serif;direction:ltr;}
   .bar{position:fixed;top:0;inset-inline:0;height:3px;background:rgba(255,255,255,.12);z-index:50;}
   .bar > i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#22d3ee);width:0;transition:width .3s;}
 
@@ -170,13 +149,13 @@
               <path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/>
             </svg>
           </div>
-          <div class="kicker on-dark">RoboCraft 2.0.0 · مسار 04 — المنشآت الصغيرة والمتوسطة</div>
+          <div class="kicker on-dark"><bdi>RoboCraft 2.0.0</bdi> · مسار <bdi>04</bdi> — المنشآت الصغيرة والمتوسطة</div>
         </div>
         <h1>مخزوني</h1>
         <div class="tagline">من بضاعة راكدة… إلى قرار واحد.</div>
         <div class="meta">
           <div>وكيل ذكي يدير مخزون المتجر الصغير — ويقف عند موافقتك.</div>
-          <div>فريق <b>Ultimate Team</b></div>
+          <div>فريق <b><bdi>Ultimate Team</bdi></b></div>
         </div>
       </div>
     </section>
@@ -197,97 +176,153 @@
           <div class="chip" style="background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#eaf1fb"><span class="dot"></span>رأس مال محبوس</div>
         </div>
       </div>
-      <div class="foot"><span>مخزوني · Makhzouni</span><span>RoboCraft 2.0.0</span></div>
+      <div class="foot"><span>مخزوني · Makhzouni</span><span><bdi>RoboCraft 2.0.0</bdi></span></div>
     </section>
 
-    <!-- ============ 3 · STATS ============ -->
-    <section class="slide dark">
-      <div class="covergrad"></div>
-      <div class="pad">
-        <div class="kicker on-dark">الحجم أكبر مما نتخيّل</div>
-        <h2 style="color:#fff;margin-top:1.2cqw;font-size:4.8cqw">البضاعة الراكدة ليست مشكلة صغيرة.</h2>
-        <div class="stats">
-          <div class="stat"><div class="v">38<small>%</small></div><div class="l">من مخزون المنشآت الصغيرة يُعدّ مخزوناً زائداً · Netstock 2024</div></div>
-          <div class="stat"><div class="v">×2</div><div class="l">تضاعُف نسبة المنشآت التي عندها ركود &gt;10% من 12% إلى 24% · Netstock 2026</div></div>
-          <div class="stat"><div class="v">77<small>%</small></div><div class="l">تعتمد على عروض يدوية لتصريف الراكد · Netstock 2026</div></div>
-          <div class="stat"><div class="v">56<small>%</small></div><div class="l">عندها ساعة أو أقل يومياً للتسويق · Constant Contact / Ascend2</div></div>
-        </div>
-        <div class="small" style="color:#7d90a6;margin-top:2.2cqw">المصادر: تقارير Netstock (2024/2026) و Constant Contact/Ascend2 (2024) — أرقام حقيقية، لا تقديرات.</div>
-      </div>
-    </section>
-
-    <!-- ============ 4 · WHY NOT DASHBOARDS ============ -->
-    <section class="slide softscrim">
-      <div class="bgimg" style="background-image:url('img/opt-pricetag.jpg')"></div>
-      <div class="scrim"></div>
-      <div class="pad">
-        <div class="kicker">الفجوة</div>
-        <h2 style="margin-top:1.2cqw;max-width:58%">المشكلة ليست الرؤية…<br/>المشكلة <span class="gold">التنفيذ.</span></h2>
-        <p class="body" style="max-width:56%;margin-top:1.8cqw">
-          لوحات المعلومات تعرض الراكد — لكن ما <b>تحدّد</b>، ولا <b>تسعّر</b>، ولا <b>تكتب الإعلان</b>، ولا <b>تنشر</b>.
-          الشغل يبقى على صاحب المتجر.
-        </p>
-        <div style="margin-top:2cqw;max-width:56%">
-          <ul>
-            <li>تحديد المنتجات الراكدة ومراجعتها يدوياً</li>
-            <li>تسعير آمن لا ينزل عن التكلفة</li>
-            <li>كتابة محتوى تسويقي جاذب</li>
-            <li>النشر على القنوات ومتابعة النتائج</li>
-          </ul>
-        </div>
-        <div class="foot"><span>مخزوني · Makhzouni</span><span>هنا يبدأ دور الوكيل</span></div>
-      </div>
-    </section>
-
-    <!-- ============ 5 · SOLUTION ============ -->
-    <section class="slide dark">
-      <div class="covergrad"></div>
-      <div class="pad">
-        <div class="kicker on-dark">الحل</div>
-        <h2 style="color:#fff;margin-top:1.2cqw;font-size:5cqw">مخزوني — وكيل… مو دشبورد.</h2>
-        <p class="sub" style="color:#dbe6f3;max-width:74%;margin-top:1.6cqw">
-          وكيل ذكي يستلم <b>هدفاً</b> من صاحب المتجر، يخطّط خطواته بنفسه، ينادي أدوات حقيقية،
-          ويقترح إجراءً — ثم <b>يتوقّف عند موافقة صاحب المتجر</b> قبل أي تغيير.
-        </p>
-        <div class="chips" style="margin-top:3cqw">
-          <div class="chip"><span class="dot"></span>تصريف البضاعة الراكدة</div>
-          <div class="chip"><span class="dot"></span>توريد ذكي من الويب</div>
-          <div class="chip"><span class="dot"></span>تشغيل المتجر بالسكنر</div>
-          <div class="chip"><span class="dot"></span>تسويق ونشر فعلي</div>
-          <div class="chip"><span class="dot"></span>تصدير Excel للمحاسبة</div>
-        </div>
-        <div style="margin-top:auto" class="small" style="color:#7d90a6">هدف واحد ← خطوات وأدوات يختارها الوكيل بنفسه ← موافقتك ← تنفيذ حقيقي.</div>
-      </div>
-    </section>
-
-    <!-- ============ 6 · HOW IT WORKS ============ -->
+    <!-- ============ 3 · PROBLEM ILLUSTRATED + NUMBERS ============ -->
     <section class="slide">
       <div class="pad">
-        <div class="kicker">كيف يشتغل؟</div>
-        <h2 style="margin-top:1.2cqw">دورة عمل واحدة، واضحة.</h2>
-        <div class="pipe">
-          <div class="step"><div class="n">١</div><div class="t">الهدف</div><div class="d">صاحب المتجر يكتب ما يريد بكلمات بسيطة.</div></div>
-          <div class="arrow">◀</div>
-          <div class="step"><div class="n">٢</div><div class="t">تخطيط ذاتي</div><div class="d">الوكيل يختار الخطوات والأدوات لحظة التشغيل.</div></div>
-          <div class="arrow">◀</div>
-          <div class="step"><div class="n">٣</div><div class="t">أدوات حقيقية</div><div class="d">قاعدة البيانات · نموذج يقرأ الصور · بحث ويب حي.</div></div>
-          <div class="arrow">◀</div>
-          <div class="step hum"><div class="n">٤</div><div class="t">اقتراح</div><div class="d">إجراء «قيد الانتظار» — لا تنفيذ.</div></div>
-          <div class="arrow">◀</div>
-          <div class="step done"><div class="n">٥</div><div class="t">موافقة + تنفيذ</div><div class="d">تحديث سعر / نشر / إضافة منتج فعلياً.</div></div>
+        <div class="kicker">المشكلة بالأرقام والصور</div>
+        <h2 style="margin-top:1cqw;font-size:4cqw">البضاعة الراكدة تستهلك وقت البائع ورأس ماله.</h2>
+        <div class="panels">
+          <div class="panel">
+            <div class="pic">
+              <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <rect x="20" y="60" width="62" height="26" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4"/>
+                <rect x="28" y="41" width="62" height="26" rx="4" fill="#dbeafe" stroke="#0284c7" stroke-width="2.4"/>
+                <rect x="36" y="22" width="62" height="26" rx="4" fill="#bfdbfe" stroke="#0284c7" stroke-width="2.4"/>
+                <line x1="20" y1="73" x2="82" y2="73" stroke="#0284c7" stroke-width="2" opacity=".45"/>
+                <line x1="46" y1="22" x2="46" y2="48" stroke="#0284c7" stroke-width="2" opacity=".45"/>
+              </svg>
+            </div>
+            <div class="pt">بضاعة راكدة لا تتحرّك</div>
+            <div class="pv"><bdi>38%</bdi></div>
+            <div class="pl">من مخزون المنشآت الصغيرة زائد · <bdi>Netstock 2024</bdi></div>
+          </div>
+
+          <div class="panel">
+            <div class="pic">
+              <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="50" cy="40" r="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.4"/>
+                <path d="M28 100c0-17 10-28 22-28s22 11 22 28" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.4"/>
+                <circle cx="94" cy="32" r="15" fill="#fff7ed" stroke="#ea580c" stroke-width="2.4"/>
+                <path d="M94 23v9l6 4" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="pt">وقت ومهارة محدودة للتسويق</div>
+            <div class="pv"><bdi>56%</bdi></div>
+            <div class="pl">عندها ساعة أو أقل يومياً · <bdi>Constant Contact</bdi></div>
+          </div>
+
+          <div class="panel">
+            <div class="pic">
+              <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <rect x="40" y="52" width="42" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>
+                <path d="M49 52v-8a12 12 0 0 1 24 0v8" stroke="#dc2626" stroke-width="2.4"/>
+                <circle cx="61" cy="68" r="4" fill="#dc2626"/>
+                <ellipse cx="34" cy="102" rx="15" ry="5.5" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.2"/>
+                <ellipse cx="46" cy="97" rx="15" ry="5.5" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>
+              </svg>
+            </div>
+            <div class="pt">رأس مال محبوس يزداد</div>
+            <div class="pv"><bdi>×2</bdi></div>
+            <div class="pl">تضاعُف الركود من <bdi>12%</bdi> إلى <bdi>24%</bdi> · <bdi>Netstock 2026</bdi></div>
+          </div>
         </div>
-        <div style="margin-top:2.6cqw;display:flex;gap:2.4cqw;align-items:center">
-          <div class="big" style="font-size:2.4cqw">الوكيل يقرّر <span class="teal">ماذا يفعل</span> — وأنت تقرّر <span class="gold">ماذا يُنفَّذ</span>.</div>
-        </div>
-        <div class="foot"><span>مخزوني · Makhzouni</span><span>استقلالية + تحكّم</span></div>
+        <div class="small" style="margin-top:1.6cqw;text-align:center">المصادر: <bdi>Netstock (2024/2026)</bdi> · <bdi>Constant Contact / Ascend2 (2024)</bdi> — أرقام حقيقية، لا تقديرات.</div>
       </div>
+      <div class="foot"><span>مخزوني · Makhzouni</span><span>المشكلة</span></div>
     </section>
 
-    <!-- ============ 7 · APPROVAL GATE ============ -->
+    <!-- ============ 4 · COMMERCE CYCLE (SVG) ============ -->
+    <section class="slide">
+      <div class="pad" style="padding-bottom:3cqw">
+        <div class="kicker">أين يدخل مخزوني؟</div>
+        <h2 style="margin-top:.8cqw;font-size:4.1cqw">يغطّي دورة التجارة… من الاستيراد إلى التسويق.</h2>
+        <div class="cyclewrap">
+          <svg viewBox="0 0 760 430" aria-label="دورة التجارة">
+            <defs>
+              <marker id="arr" markerWidth="12" markerHeight="12" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M1,1 L8,5 L1,9" fill="none" stroke="#123a5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+
+            <!-- center badge -->
+            <circle cx="380" cy="215" r="66" fill="#0d2c45"/>
+            <text x="380" y="208" text-anchor="middle" fill="#fff" font-family="Noto Sans Arabic, Carlito" font-weight="800" font-size="26">مخزوني</text>
+            <text x="380" y="234" text-anchor="middle" fill="#8fd3dc" font-family="Noto Sans Arabic, Carlito" font-size="15">يدير الدورة كاملة</text>
+
+            <!-- TL: import -->
+            <g>
+              <rect x="40" y="40" width="220" height="96" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+              <circle cx="66" cy="66" r="14" fill="#0284c7"/><text x="66" y="71" text-anchor="middle" fill="#fff" font-family="Carlito" font-weight="700" font-size="15">١</text>
+              <text x="150" y="84" text-anchor="middle" fill="#0b1526" font-family="Noto Sans Arabic, Carlito" font-weight="800" font-size="19">استيراد البضاعة</text>
+              <text x="150" y="108" text-anchor="middle" fill="#3f5d75" font-family="Noto Sans Arabic, Carlito" font-size="14">اختيار ما نشتريه</text>
+            </g>
+            <!-- TR: inventory -->
+            <g>
+              <rect x="500" y="40" width="220" height="96" rx="16" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+              <circle cx="526" cy="66" r="14" fill="#0d9488"/><text x="526" y="71" text-anchor="middle" fill="#fff" font-family="Carlito" font-weight="700" font-size="15">٢</text>
+              <text x="610" y="84" text-anchor="middle" fill="#0b1526" font-family="Noto Sans Arabic, Carlito" font-weight="800" font-size="19">إدارة المخزون</text>
+              <text x="610" y="108" text-anchor="middle" fill="#3f5d75" font-family="Noto Sans Arabic, Carlito" font-size="14">كميات وركود</text>
+            </g>
+            <!-- BR: offers -->
+            <g>
+              <rect x="500" y="296" width="220" height="96" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+              <circle cx="526" cy="322" r="14" fill="#d97706"/><text x="526" y="327" text-anchor="middle" fill="#fff" font-family="Carlito" font-weight="700" font-size="15">٣</text>
+              <text x="610" y="340" text-anchor="middle" fill="#0b1526" font-family="Noto Sans Arabic, Carlito" font-weight="800" font-size="19">العروض والتسعير</text>
+              <text x="610" y="364" text-anchor="middle" fill="#3f5d75" font-family="Noto Sans Arabic, Carlito" font-size="14">خصم آمن فوق التكلفة</text>
+            </g>
+            <!-- BL: marketing -->
+            <g>
+              <rect x="40" y="296" width="220" height="96" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+              <circle cx="66" cy="322" r="14" fill="#7c3aed"/><text x="66" y="327" text-anchor="middle" fill="#fff" font-family="Carlito" font-weight="700" font-size="15">٤</text>
+              <text x="150" y="340" text-anchor="middle" fill="#0b1526" font-family="Noto Sans Arabic, Carlito" font-weight="800" font-size="19">التسويق والنشر</text>
+              <text x="150" y="364" text-anchor="middle" fill="#3f5d75" font-family="Noto Sans Arabic, Carlito" font-size="14">إعلان فعلي + موافقة</text>
+            </g>
+            <!-- arrows clockwise -->
+            <line x1="266" y1="88" x2="494" y2="88" stroke="#123a5a" stroke-width="3" marker-end="url(#arr)"/>
+            <line x1="610" y1="140" x2="610" y2="290" stroke="#123a5a" stroke-width="3" marker-end="url(#arr)"/>
+            <line x1="494" y1="344" x2="266" y2="344" stroke="#123a5a" stroke-width="3" marker-end="url(#arr)"/>
+            <line x1="150" y1="290" x2="150" y2="140" stroke="#123a5a" stroke-width="3" marker-end="url(#arr)"/>
+          </svg>
+        </div>
+        <div class="big" style="text-align:center;font-size:2.35cqw">وكيل واحد يربط الحلقات — ويقف عند موافقتك قبل كل خطوة حقيقية.</div>
+      </div>
+      <div class="foot"><span>مخزوني · Makhzouni</span><span>دورة التجارة</span></div>
+    </section>
+
+    <!-- ============ 5 · HOW IT WORKS (MERMAID) ============ -->
+    <section class="slide">
+      <div class="pad" style="padding-bottom:3cqw">
+        <div class="kicker">كيف يحلّ مخزوني المشكلة؟</div>
+        <h2 style="margin-top:.8cqw;font-size:4cqw">من هدف بسيط… إلى نتيجة حقيقية.</h2>
+        <div class="mmd">
+          <div class="mermaid">
+flowchart TD
+  A["١ · صاحب المتجر يعطي هدفاً"] --> B["٢ · الوكيل يخطّط<br/>ويستخدم أدوات حقيقية"]
+  B --> D{"٣ · يقترح عرضاً<br/>أو منشوراً"}
+  D --> E["٤ · موافقة صاحب المتجر"]
+  E --> F["٥ · تنفيذ حقيقي<br/>سعر · نشر · إضافة منتج"]
+  F -.->|"نتيجة قابلة للتحقق"| A
+
+  classDef start fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0b1526;
+  classDef plan fill:#f0fdfa,stroke:#0d9488,stroke-width:2px,color:#0b1526;
+  classDef dec fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#0b1526;
+  classDef hum fill:#e0e7ff,stroke:#4f46e5,stroke-width:2px,color:#1e1b4b;
+  classDef exec fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
+  class A start; class B plan; class D dec; class E hum; class F exec;
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>مخزوني · Makhzouni</span><span>استقلالية + تحكّم</span></div>
+    </section>
+
+    <!-- ============ 6 · APPROVAL GATE ============ -->
     <section class="slide">
       <div class="pad">
         <div class="kicker">جوهر النظام</div>
-        <h2 style="margin-top:1.2cqw">بوّابة الموافقة — <span class="teal">Human-in-the-loop</span></h2>
+        <h2 style="margin-top:1.2cqw">بوّابة الموافقة — <span class="teal"><bdi>Human-in-the-loop</bdi></span></h2>
         <p class="body" style="max-width:80%;margin-top:1.4cqw">الوكيل <b>لا يستطيع</b> تغيير سعر، ولا نشر، ولا إضافة منتج. يستطيع فقط أن <b>يقترح</b>.</p>
         <div class="gate">
           <div class="gbox"><div class="h">الوكيل يقترح</div><div class="d">إجراء «قيد الانتظار»: المنتج، السعر القديم ← الجديد، نص الإعلان، الصورة. لا كتابة في القاعدة.</div></div>
@@ -300,75 +335,7 @@
       </div>
     </section>
 
-    <!-- ============ 8 · COST FLOOR ============ -->
-    <section class="slide softscrim">
-      <div class="bgimg" style="background-image:url('img/opt-barcode.jpg')"></div>
-      <div class="scrim"></div>
-      <div class="pad">
-        <div class="kicker">حماية مدمجة</div>
-        <h2 style="margin-top:1.2cqw;max-width:60%">السعر لا ينزل <span class="gold">تحت التكلفة.</span> أبداً.</h2>
-        <p class="body" style="max-width:58%;margin-top:1.6cqw">
-          الخصم يُحسب حسب عمر الركود، ثم يُقيَّد بـ<b>أرضية التكلفة</b> — ويُفحَص مرتين:
-          داخل الأداة، ثم مرة أخرى لحظة الموافقة. لا مسار يبيع بخسارة.
-        </p>
-        <div style="margin-top:2cqw;display:flex;gap:1.6cqw;max-width:60%">
-          <div class="chip"><span class="dot"></span>‏≥45 يوم ← 10%</div>
-          <div class="chip"><span class="dot"></span>‏≥76 يوم ← 20%</div>
-          <div class="chip"><span class="dot"></span>‏≥121 يوم ← 30%</div>
-        </div>
-        <div class="small" style="margin-top:1.6cqw;max-width:58%">ونص الإعلان يُقصّ لكل منصّة حسب حدّها (Bluesky 300 حرفاً) من غير قطع الكلمة.</div>
-        <div class="foot"><span>مخزوني · Makhzouni</span><span>لا بيع بخسارة</span></div>
-      </div>
-    </section>
-
-    <!-- ============ 9 · PRODUCT 1 ============ -->
-    <section class="slide">
-      <div class="pad" style="padding-bottom:2.6cqw">
-        <div class="kicker">داخل المنتج</div>
-        <h2 style="margin-top:.8cqw;font-size:3.8cqw">لوحة القرار والمخزون</h2>
-        <div class="shots hero" style="flex:1;min-height:0">
-          <div class="shot"><img src="img/opt-shot-dashboard.jpg" alt="لوحة القرار"/><div class="cap">النظرة العامة — أرقام حقيقية من القاعدة</div></div>
-          <div class="col">
-            <div class="shot"><img src="img/opt-shot-inventory.jpg" alt="المخزون"/><div class="cap">المخزون — فلترة «راكد فقط»</div></div>
-            <div class="shot"><img src="img/opt-shot-posts.jpg" alt="المنشورات"/><div class="cap">المنشورات — قيد الانتظار والمنشور</div></div>
-          </div>
-        </div>
-      </div>
-      <div class="foot"><span>مخزوني · Makhzouni</span><span>لقطات من التطبيق الحقيقي</span></div>
-    </section>
-
-    <!-- ============ 10 · PRODUCT 2 ============ -->
-    <section class="slide">
-      <div class="pad" style="padding-bottom:2.6cqw">
-        <div class="kicker">داخل المنتج</div>
-        <h2 style="margin-top:.8cqw;font-size:3.8cqw">الوكيل… والموافقة</h2>
-        <div class="shots hero" style="flex:1;min-height:0">
-          <div class="shot"><img src="img/opt-shot-agent.jpg" alt="الوكيل"/><div class="cap">الوكيل — خطوات وأدوات حيّة، خطوة بخطوة</div></div>
-          <div class="col">
-            <div class="shot"><img src="img/opt-shot-approvals.jpg" alt="الموافقات"/><div class="cap">الموافقات — القرار النهائي للبائع</div></div>
-            <div class="shot"><img src="img/opt-shot-scan.jpg" alt="الماسح"/><div class="cap">الماسح — كاميرا الجوال ← بيع فوري</div></div>
-          </div>
-        </div>
-      </div>
-      <div class="foot"><span>مخزوني · Makhzouni</span><span>لقطات من التطبيق الحقيقي</span></div>
-    </section>
-
-    <!-- ============ 11 · SAFETY ============ -->
-    <section class="slide">
-      <div class="pad">
-        <div class="kicker">الثقة</div>
-        <h2 style="margin-top:1.2cqw">بيانات آمنة… وشفافية كاملة.</h2>
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:2cqw;margin-top:2.6cqw">
-          <div class="gbox" style="background:var(--soft)"><div class="h">بيانات تركيبية</div><div class="d">‏200 منتج من صنعنا + صور مجانية الترخيص — <b>صفر بيانات شخصية</b>.</div></div>
-          <div class="gbox" style="background:var(--soft)"><div class="h">مفاتيح خارج الكود</div><div class="d">كل المفاتيح في ملف بيئة محمي أو إعدادات معقّمة — لا مفاتيح في المستودع.</div></div>
-          <div class="gbox" style="background:var(--soft)"><div class="h">مصادر علنية</div><div class="d">البحث الحي يقرأ مصادر عامة فقط، وكل اقتراح يحمل رابطه للتحقق.</div></div>
-          <div class="gbox" style="background:var(--soft)"><div class="h">كل خطوة مسجّلة</div><div class="d">سجل تدقيق لكل اقتراح/اعتماد/رفض — قابل للتتبّع.</div></div>
-        </div>
-        <div class="foot"><span>مخزوني · Makhzouni</span><span>مصمّم لمتطلبات المسابقة</span></div>
-      </div>
-    </section>
-
-    <!-- ============ 12 · IMPACT + CLOSE ============ -->
+    <!-- ============ 7 · IMPACT + TRANSITION ============ -->
     <section class="slide dark">
       <div class="covergrad"></div>
       <div class="pad" style="justify-content:center">
@@ -382,13 +349,11 @@
           <div class="chip" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#eaf1fb">أثر حقيقي قابل للتحقق</div>
           <div class="chip" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#eaf1fb">قرار دائماً بيد الإنسان</div>
         </div>
-        <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end">
-          <div>
-            <div style="font-size:2.4cqw;font-weight:800;color:#fff">شكراً — ونتشوّق لعرضه أمامكم.</div>
-            <div class="small" style="color:#8fd3dc;margin-top:.6cqw">makhzouni.mawqi3k.com &nbsp;·&nbsp; github.com/saleem-mr/makhzouni</div>
-          </div>
-          <div class="small" style="color:#7d90a6;text-align:left">فريق Ultimate Team · مسار 04<br/><span style="font-size:.9em;opacity:.8">صور الخلفية: Wikimedia Commons (CC) — انظر CREDITS.txt</span></div>
+        <div style="margin-top:auto">
+          <div style="font-size:3cqw;font-weight:800;color:#fff">والآن… ننتقل إلى الموقع لنراه يعمل مباشرة.</div>
+          <div class="small" style="color:#8fd3dc;margin-top:.8cqw"><bdi>makhzouni.mawqi3k.com</bdi></div>
         </div>
+        <div class="foot"><span>مخزوني · Makhzouni</span><span>فريق <bdi>Ultimate Team</bdi> · مسار <bdi>04</bdi></span></div>
       </div>
     </section>
 
@@ -397,16 +362,23 @@
 
 <div class="nav">
   <button id="prev">‹ السابق</button>
-  <span class="counter" id="counter">1 / 12</span>
+  <span class="counter" id="counter">1 / 7</span>
   <button id="next">التالي ›</button>
 </div>
 
+<script src="mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:true,securityLevel:"loose",theme:"base",
+  themeVariables:{fontFamily:"Noto Sans Arabic, Carlito, sans-serif",fontSize:"17px",lineColor:"#123a5a",primaryColor:"#ffffff",primaryBorderColor:"#123a5a",primaryTextColor:"#0b1526"},
+  flowchart:{curve:"basis",nodeSpacing:34,rankSpacing:44,htmlLabels:true,padding:14}});
+</script>
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var i=0, n=slides.length;
   var counter=document.getElementById('counter');
   var bar=document.getElementById('bar');
+  counter.textContent='1 / '+n;
   function show(k){
     i=Math.max(0,Math.min(n-1,k));
     slides.forEach(function(s,idx){ s.classList.toggle('active', idx===i); });
@@ -423,7 +395,6 @@
     else if(e.key==='End'){ show(n-1); }
     else if(e.key==='f'||e.key==='F'){ if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();} else {document.exitFullscreen&&document.exitFullscreen();} }
   });
-  // touch swipe
   var x0=null;
   document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
   document.addEventListener('touchend',function(e){

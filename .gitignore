@@ -60,3 +60,4 @@ plan.md
 # documentation build artifacts (vendored)
 docs/manual/mermaid.min.js
 docs/submission/mermaid.min.js
+docs/submission/deck/mermaid.min.js
