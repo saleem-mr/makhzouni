@@ -1,0 +1,19 @@
+Image credits — Makhzouni presentation (docs/submission/deck/img)
+
+Background photos (used in slides):
+- opt-empty.jpg      "20200315 01 Empty store shelves (50793464361).jpg"
+                     Author: David Wilson (Oak Park, Illinois, USA) — License: CC BY 2.0
+                     Source: https://commons.wikimedia.org/wiki/File:20200315_01_Empty_store_shelves_(50793464361).jpg
+- opt-shop.jpg       "A grocery store bus in western Finland (interior 1).jpg"
+                     Author: Veikk0.ma — License: CC BY-SA 4.0
+                     Source: https://commons.wikimedia.org/wiki/File:A_grocery_store_bus_in_western_Finland_(interior_1).jpg
+- opt-barcode.jpg    "Smartphone Bar Code Scanner.jpg"
+                     Author: Intel Free Press — License: CC BY-SA 2.0
+                     Source: https://commons.wikimedia.org/wiki/File:Smartphone_Bar_Code_Scanner.jpg
+- opt-pricetag.jpg   "011 Screws and bolts in OBI hardware store home improvement retail store in Poland.jpg"
+                     Author: Marek Ślusarczyk (Tupungato) — License: CC BY 3.0
+                     Source: https://commons.wikimedia.org/wiki/File:011_Screws_and_bolts_in_OBI_hardware_store_home_improvement_retail_store_in_Poland.jpg
+
+App screenshots (opt-shot-*.jpg): own work — captured from the live prototype (makhzouni.mawqi3k.com).
+
+Note: opt-*.jpg are resized/compressed versions of the originals above.
