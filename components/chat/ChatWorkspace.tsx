@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Plus, Send, Loader2, MessageSquare, Trash2, Sparkles, PanelLeftClose, PanelLeft, Square, ShieldCheck } from "lucide-react";
-import { MessageList, buildPendingNotice, type ChatMessage } from "./MessageList";
+import { MessageList, type ChatMessage } from "./MessageList";
 import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Field";
 import { cn } from "@/lib/utils";
@@ -41,6 +41,18 @@ export function ChatWorkspace({
   const [sidebarOpen, setSidebarOpen] = React.useState(true);
   const abortRef = React.useRef<AbortController | null>(null);
   const seeded = React.useRef(false);
+  const [pendingIds, setPendingIds] = React.useState<Set<string> | null>(null);
+  const sigRef = React.useRef<string>("");
+
+  const signature = (msgs: ChatMessage[]) => msgs.map((m) => `${m.id}:${m.detail?.status || ""}:${(m.text || "").length}`).join("|");
+
+  const fetchPending = React.useCallback(async () => {
+    try {
+      const r = await fetch("/api/actions?status=pending", { cache: "no-store" });
+      const d = await r.json();
+      setPendingIds(new Set((d.actions || []).map((a: any) => a.id)));
+    } catch {}
+  }, []);
 
   const suggestions = [
     { text: t("chat.suggestion1"), hint: t("chat.suggestion1Hint") },
@@ -66,6 +78,7 @@ export function ChatWorkspace({
       }
       const d = await r.json();
       setMessages(d.messages || []);
+      sigRef.current = signature(d.messages || []);
     } finally {
       setLoadingConv(false);
     }
@@ -82,6 +95,7 @@ export function ChatWorkspace({
         setActiveId(d.conversation.id);
         router.replace(`/run?c=${d.conversation.id}`);
         setGoal(t("chat.productGoal", { id: initialProductId }));
+        await fetchPending();
         return;
       }
       const initial = initialConversationId && list.find((c) => c.id === initialConversationId);
@@ -90,6 +104,7 @@ export function ChatWorkspace({
         setActiveId(target.id);
         await loadMessages(target.id);
       }
+      await fetchPending();
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -121,6 +136,48 @@ export function ChatWorkspace({
       if (next) await loadMessages(next.id);
       else setMessages([]);
     }
+  }
+
+  // Live sync: poll the active conversation while idle so a run started elsewhere
+  // (dashboard chat / another tab) shows up here live without a reload.
+  React.useEffect(() => {
+    if (!activeId || loading) return;
+    let tick = 0;
+    const id = setInterval(async () => {
+      if (document.visibilityState !== "visible") return;
+      tick++;
+      try {
+        const r = await fetch(`/api/conversations/${activeId}`, { cache: "no-store" });
+        if (!r.ok) return;
+        const d = await r.json();
+        const msgs = d.messages || [];
+        if (signature(msgs) !== sigRef.current) {
+          sigRef.current = signature(msgs);
+          setMessages(msgs);
+        }
+        if (tick % 3 === 0) fetchPending();
+      } catch {}
+    }, 1300);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeId, loading]);
+
+  async function deleteMessage(messageId: string) {
+    if (!activeId) return;
+    if (!confirm(t("chat.deleteMessageConfirm"))) return;
+    await fetch(`/api/conversations/${activeId}/messages/${messageId}`, { method: "DELETE" });
+    await loadMessages(activeId);
+    await fetchPending();
+  }
+
+  async function editMessage(messageId: string, text: string) {
+    if (!activeId) return;
+    await fetch(`/api/conversations/${activeId}/messages/${messageId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+    });
+    await loadMessages(activeId);
   }
 
   async function send(text: string) {
@@ -204,6 +261,7 @@ export function ChatWorkspace({
 
       await loadMessages(convId!);
       await loadConvs();
+      await fetchPending();
     } catch (e: any) {
       if (e?.name !== "AbortError") {
         const msg = e?.message || String(e);
@@ -215,7 +273,6 @@ export function ChatWorkspace({
     }
   }
 
-  const pendingNotice = buildPendingNotice(messages, t);
   const active = convs.find((c) => c.id === activeId);
 
   return (
@@ -310,7 +367,7 @@ export function ChatWorkspace({
               </div>
             </div>
           ) : (
-            <MessageList messages={pendingNotice ? [...messages, pendingNotice] : messages} loading={loading} />
+            <MessageList messages={messages} loading={loading} pendingIds={pendingIds} onDelete={deleteMessage} onEdit={editMessage} />
           )}
         </div>
 

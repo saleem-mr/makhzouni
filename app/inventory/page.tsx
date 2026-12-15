@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Plus, Search, LayoutGrid, List, Pencil, Trash2, Sparkles, ArrowUpDown, Loader2, Package, Boxes, ScanLine } from "lucide-react";
+import { Plus, Search, LayoutGrid, List, Pencil, Trash2, Sparkles, ArrowUpDown, Loader2, Package, Boxes, ScanLine, Download } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input, Select } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
@@ -121,6 +121,9 @@ export default function InventoryPage() {
           <p className="mt-1.5 text-sm text-muted">{t("inventory.subtitle", { count: num(total, lang) })}</p>
         </div>
         <div className="flex items-center gap-2">
+          <a href="/api/export/inventory" className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-bold text-ink shadow-sm transition hover:border-primary/40">
+            <Download size={16} /> {t("inventory.exportExcel")}
+          </a>
           <Link href="/scan" className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-bold text-ink shadow-sm transition hover:border-primary/40">
             <ScanLine size={16} /> {t("nav.scan")}
           </Link>

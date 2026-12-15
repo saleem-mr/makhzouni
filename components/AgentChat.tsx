@@ -3,14 +3,16 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bot, Send, Loader2, Sparkles, History, Plus, Square } from "lucide-react";
+import { Bot, Send, Sparkles, History, Plus, Square } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Field";
-import { MessageList, buildPendingNotice, type ChatMessage } from "@/components/chat/MessageList";
+import { MessageList, type ChatMessage } from "@/components/chat/MessageList";
 import { useLanguage } from "@/components/LanguageProvider";
 
 let tmp = 0;
 const localId = (p: string) => `${p}-dash-${Date.now()}-${tmp++}`;
+
+const signature = (msgs: ChatMessage[]) => msgs.map((m) => `${m.id}:${m.detail?.status || ""}:${(m.text || "").length}`).join("|");
 
 export function AgentChat({ compact }: { compact?: boolean }) {
   const router = useRouter();
@@ -20,9 +22,21 @@ export function AgentChat({ compact }: { compact?: boolean }) {
   const [goal, setGoal] = React.useState("");
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [pendingIds, setPendingIds] = React.useState<Set<string> | null>(null);
   const abortRef = React.useRef<AbortController | null>(null);
+  const sigRef = React.useRef<string>("");
 
   const suggestions = [t("agentChat.suggestion1"), t("agentChat.suggestion2"), t("agentChat.suggestion3")];
+
+  const fetchPending = React.useCallback(async () => {
+    try {
+      const r = await fetch("/api/actions?status=pending", { cache: "no-store" });
+      const d = await r.json();
+      setPendingIds(new Set((d.actions || []).map((a: any) => a.id)));
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   const loadMessages = React.useCallback(async (id: string) => {
     const r = await fetch(`/api/conversations/${id}`, { cache: "no-store" });
@@ -31,7 +45,9 @@ export function AgentChat({ compact }: { compact?: boolean }) {
       return;
     }
     const d = await r.json();
-    setMessages(d.messages || []);
+    const msgs = d.messages || [];
+    setMessages(msgs);
+    sigRef.current = signature(msgs);
   }, []);
 
   React.useEffect(() => {
@@ -43,10 +59,65 @@ export function AgentChat({ compact }: { compact?: boolean }) {
         setConvId(first.id);
         await loadMessages(first.id);
       }
+      await fetchPending();
     })();
-  }, [loadMessages]);
+  }, [loadMessages, fetchPending]);
+
+  // Live sync: while idle, poll the conversation so runs started on the full /run page
+  // (or another tab) appear here live — no reload needed.
+  React.useEffect(() => {
+    if (!convId || loading) return;
+    let tick = 0;
+    const id = setInterval(async () => {
+      if (document.visibilityState !== "visible") return;
+      tick++;
+      try {
+        const r = await fetch(`/api/conversations/${convId}`, { cache: "no-store" });
+        if (!r.ok) return;
+        const d = await r.json();
+        const msgs = d.messages || [];
+        if (signature(msgs) !== sigRef.current) {
+          sigRef.current = signature(msgs);
+          setMessages(msgs);
+        }
+        if (tick % 3 === 0) fetchPending();
+      } catch {
+        /* ignore */
+      }
+    }, 1300);
+    return () => clearInterval(id);
+  }, [convId, loading, fetchPending]);
 
   const toolKey = (id: string) => `tool-${id}`;
+
+  async function newConversation() {
+    if (loading) return;
+    const r = await fetch("/api/conversations", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    const d = await r.json();
+    setConvId(d.conversation.id);
+    setMessages([]);
+    sigRef.current = "";
+    setError(null);
+    setGoal("");
+  }
+
+  async function deleteMessage(messageId: string) {
+    if (!convId) return;
+    if (!confirm(t("chat.deleteMessageConfirm"))) return;
+    await fetch(`/api/conversations/${convId}/messages/${messageId}`, { method: "DELETE" });
+    await loadMessages(convId);
+    await fetchPending();
+  }
+
+  async function editMessage(messageId: string, text: string) {
+    if (!convId) return;
+    await fetch(`/api/conversations/${convId}/messages/${messageId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+    });
+    await loadMessages(convId);
+  }
 
   async function send(text: string) {
     const g = text.trim();
@@ -110,6 +181,7 @@ export function AgentChat({ compact }: { compact?: boolean }) {
       }
       if (buf.trim()) try { handle(JSON.parse(buf.trim())); } catch {}
       await loadMessages(id!);
+      await fetchPending();
     } catch (e: any) {
       if (e?.name !== "AbortError") {
         const msg = e?.message || String(e);
@@ -121,8 +193,6 @@ export function AgentChat({ compact }: { compact?: boolean }) {
     }
   }
 
-  const pendingNotice = buildPendingNotice(messages, t);
-
   return (
     <div className={compact ? "card flex h-[580px] flex-col overflow-hidden" : "flex h-full flex-col overflow-hidden"}>
       <div className="flex items-center gap-2.5 border-b border-border bg-white/70 px-4 py-3">
@@ -133,7 +203,16 @@ export function AgentChat({ compact }: { compact?: boolean }) {
           <div className="text-sm font-extrabold text-ink">{t("agentChat.title")}</div>
           <div className="text-xs text-muted">{t("agentChat.subtitle")}</div>
         </div>
-        <Link href="/run" className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-2.5 py-1.5 text-xs font-bold text-muted transition hover:text-ink">
+        <button
+          type="button"
+          onClick={newConversation}
+          disabled={loading}
+          title={t("agentChat.newChat")}
+          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-2.5 py-1.5 text-xs font-bold text-muted transition hover:text-ink disabled:opacity-50"
+        >
+          <Plus size={14} /> {t("agentChat.newChat")}
+        </button>
+        <Link href="/run" className="hidden items-center gap-1.5 rounded-full border border-border bg-white px-2.5 py-1.5 text-xs font-bold text-muted transition hover:text-ink sm:inline-flex">
           <History size={14} /> {t("agentChat.history")}
         </Link>
       </div>
@@ -151,7 +230,7 @@ export function AgentChat({ compact }: { compact?: boolean }) {
             </div>
           </div>
         ) : (
-          <MessageList messages={pendingNotice ? [...messages, pendingNotice] : messages} loading={loading} compact />
+          <MessageList messages={messages} loading={loading} compact pendingIds={pendingIds} onDelete={deleteMessage} onEdit={editMessage} />
         )}
         {error ? (
           <div className="mx-4 mt-3 rounded-xl bg-red-50 px-4 py-3 text-xs text-red-700 ring-1 ring-red-200">

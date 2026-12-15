@@ -23,8 +23,8 @@ updates the price, publishes the promo, or adds the product to inventory.
   `deepseek-v4.1-flash:free`**, spare **AMD GPU Cloud `DeepSeek-V4.1-Flash`**, plus any custom endpoint.
   *Why:* native **tool calling + image input**, long context, streaming; the agent is model-agnostic.
   The system prompt defines a **toolbox**, not a fixed script — the model decides what to do and when.
-- **18 real tools:**
-  - Inventory: `find_stagnant_products`, `list_inventory`, `get_product`, `find_by_barcode`, `low_stock_report`
+- **19 real tools:**
+  - Inventory: `find_stagnant_products`, `list_inventory`, `get_product`, `find_by_barcode`, `low_stock_report`, `export_inventory`
   - Sales / stock (real DB writes): `record_sale`, `receive_stock`
   - Web (keyless, "like a browser"): `web_search`, `fetch_url`, `search_images`, `download_image`
   - Marketing: `generate_campaign` (vision), `propose_discount`, `propose_discounts`

@@ -348,6 +348,27 @@ export function deleteConversation(id: string) {
   return { ok: true };
 }
 
+export function getMessageById(id: string) {
+  return db.select().from(messages).where(eq(messages.id, id)).get();
+}
+
+export function updateMessageText(id: string, text: string) {
+  return db.update(messages).set({ text }).where(eq(messages.id, id)).run().changes;
+}
+
+export function deleteMessageIds(ids: string[]) {
+  let n = 0;
+  for (const id of ids) n += db.delete(messages).where(eq(messages.id, id)).run().changes;
+  return n;
+}
+
+// Remove a single action plus its audit trail (used when deleting a chat turn
+// must also drop any still-unapproved proposals created in that turn).
+export function deleteActionCascade(id: string) {
+  db.delete(actions).where(eq(actions.id, id)).run();
+  db.delete(auditLog).where(eq(auditLog.actionId, id)).run();
+}
+
 export function listMessages(conversationId: string) {
   return db.select().from(messages).where(eq(messages.conversationId, conversationId)).orderBy(asc(messages.seq)).all();
 }

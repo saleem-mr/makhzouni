@@ -173,7 +173,7 @@
   </div>
   <div class="chips">
     <span class="chip"><b>200</b> synthetic SKUs</span>
-    <span class="chip"><b>18</b> real agent tools</span>
+    <span class="chip"><b>19</b> real agent tools</span>
     <span class="chip"><b>8</b> screens · AR RTL / EN</span>
     <span class="chip">cost floor <span class="g">never ≤ cost</span></span>
     <span class="chip">live web · vision · <b>Bluesky</b></span>
@@ -192,7 +192,7 @@ flowchart TD
   App["Next.js 16 app · TypeScript<br/>8 screens · AR/EN · RTL"]
   Loop["Agent loop<br/>Vercel AI SDK v7 streamText<br/>self-decomposition ≤ 20 steps"]
   LLM["LLM<br/>tools + vision · streaming"]
-  Tools["18 real tools<br/>inventory · sales · web · marketing · sourcing"]
+  Tools["19 real tools<br/>inventory · sales · web · marketing · sourcing"]
   Ext["External<br/>live web search · page reader<br/>images · Bluesky (AT)"]
   DB[("SQLite + Drizzle<br/>products · stock_movements · actions<br/>audit_log · settings · conversations · messages")]
   Approve["Approve endpoint — sole writer<br/>re-checks cost floor → writes price<br/>inserts product · publishes · audits"]
@@ -229,7 +229,7 @@ flowchart TD
 
   <h2><span class="n">2</span>Why it counts as a working agent</h2>
   <ul>
-    <li><b>Goal → steps by itself at run time.</b> One goal string; the model chooses which of the 18 tools to call, and in what order (streamed live as steps and tool chips).</li>
+    <li><b>Goal → steps by itself at run time.</b> One goal string; the model chooses which of the 19 tools to call, and in what order (streamed live as steps and tool chips).</li>
     <li><b>Real external tools, not simulations.</b> Live keyless web search (DuckDuckGo via reader, Wikipedia, news), page reader, image search/download, a vision model and real Bluesky posting — with timeouts, fallbacks and an SSRF guard. No fixed hard-coded results.</li>
     <li><b>A real, verifiable effect outside the chat.</b> After approval: the DB price really changes, the product is really inserted, the post is really published (with image) and a <code>/published/&lt;id&gt;</code> offer page is served; every step is in <code>audit_log</code>.</li>
     <li><b>The human-approval point is implemented.</b> The agent can only create <code>pending</code> actions; a separate endpoint, called from the Approvals / Posts card, performs the write.</li>
@@ -239,11 +239,11 @@ flowchart TD
     <p class="small"><b>Cost floor:</b> a discount is never allowed at or below cost (enforced in the tool <i>and</i> re-checked at approval). <b>Bands:</b> 10% ≥45 days, 20% ≥76, 30% ≥121. <b>Post length:</b> clamped per platform (Bluesky 300 graphemes, word boundary). <b>Idempotent approval:</b> a non-pending action is rejected.</p>
   </div>
 
-  <h2><span class="n">3</span>Tools — 18 real tools the agent chooses between</h2>
+  <h2><span class="n">3</span>Tools — 19 real tools the agent chooses between</h2>
   <div class="tools-grid">
     <div class="toolgrp">
       <div class="h">Inventory</div>
-      <div class="items"><code>find_stagnant_products</code> <code>list_inventory</code> <code>get_product</code> <code>find_by_barcode</code> <code>low_stock_report</code></div>
+      <div class="items"><code>find_stagnant_products</code> <code>list_inventory</code> <code>get_product</code> <code>find_by_barcode</code> <code>low_stock_report</code> <code>export_inventory</code></div>
     </div>
     <div class="toolgrp">
       <div class="h">Sales &amp; stock — real DB writes</div>
@@ -263,7 +263,7 @@ flowchart TD
     </div>
     <div class="toolgrp">
       <div class="h">Also in the product</div>
-      <div class="items small">Scanner (phone-camera barcode → Sell / Receive / Adjust), printable Code128 labels, saved conversations, bilingual UI, switchable provider.</div>
+      <div class="items small">Scanner (phone-camera barcode → Sell / Receive / Adjust), printable Code128 labels, saved conversations, bilingual UI, switchable provider, Excel export.</div>
     </div>
   </div>
 

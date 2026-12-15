@@ -517,6 +517,22 @@ const download_image_tool = tool({
   },
 });
 
+const export_inventory_tool = tool({
+  description:
+    "Prepare an Excel (.xlsx) export of the ENTIRE inventory and return a download link the owner can open in Excel. Read-only and safe (no approval needed).",
+  inputSchema: z.object({}),
+  execute: async () => {
+    const all = listProducts({ stagnantOnly: false, limit: 100000 });
+    return {
+      ok: true,
+      filename: "makhzouni-inventory.xlsx",
+      downloadUrl: "/api/export/inventory",
+      rows: all.length,
+      note: "Open downloadUrl in a browser to download the .xlsx file.",
+    };
+  },
+});
+
 export const agentTools = {
   find_stagnant_products: find_tool,
   get_product: get_tool,
@@ -532,6 +548,7 @@ export const agentTools = {
   record_sale: record_sale_tool,
   receive_stock: receive_stock_tool,
   low_stock_report: low_stock_tool,
+  export_inventory: export_inventory_tool,
   web_search: web_search_tool,
   fetch_url: fetch_url_tool,
   search_images: search_images_tool,

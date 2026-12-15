@@ -18,6 +18,7 @@ export function AgentToolsInfo() {
       { name: "get_product", label: t("tools.get_product"), icon: Search },
       { name: "find_by_barcode", label: t("tools.find_by_barcode"), icon: ScanLine },
       { name: "low_stock_report", label: t("tools.low_stock_report"), icon: Boxes },
+      { name: "export_inventory", label: t("tools.export_inventory"), icon: Download },
     ]},
     { title: t("workspace.gSales"), tone: "bg-emerald-50 text-emerald-600", tools: [
       { name: "record_sale", label: t("tools.record_sale"), icon: ShoppingCart },
