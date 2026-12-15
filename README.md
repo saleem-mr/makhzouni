@@ -76,12 +76,12 @@ Next.js (App Router, TS)  ── Dashboard · Scanner · Inventory · Agent · A
 ├─ /api/agent            → streams the agent loop (Vercel AI SDK v7), tool-by-tool
 │      model: OpenAI-compatible (TokenHarbor / AMD) — vision + tool calling
 │
-├─ Agent tools (server/agent/tools.ts) — 20 real tools
+├─ Agent tools (server/agent/tools.ts) — 21 real tools
 │      Inventory  find_stagnant_products · list_inventory · get_product · find_by_barcode · low_stock_report · export_inventory
 │      Sales      record_sale · receive_stock
 │      Web        web_search · fetch_url · search_images · download_image
 │      Marketing  generate_campaign (vision) · propose_discount · propose_discounts · propose_post
-│      Sourcing   suggest_products · draft_product · research_product · search_market
+│      Sourcing   suggest_products · draft_product · draft_products · research_product · search_market
 │
 ├─ /api/actions/[id]/approve → the ONLY path that performs real writes:
 │      discount → updatePrice + publish  ·  sourcing → download image + insert real product
@@ -121,7 +121,7 @@ Instagram 2200, …) at the word boundary — never truncated mid-sentence.
 - **Sales/stock** — `record_sale`, `receive_stock` *(real writes)*
 - **Web "browser"** — `web_search` (general search), `fetch_url` (read any page), `search_images`, `download_image`
 - **Marketing** — `generate_campaign` (vision copy), `propose_discount`, `propose_discounts` (batch), `propose_post` (no price change)
-- **Sourcing** — `suggest_products`, `draft_product`, `research_product`, `search_market`
+- **Sourcing** — `suggest_products`, `draft_product`, `draft_products`, `research_product`, `search_market`
 
 **Pricing rule:** discount bands by stagnation age (10% ≥45d · 20% ≥76d · 30% ≥121d), then **clamp above cost**.
 

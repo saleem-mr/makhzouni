@@ -39,6 +39,7 @@ export function AgentToolsInfo() {
     { title: t("workspace.gSourcing"), tone: "bg-indigo-50 text-indigo-600", tools: [
       { name: "suggest_products", label: t("tools.suggest_products"), icon: Trophy },
       { name: "draft_product", label: t("tools.draft_product"), icon: PackagePlus },
+      { name: "draft_products", label: t("tools.draft_products"), icon: PackagePlus },
       { name: "research_product", label: t("tools.research_product"), icon: Search },
     ]},
   ];

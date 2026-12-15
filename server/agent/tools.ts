@@ -363,11 +363,11 @@ const research_product_tool = tool({
 
 const suggest_tool = tool({
   description:
-    "Suggest candidate products to stock. Uses real web search; returns grounded suggestions with source links. READ-ONLY: creates nothing. Present them to the merchant, then use draft_product to queue any they like for approval.",
+    "Suggest candidate products to stock. Uses real web search; returns grounded suggestions with source links. READ-ONLY: creates nothing. Present them to the merchant, then queue the concrete ones with draft_products (or draft_product) so they appear in Approvals.",
   inputSchema: z.object({
     category: z.string().optional().describe("One of: ملابس, إلكترونيات, تجميل"),
     budgetJod: z.number().optional(),
-    count: z.number().int().min(1).max(6).optional(),
+    count: z.number().int().min(1).max(12).optional(),
   }),
   execute: async ({ category, budgetJod, count }) => {
     const n = count ?? 4;
@@ -441,6 +441,71 @@ const draft_product_tool = tool({
     });
     audit(id, "sourcing_proposed", payload);
     return { actionId: id, ...payload, status: "pending", note: "Pending approval. Not added to inventory yet." };
+  },
+});
+
+const draft_products_tool = tool({
+  description:
+    "Queue MULTIPLE new products for the merchant to review in the Approvals inbox in one call. Creates a PENDING sourcing action per product — does NOT add them to the catalog and does NOT change any price. After approval each product is really added. Prefer this over calling draft_product repeatedly.",
+  inputSchema: z.object({
+    items: z
+      .array(
+        z.object({
+          name: z.string(),
+          category: z.string(),
+          costPrice: z.number().nonnegative(),
+          sellingPrice: z.number().nonnegative(),
+          stockQty: z.number().int().nonnegative().optional(),
+          sourceUrl: z.string().optional(),
+          rationale: z.string().optional(),
+        }),
+      )
+      .min(1)
+      .max(15),
+  }),
+  execute: async ({ items }) => {
+    const results: any[] = [];
+    for (const it of items) {
+      if (it.sellingPrice < it.costPrice) {
+        audit(null, "sourcing_blocked", { name: it.name, reason: "below_cost", costPrice: it.costPrice, sellingPrice: it.sellingPrice });
+        results.push({ name: it.name, error: "selling_below_cost" });
+        continue;
+      }
+      const id = newId("SRC");
+      const subtype = inferSubtype(it.name);
+      const imagePath = imageForSubtype(subtype ?? it.name, it.category);
+      const payload = {
+        name: it.name,
+        category: it.category,
+        costPrice: it.costPrice,
+        sellingPrice: it.sellingPrice,
+        stockQty: it.stockQty ?? 10,
+        sourceUrl: it.sourceUrl,
+        rationale: it.rationale,
+        imagePath,
+      };
+      createAction({
+        id,
+        kind: "sourcing",
+        productId: "-",
+        oldPrice: 0,
+        newPrice: it.sellingPrice,
+        discountPct: 0,
+        platform: "catalog",
+        postText: it.rationale ?? `اقتراح توريد: ${it.name}`,
+        mediaPath: imagePath,
+        payloadJson: JSON.stringify(payload),
+        status: "pending",
+      });
+      audit(id, "sourcing_proposed", payload);
+      results.push({ actionId: id, name: it.name, category: it.category, costPrice: it.costPrice, sellingPrice: it.sellingPrice, status: "pending" });
+    }
+    return {
+      created: results.filter((r) => r.actionId).length,
+      failed: results.filter((r) => r.error).length,
+      results,
+      note: "All queued as PENDING sourcing actions — review them in Approvals. Nothing added to inventory yet.",
+    };
   },
 });
 
@@ -605,6 +670,7 @@ export const agentTools = {
   research_product: research_product_tool,
   suggest_products: suggest_tool,
   draft_product: draft_product_tool,
+  draft_products: draft_products_tool,
   find_by_barcode: find_by_barcode_tool,
   record_sale: record_sale_tool,
   receive_stock: receive_stock_tool,

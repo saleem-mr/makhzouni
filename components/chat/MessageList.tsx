@@ -19,7 +19,7 @@ export type ChatMessage = {
   status?: string;
 };
 
-const PROPOSE_TOOLS = new Set(["propose_discount", "propose_discounts", "propose_post", "draft_product"]);
+const PROPOSE_TOOLS = new Set(["propose_discount", "propose_discounts", "propose_post", "draft_product", "draft_products"]);
 
 function actionIdsOf(m: ChatMessage): string[] {
   const out: string[] = [];
@@ -353,7 +353,7 @@ export function buildPendingNotice(messages: ChatMessage[], t: (k: string) => st
   if (tools.has("propose_discount") || tools.has("propose_discounts") || tools.has("propose_post")) {
     return { id: "notice-post", type: "notice", text: t("posts.createdNotice"), detail: { href: "/posts", label: t("nav.posts") } };
   }
-  if (tools.has("draft_product")) {
+  if (tools.has("draft_product") || tools.has("draft_products")) {
     return { id: "notice-src", type: "notice", text: t("sourced.createdNotice"), detail: { href: "/approvals", label: t("nav.approvals") } };
   }
   return null;
