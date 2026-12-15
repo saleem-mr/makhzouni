@@ -71,7 +71,23 @@ export function MessageList({ messages, loading, compact }: { messages: ChatMess
   const AgentIcon = AGENT_ICON;
   const endRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    const el = endRef.current;
+    if (!el) return;
+    const raf = requestAnimationFrame(() => {
+      // Scroll ONLY the chat's own scroll container. (scrollIntoView also scrolls every
+      // scrollable ancestor — including the page — which made the dashboard jump to the
+      // top on small screens every time a step arrived.)
+      let box: HTMLElement | null = el.parentElement;
+      while (box) {
+        const oy = getComputedStyle(box).overflowY;
+        if ((oy === "auto" || oy === "scroll") && box.scrollHeight > box.clientHeight + 4) {
+          box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+          return;
+        }
+        box = box.parentElement;
+      }
+    });
+    return () => cancelAnimationFrame(raf);
   }, [messages, loading]);
 
   return (

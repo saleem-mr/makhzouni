@@ -7,7 +7,14 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   const u = new URL(req.url);
   const status = u.searchParams.get("status") || undefined;
-  const actions = listActions(status).map((a) => {
+  // "done" = every finished discount, both published (price + post) and price-only (applied).
+  const rows =
+    status === "done"
+      ? [...listActions("published"), ...listActions("applied")].sort((a, b) =>
+          (b.createdAt || "").localeCompare(a.createdAt || ""),
+        )
+      : listActions(status);
+  const actions = rows.map((a) => {
     let payload: any = null;
     if (a.kind === "sourcing" && a.payloadJson) {
       try {

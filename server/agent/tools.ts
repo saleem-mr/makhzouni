@@ -123,13 +123,14 @@ const campaign_tool = tool({
 
 const propose_tool = tool({
   description:
-    "Propose a discount for a product. Computes a safe price (never below cost) and creates a PENDING action for the merchant to approve. Does NOT change the price and does NOT publish anything.",
+    "Propose a discount for a product. Computes a safe price (never below cost) and creates a PENDING action for the merchant to approve. Does NOT change the price and does NOT publish anything. Use alsoPost=false when the owner only wants the store-level price lowered WITHOUT a marketing post; use alsoPost=true (default) when they also want a promo post. The owner can still override this at approval time.",
   inputSchema: z.object({
     productId: z.string(),
     postText: z.string().optional(),
     platform: z.string().optional(),
+    alsoPost: z.boolean().optional(),
   }),
-  execute: async ({ productId, postText, platform }) => {
+  execute: async ({ productId, postText, platform, alsoPost }) => {
     const p = getProduct(productId);
     if (!p) return { error: "product_not_found", productId };
 
@@ -148,6 +149,7 @@ const propose_tool = tool({
     const ALLOWED = ["bluesky", "discord", "local"];
     const chosenPlatform = (platform && ALLOWED.includes(platform)) ? platform : "bluesky";
     const text = clampText(rawText, limitFor(chosenPlatform));
+    const publish = alsoPost !== false;
 
     const action = createAction({
       id,
@@ -158,9 +160,10 @@ const propose_tool = tool({
       platform: chosenPlatform,
       postText: text,
       mediaPath: p.mediaAssetPath,
+      payloadJson: JSON.stringify({ publish }),
       status: "pending",
     });
-    audit(id, "proposed", { productId: p.id, days, proposal });
+    audit(id, "proposed", { productId: p.id, days, proposal, publish });
 
     return {
       actionId: id,
@@ -172,14 +175,17 @@ const propose_tool = tool({
       platform: action?.platform,
       postText: text,
       status: "pending",
-      note: "Pending human approval. No price change or publish has happened yet.",
+      publish,
+      note: publish
+        ? "Pending human approval. The owner may approve the price ONLY, or price + publish. Nothing has changed yet."
+        : "Pending human approval. Proposed as a PRICE-ONLY change (no post). The owner can still choose to publish. Nothing has changed yet.",
     };
   },
 });
 
 const propose_batch_tool = tool({
   description:
-    "Propose discounts for MULTIPLE products in one call (batch). Use this when the owner wants several items discounted at once. Computes safe prices (never below cost) and creates a PENDING action per product. Does NOT change prices or publish anything.",
+    "Propose discounts for MULTIPLE products in one call (batch). Use this when the owner wants several items discounted at once. Computes safe prices (never below cost) and creates a PENDING action per product. Does NOT change prices or publish anything. Use alsoPost=false for store-level price changes only (no marketing posts); default true also prepares a promo post.",
   inputSchema: z.object({
     items: z
       .array(
@@ -191,10 +197,12 @@ const propose_batch_tool = tool({
       .min(1)
       .max(20),
     platform: z.string().optional(),
+    alsoPost: z.boolean().optional(),
   }),
-  execute: async ({ items, platform }) => {
+  execute: async ({ items, platform, alsoPost }) => {
     const ALLOWED = ["bluesky", "discord", "local"];
     const chosenPlatform = platform && ALLOWED.includes(platform) ? platform : "bluesky";
+    const publish = alsoPost !== false;
     const results: any[] = [];
     for (const it of items) {
       const p = getProduct(it.productId);
@@ -223,9 +231,10 @@ const propose_batch_tool = tool({
         platform: chosenPlatform,
         postText: text,
         mediaPath: p.mediaAssetPath,
+        payloadJson: JSON.stringify({ publish }),
         status: "pending",
       });
-      audit(id, "proposed", { productId: p.id, days, proposal });
+      audit(id, "proposed", { productId: p.id, days, proposal, publish });
       results.push({
         actionId: id,
         productId: p.id,
@@ -235,13 +244,15 @@ const propose_batch_tool = tool({
         discountPct: proposal.discountPct,
         platform: action?.platform,
         status: "pending",
+        publish,
       });
     }
     return {
       created: results.filter((r) => r.actionId).length,
       failed: results.filter((r) => r.error).length,
       results,
-      note: "All created discounts are PENDING human approval. No price change or publish has happened yet.",
+      publish,
+      note: "All created discounts are PENDING human approval. The owner may approve the price ONLY, or price + publish. No price change or publish has happened yet.",
     };
   },
 });
