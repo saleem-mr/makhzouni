@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>مخزوني — تسلسل أفكار فيديو الشرح</title>
+<style>
+  :root{
+    --ink:#0b1526; --navy:#123a5a; --navy2:#0d2c45; --gold:#9a7b3f; --gold-bg:#fbf7ec;
+    --line:#d7dee6; --soft:#f6f8fa; --muted:#5f6c7c; --green:#1f6b45; --green-bg:#f0fdf4;
+    --blue:#2f5fb0; --blue-bg:#eaf1fb; --amber:#b45309; --amber-bg:#fffbeb; --red:#b91c1c; --red-bg:#fef2f2;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#eef1f5;color:var(--ink);
+    font-family:"Noto Sans Arabic","Segoe UI","Carlito",Arial,sans-serif;font-size:15px;line-height:1.85;}
+  .sheet{max-width:900px;margin:0 auto;background:#fff;min-height:100vh;
+    box-shadow:0 2px 22px rgba(15,23,42,.12);}
+  .band{background:linear-gradient(125deg,#0b1220 0%,#10224a 55%,#0b6b7a 100%);color:#fff;padding:26px 34px 22px;}
+  .band h1{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:.2px;}
+  .band h1 .en{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;color:#a5f3fc;font-size:20px;margin-inline-start:10px;}
+  .band p{margin:0;color:#c7d3e5;font-size:14px;}
+  .band .chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:99px;
+    padding:4px 12px;font-size:13px;font-weight:700;}
+  .chip b{color:#fff;}
+  .chip .g{color:#fbbf24;}
+
+  .wrap{padding:26px 34px 50px;}
+
+  h2{font-size:19px;font-weight:800;color:var(--navy2);margin:30px 0 12px;padding-bottom:6px;
+    border-bottom:2px solid var(--navy);display:flex;align-items:center;gap:10px;}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;
+    border-radius:7px;background:var(--navy);color:#fff;font-size:14px;font-weight:800;}
+
+  .lead{background:var(--soft);border-inline-start:4px solid var(--navy);border-radius:8px;padding:12px 16px;margin:0 0 8px;}
+  .lead b{color:var(--navy2);}
+
+  .card{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden;break-inside:avoid;}
+  .card > .head{display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--soft);
+    border-bottom:1px solid var(--line);}
+  .card .tnum{font-family:"Montserrat","Carlito",sans-serif;font-weight:800;font-size:13px;color:#fff;
+    background:var(--navy);border-radius:6px;padding:2px 9px;flex:none;}
+  .card .ttl{font-weight:800;color:var(--navy2);font-size:16px;flex:1;}
+  .card .time{font-size:12.5px;color:var(--muted);font-weight:700;background:#fff;border:1px solid var(--line);
+    border-radius:99px;padding:2px 10px;flex:none;}
+  .card .body{padding:13px 16px 6px;}
+  .row{display:flex;gap:10px;margin:0 0 11px;}
+  .row .lab{flex:none;width:96px;font-weight:800;font-size:13px;color:var(--navy2);padding-top:1px;}
+  .row .val{flex:1;}
+  .lab.show::before{content:"🖥 ";}
+  .lab.say::before{content:"🗣 ";}
+  .lab.id::before{content:"💡 ";}
+
+  ul{margin:0;padding-inline-start:20px;}
+  li{margin:3px 0;}
+  li::marker{color:var(--gold);}
+
+  .must{background:var(--green-bg);border:1px solid #bbf7d0;border-inline-start:4px solid var(--green);
+    border-radius:8px;padding:8px 12px;margin:0 0 11px;font-size:13.5px;color:#14532d;}
+  .must b{color:#166534;}
+  .warn{background:var(--amber-bg);border:1px solid #fde68a;border-inline-start:4px solid var(--amber);
+    border-radius:8px;padding:8px 12px;margin:0 0 11px;font-size:13.5px;color:#78350f;}
+  .danger{background:var(--red-bg);border:1px solid #fecaca;border-inline-start:4px solid var(--red);
+    border-radius:8px;padding:8px 12px;margin:0 0 11px;font-size:13.5px;color:#7f1d1d;}
+  .info{background:var(--blue-bg);border:1px solid #bfdbfe;border-inline-start:4px solid var(--blue);
+    border-radius:8px;padding:8px 12px;margin:0 0 11px;font-size:13.5px;color:#1e3a8a;}
+
+  code{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:12.5px;background:#eef2f8;
+    padding:1px 6px;border-radius:5px;color:#17324d;direction:ltr;display:inline-block;}
+
+  table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:13.5px;}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:right;vertical-align:top;}
+  th{background:var(--navy2);color:#fff;font-weight:700;}
+  tr:nth-child(even) td{background:#fafbfe;}
+  td.t{white-space:nowrap;font-weight:700;color:var(--navy2);font-family:"Montserrat",sans-serif;direction:ltr;}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:720px){ .two{grid-template-columns:1fr;} .row{flex-direction:column;gap:2px;} .row .lab{width:auto;} }
+
+  .big{font-size:15.5px;}
+  .kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;
+    padding:0 7px;font-size:12.5px;background:#fff;font-weight:700;color:var(--navy2);}
+  .foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<div class="band">
+  <h1>مخزوني <span class="en">Makhzouni</span></h1>
+  <p>تسلسل أفكار فيديو الشرح — أفكار وترتيب، مو نصّ حرفي. اقرأ النقاط واتكلّم بكلماتك.</p>
+  <div class="chips">
+    <span class="chip">المدّة المستهدفة: <b>6–9 دقائق</b> (<span class="g">الحد 10</span>)</span>
+    <span class="chip">المسار: <b>04 — المنشآت الصغيرة والمتوسطة</b></span>
+    <span class="chip">الرابط: <b>makhzouni.mawqi3k.com</b></span>
+    <span class="chip">الفكرة الأهم: <b>بوّابة الموافقة</b></span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="lead">
+    <b>القاعدة الذهبية:</b> الفيديو لازم يُثبت أربع نقاط عملياً (مو بالحكي):
+    الوكيل <b>يستلم هدف ويقسّمه خطوات بنفسه</b> ← <b>ينادي أدوات خارجية حقيقية</b> ←
+    <b>ينفّذ أثراً حقيقياً بره الكلام</b> ← <b>يتوقّف عند موافقة إنسان</b>.
+    ورتّب الفيديو بحيث كل دقيقة تخدم وحدة من هاي النقاط.
+  </div>
+
+  <!-- PREP -->
+  <h2><span class="n">✓</span>قبل ما تضغط «تسجيل»</h2>
+  <div class="two">
+    <div class="card"><div class="body">
+      <div class="row"><div class="lab id">جهّز</div><div class="val">
+        <ul>
+          <li>افتح الموقع: <code>makhzouni.mawqi3k.com</code> (HTTPS جاهز للكاميرا).</li>
+          <li>تأكّد على الإعدادات إنه مزوّد النموذج مضبوط و«اختبار الاتصال» أخضر.</li>
+          <li>خلي عندك هدف جاهز مكتوب لتلصقه بالوكيل (مثال بالأسفل).</li>
+          <li>افتح تبويبين: الموقع + طابعة الملصقات إن بدك تعرض السكنر.</li>
+        </ul>
+      </div></div>
+    </div></div>
+    <div class="card"><div class="body">
+      <div class="row"><div class="lab show">الاحتياط</div><div class="val">
+        <ul>
+          <li>نت ضعيف؟ الخطة ب: تسجيل الشاشة يعمل أوفلاين والنموذج يشتغل بالكاش/محلياً.</li>
+          <li>لو تأخّر النموذج: عبّر «النموذج يفكّر» واذكر إنه يختار الأدوات بنفسه.</li>
+          <li>افتح صفحة «المنشورات» قبل التسجيل حتى تبيّن بسرعة.</li>
+        </ul>
+      </div></div>
+    </div></div>
+  </div>
+  <div class="danger"><b>ممنوع على الشاشة:</b> أي مفتاح API، ولا كلمة مرور، ولا بيانات شخصية. الإعدادات تعرض المفاتيح معقّمة (<code>••••</code>) — تأكّد من هالشي.</div>
+
+  <!-- TIMELINE -->
+  <h2><span class="n">⏱</span>الخط الزمني المقترح</h2>
+  <table>
+    <tr><th>الوقت</th><th>المقطع</th><th>الهدف منه</th></tr>
+    <tr><td class="t">0:00–0:35</td><td>المقدمة والمشكلة</td><td>تكسب انتباه الحكّم + توضّح لمين الحل</td></tr>
+    <tr><td class="t">0:35–1:10</td><td>نظرة عامة (Dashboard)</td><td>أرقام حقيقية من القاعدة، مو ثابتة</td></tr>
+    <tr><td class="t">1:10–1:40</td><td>المخزون (الراكد)</td><td>تحدّد «الراكد» وتجمّد السيولة</td></tr>
+    <tr><td class="t">1:40–3:10</td><td>تشغيل الوكيل (الأدوات والخطوات)</td><td><b>استقلالية + أدوات حقيقية</b></td></tr>
+    <tr><td class="t">3:10–4:50</td><td>بوّابة الموافقة ⭐</td><td><b>أهم 90 ثانية</b> — نقطة الحسم</td></tr>
+    <tr><td class="t">4:50–5:50</td><td>إثبات الأثر الحقيقي</td><td>تغيّر فعلي + صفحة منشورة</td></tr>
+    <tr><td class="t">5:50–6:50</td><td>التوريد من الويب</td><td>أداة خارجية ثانية (بحث حي)</td></tr>
+    <tr><td class="t">6:50–7:40</td><td>سكنر الباركود والبيع</td><td>دورة تشغيلية واقعية (اختياري)</td></tr>
+    <tr><td class="t">7:40–8:30</td><td>الأمان والصدق (ما لم نعمل)</td><td>مصداقية + التزام بالشروط</td></tr>
+    <tr><td class="t">8:30–9:00</td><td>الخاتمة والأثر</td><td>قابلية الاستخدام بعد المسابقة</td></tr>
+  </table>
+  <div class="info">خفّف أو زيد حسب وقتك. لو الوقت ضيّق: احذف السكنر والتوريد واحتفظ بـ <b>الهدف ← الأدوات ← الموافقة ← الأثر</b>.</div>
+
+  <!-- 0 -->
+  <h2><span class="n">١</span>المقدمة والمشكلة <span style="font-weight:400;font-size:14px;color:var(--muted)">(0:00–0:35)</span></h2>
+  <div class="card">
+    <div class="body">
+      <div class="row"><div class="lab say">قول</div><div class="val">
+        <ul>
+          <li>مين إنت: فريق <b>Ultimate Team</b>، مسار <b>04 — المنشآت الصغيرة والمتوسطة</b>.</li>
+          <li>المشكلة بإيجاز: البائع الصغير <b>يججمّد رأس ماله</b> في بضاعة راكدة، وما عنده وقت ولا خبرة يسوّق ويرفّعها.</li>
+          <li>الجملة المحورية: «المشكلة مو إنه ما بشوف الراكد — المشكلة إنه <b>ما في حد يشتغل</b>: يحدّد، يسعّر، يكتب الإعلان، وينشر.»</li>
+          <li>حلّك بجملة: <b>مخزوني</b> = وكيل ذكي يسوّي الشغل كله، و<b>ما ينفّذ شي نهائي إلا بموافقتك</b>.</li>
+        </ul>
+      </div></div>
+      <div class="row"><div class="lab show">أعرض</div><div class="val">شعار مخزوني / الشاشة الرئيسية بهدوء — بدون تنقّل سريع.</div></div>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <h2><span class="n">٢</span>نظرة عامة — أرقام حقيقية <span style="font-weight:400;font-size:14px;color:var(--muted)">(0:35–1:10)</span></h2>
+  <div class="card">
+    <div class="body">
+      <div class="row"><div class="lab id">الفكرة</div><div class="val">هذي <b>لوحة القرار</b>: كم منتج، كم راكد، كم سيولة مجمّدة، ومبيعات اليوم، والراكد الأكثر.</div></div>
+      <div class="row"><div class="lab show">أعرض</div><div class="val">
+        <ul>
+          <li>بطاقات الأرقام (منتجات / راكد / سيولة مجمّدة / مبيعات اليوم).</li>
+          <li>الرسم البياني للركود حسب الفئة + شريط «الأكثر ركوداً».</li>
+        </ul>
+      </div></div>
+      <div class="row"><div class="lab say">قول</div><div class="val">«الأرقام قاطعة من قاعدة البيانات مباشرة، ما هي أرقام مجهّزة بالكود.»</div></div>
+      <div class="must"><b>نقطة تُحتسب:</b> الوكيل/التطبيق يقرأ من القاعدة الحقيقية (راحة الحكّام إنه فيه منطق شغّال وراء الواجهة).</div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <h2><span class="n">٣</span>المخزون — وين المشكلة بالضبط <span style="font-weight:400;font-size:14px;color:var(--muted)">(1:10–1:40)</span></h2>
+  <div class="card">
+    <div class="body">
+      <div class="row"><div class="lab id">الفكرة</div><div class="val">عرّف «الراكد»: منتج <b>ما انباع أكثر من 45 يوم</b>. وبيّن عمود «عدد أيام الركود».</div></div>
+      <div class="row"><div class="lab show">أعرض</div><div class="val">تبويب «المخزون» ← فلتر «راكد فقط» ← جرّد صف وبيّن التكلفة وسعر البيع. (لا تعرض أكبر مما يلزم.)</div></div>
+      <div class="row"><div class="lab say">قول</div><div class="val">«هنا رأس المال المدفون. من هنا يبدأ الوكيل.»</div></div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <h2><span class="n">٤</span>تشغيل الوكيل — استقلالية وأدوات حقيقية <span style="font-weight:400;font-size:14px;color:var(--muted)">(1:40–3:10)</span></h2>
+  <div class="card">
+    <div class="body">
+      <div class="row"><div class="lab id">الفكرة</div><div class="val">
+        هاي النقطة اللي تفرّق «وكيل» عن «شات بوت»: إنت تعطيه <b>هدف واحد</b>، وهو <b>يختار الخطوات والأدوات بنفسه</b> لحظياً.
+      </div></div>
+      <div class="row"><div class="lab say">الهدف</div><div class="val">
+        استخدم هدف جاهز ومكتوب، مثال:<br/>
+        <code>اعرض لي أكثر المنتجات ركوداً واقترح عرضاً للمنتج الأول.</code>
+      </div></div>
+      <div class="row"><div class="lab show">أعرض</div><div class="val">
+        <ul>
+          <li>شريط المحادثة: سطر «خطوة» ثم «أداة» تظهر <b>مباشرة وحيّاً</b> (مو دفعة وحدة).</li>
+          <li>افتح أداة واحدة وشوف مدخلاتها/مخرجاتها (JSON) — دليل إنه نداء حقيقي.</li>
+          <li>اذكر أسماء الأدوات اللي نادا: <code>find_stagnant_products</code>، <code>get_product</code>، <code>generate_campaign</code>، <code>propose_discount</code>.</li>
+        </ul>
+      </div></div>
+      <div class="row"><div class="lab say">قول</div><div class="val">
+        <ul>
+          <li>«ما فيه سكربت ثابت — النموذج يقرّر الأدوات وترتيبها لحظة التشغيل.»</li>
+          <li>«نداءات لأدوات خارجية حقيقية: قاعدة البيانات، نموذج يقرأ الصورة، وبحث ويب حي.»</li>
+          <li>«لاحظ: يكتب الإعلان من <b>صورة المنتج نفسها</b>، ويخفّض السعر مع احترام <b>أرضية التكلفة</b>.»</li>
+        </ul>
+      </div></div>
+      <div class="info"><b>لا تنسَ:</b> بيّن إنه الوكيل ما كتب سعر تحت التكلفة — «السعر ما ينزل عن التكلفة أبداً» (منطق داخل الأداة وسنُراجعه عند الموافقة).</div>
+    </div>
+  </div>
+
+  <!-- 5 KEY -->
+  <h2><span class="n">٥</span>بوّابة الموافقة ⭐ <span style="font-weight:400;font-size:14px;color:var(--muted)">(3:10–4:50) — أهم مقطع</span></h2>
+  <div class="card" style="border-color:#2f5fb0;">
+    <div class="body">
+      <div class="row"><div class="lab id">الفكرة</div><div class="val">
+        الوكيل <b>ما يقدر</b> يغيّر سعر ولا ينشر ولا يضيف منتج. هو بس <b>يقترح</b> إجراءً «قيد الانتظار»، والقرار للبائع.
+      </div></div>
+      <div class="row"><div class="lab show">أعرض</div><div class="val">
+        <ul>
+          <li>افتح <b>«الموافقات»</b> (أو «المنشورات» للخصم): بطاقة فيها المنتج + السعر القديم→الجديد + نسبة الخصم + نص الإعلان + الصورة.</li>
+          <li>اقرأ بوضوح: السعر القديم، الجديد، والنسبة.</li>
+        </ul>
+      </div></div>
+      <div class="row"><div class="lab say">قول</div><div class="val">
+        <ul>
+          <li>«الوكيل <b>وقف هنا</b>. ما نفّذ ولا شي. أنا صاحب المتجر أقرّر.»</li>
+          <li>«هذا ما يسمّى <b>Human-in-the-loop</b> — منفّذ فعلياً، مو موصوف.»</li>
+          <li>اضغط <b>«اعتماد ونشر»</b> ← بيّن النجاح والرابط الناتج.</li>
+          <li>(اختياري لكن قوي) على طلب ثانٍ اضغط <b>«رفض»</b>: «بضغطة، ما تغيّر ولا شي.»</li>
+        </ul>
+      </div></div>
+      <div class="must"><b>إلزامي بالشروط:</b> لازم يبيّن بوضوح إن النظام <b>يتوقّف عند نقطة موافقة الإنسان</b> قبل القرار الحسّاس. هذا المقطع هو نقطة الحسم عند التقييم — لا تستعجل عليه.</div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <h2><span class="n">٦</span>إثبات الأثر الحقيقي <span style="font-weight:400;font-size:14px;color:var(--muted)">(4:50–5:50)</span></h2>
+  <div class="card">
+    <div class="body">
+      <div class="row"><div class="lab id">الفكرة</div><div class="val">بعد الموافقة، صار في <b>أثر بره الشات وتتحقّق منه</b>: السعر تغيّر فعلاً في القاعدة + صفحة عرض منشورة.</div></div>
+      <div class="row"><div class="lab show">أعرض</div><div class="val">
+        <ul>
+          <li>صفحة <code>/published/&lt;id&gt;</code>: المنتج + السعر قبل/بعد + صلاحية العرض.</li>
+          <li>ارجع للمخزون: نفس المنتج، سعره صار <b>يساوي السعر الجديد</b> (برهن قبل ≈ بعد).</li>
+          <li>طلع سجل التدقيق/النشاط (كل خطوة مسجّلة).</li>
+        </ul>
+      </div></div>
+      <div class="row"><div class="lab say">قول</div><div class="val">«هذا تغيير فعلي في قاعدة البيانات، مو مجرد ردّ بالشات. وفي كمان نشر حقيقي على <b>Bluesky</b> لما تكون الإعدادات مفعّلة.»</div></div>
+      <div class="must"><b>نقطة تُحتسب:</b> «أثر حقيقي قابل للتحقق» — لا تكتفِ بقول ذلك، <b>ورّي</b> قبل/بعد.</div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <h2><span class="n">٧</span>التوريد من الويب — أداة خارجية ثانية <span style="font-weight:400;font-size:14px;color:var(--muted)">(5:50–6:50)</span></h2>
+  <div class="card">
+    <div class="body">
+      <div class="row"><div class="lab id">الفكرة</div><div class="val">نفس الوكيل يخدم الجهة الثانية: <b>شو يشتري بعد</b>. يبحث بالويب الحيّ ويقترح منتجاً <b>بمصدر وصورة حقيقيين</b>، وبعد الموافقة ينضاف للمخزون.</div></div>
+      <div class="row"><div class="lab say">الهدف</div><div class="val"><code>ابحث في الويب عن إكسسوارات إلكترونيات رائجة واقترح منتجاً واحداً مع صورته.</code></div></div>
+      <div class="row"><div class="lab show">أعرض</div><div class="val">
+        <ul>
+          <li>الأدوات تظهر: <code>web_search</code> / <code>fetch_url</code> / <code>search_images</code> / <code>draft_product</code>.</li>
+          <li>صفحة «الموافقات»: بطاقة التوريد + رابط المصدر + الصورة.</li>
+          <li>اضغط «إضافة للمخزون» ← المنتج صار موجود فعلاً (ارجع للمخزون وبيّنه).</li>
+        </ul>
+      </div></div>
+      <div class="row"><div class="lab say">قول</div><div class="val">«بحث ويب حي بدون نتائج ثابتة بالكود — المصادر تُعرض للتحقق.»</div></div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <h2><span class="n">٨</span>سكنر الباركود والبيع <span style="font-weight:400;font-size:14px;color:var(--muted)">(6:50–7:40) — اختياري</span></h2>
+  <div class="card">
+    <div class="body">
+      <div class="row"><div class="lab id">الفكرة</div><div class="val">يبيّن إنه النظام <b>عملي بالمتجر فعلاً</b>: كاميرا الجوال تمسح باركود ← «بيع» ← المخزون ينقص، والمنتج <b>يطلع من قائمة الركود</b> لحظياً.</div></div>
+      <div class="row"><div class="lab show">أعرض</div><div class="val">
+        <ul>
+          <li>صفحة «الماسح» على الجوال (HTTPS) ← امسح ملصق مطبوع من صفحة «الملصقات».</li>
+          <li>اضغط «بيع» ← ارجع للنظرة العامة/المخزون وبيّن انخفاض المخزون وتغيّر آخر بيع.</li>
+        </ul>
+      </div></div>
+      <div class="warn">لو الكاميرا ما تعاونت أمام الحكّام، عندك البديل: إدخال الباركود يدوياً — المهم يبيّن <b>الأثر</b>.</div>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <h2><span class="n">٩</span>الأمان والصدق — «شو ما عملنا» <span style="font-weight:400;font-size:14px;color:var(--muted)">(7:40–8:30)</span></h2>
+  <div class="card">
+    <div class="body">
+      <div class="row"><div class="lab say">قول</div><div class="val">
+        <ul>
+          <li>«البيانات <b>تركيبية</b> من صنعنا (200 منتج + صور مجانية الترخيص)، و<b>صفر بيانات شخصية</b>.»</li>
+          <li>«المفاتيح <b>خارج الكود</b> — في ملف بيئة محمي / إعدادات معقّمة.»</li>
+          <li>«قناة النشر الحقيقية هي <b>Bluesky</b>؛ إنستغرام/فيسبوك يحتاجان مراجعة تطبيق و X بلا طبقة مجانية.»</li>
+          <li>«ما عملنا: بيع آلي للعميل، إعلانات مدفوعة، أو صرف آلي — هذا مقصود (حدود الوكيل).»</li>
+          <li>«مو نظام نقاط بيع كامل — بيع مفرد بالسكنر، بلا سلات وعملاء وموردين بعد.»</li>
+        </ul>
+      </div></div>
+      <div class="must"><b>نقطة تُحتسب:</b> «وصف تقني واضح وصادق» + «مصدر بيانات آمن وبلا مفاتيح حقيقية». الصدق هون يرفع تقييمك.</div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <h2><span class="n">١٠</span>الخاتمة والأثر <span style="font-weight:400;font-size:14px;color:var(--muted)">(8:30–9:00)</span></h2>
+  <div class="card">
+    <div class="body">
+      <div class="row"><div class="lab say">قول</div><div class="val">
+        <ul>
+          <li>«مخزوني يحوّل شغل التسويق والتسعير من همّ ثقيل على صاحب المتجر، إلى <b>ضغطة موافقة واحدة</b>.»</li>
+          <li>«قابل للاستخدام بعد المسابقة: كل محل عنده مخزون راكد.»</li>
+          <li>«جاهزون لأسئلتكم ولاي إدخال جديد تجرّبونه لحظياً.»</li>
+        </ul>
+      </div></div>
+      <div class="must"><b>نقطة تُحتسب:</b> «قابلية الاستخدام بعد المسابقة» + «أثر واضح وقابل للقياس». اختم بثقة وثبات.</div>
+    </div>
+  </div>
+
+  <!-- IDEAS BANK -->
+  <h2><span class="n">✦</span>بنك الجُمل — اقتلِس منها عند الحاجة</h2>
+  <div class="card"><div class="body">
+    <ul>
+      <li>«مو دشبورد ثاني — وكيل يشغّل الشغل.»</li>
+      <li>«هدف واحد ← خطوات وأدوات يختارها بنفسه.»</li>
+      <li>«الوكيل يقترح، والبائع يعتمد — ما بينفّذ لحاله أبداً.»</li>
+      <li>«السعر ما ينزل عن التكلفة — محميّ بالمنطق وبإعادة الفحص لحظة الموافقة.»</li>
+      <li>«أثر حقيقي: السعر تغيّر بالقاعدة، وصفحة العرض منشورة، وكل خطوة مسجّلة.»</li>
+      <li>«بحث ويب حي بمصادر حقيقية، مو نتائج محفوظة.»</li>
+      <li>«بيانات تركيبية، صفر خصوصية، ومفاتيح خارج الكود.»</li>
+    </ul>
+  </div></div>
+
+  <!-- DONT -->
+  <h2><span class="n">✕</span>تجنّب</h2>
+  <div class="danger">
+    <ul>
+      <li>لا تعرض مفاتيح أو باركود حقيقي أو بيانات شخصية.</li>
+      <li>لا تقل «الوكيل غيّر السعر» قبل ما توافق — قل «<b>اقترح</b>»، والخِ الفعل بعد الموافقة.</li>
+      <li>لا تعتمد على إدخال واحد محفوظ — الحكّام رح يجربون إدخالاً جديداً؛ خلّي في مرونة.</li>
+      <li>لا تطوّل الحكي ولا تكرّر الجُمل — الإيقاع الهادئ الواثق أقوى من الحماس الزائد.</li>
+      <li>لا تتجاوز 10 دقائق. راجع التوقيت قبل التسليم.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <div>مخزوني · Makhzouni — أفكار فيديو الشرح (مسودّة تتبّع، مو نص حرفي).</div>
+    <div>Ultimate Team · مسار 04 — المنشآت الصغيرة والمتوسطة</div>
+  </div>
+
+</div>
+</div>
+</body>
+</html>
